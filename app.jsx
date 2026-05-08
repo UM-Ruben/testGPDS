@@ -17,8 +17,8 @@ const INITIAL_TEST_DATA = {}; // Se llenará dinámicamente
 export default function App() {
     const [testData, setTestData] = useState(INITIAL_TEST_DATA);
     const [loading, setLoading] = useState(true);
-    const [currentUser, setCurrentUser] = useState(null);
-    const [currentView, setCurrentView] = useState('login'); // login, dashboard, test, results, folder
+    const [currentUser, setCurrentUser] = useState(() => localStorage.getItem('gpds_currentUser') || null);
+    const [currentView, setCurrentView] = useState(() => localStorage.getItem('gpds_currentUser') ? 'dashboard' : 'login'); // login, dashboard, test, results, folder
     const [activeTestId, setActiveTestId] = useState(null);
     const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
     const [userAnswers, setUserAnswers] = useState({});
@@ -58,7 +58,8 @@ export default function App() {
         if (!firebaseUser || !currentUser) return;
 
         // Ruta segura en la base de datos para el usuario seleccionado
-        const docRef = doc(db, 'artifacts', appId, 'users', firebaseUser.uid, 'profiles', currentUser);
+        // Guardamos los datos por perfil en una colección global para que no se pierdan si cambia el ID anónimo o el dispositivo
+        const docRef = doc(db, 'app_profiles', currentUser);
 
         // Escuchar cambios en tiempo real
         const unsubscribe = onSnapshot(docRef, (docSnap) => {
@@ -96,11 +97,13 @@ export default function App() {
     const handleLogin = (user) => {
         setCurrentUser(user);
         setCurrentView('dashboard');
+        localStorage.setItem('gpds_currentUser', user);
     };
 
     const handleLogout = () => {
         setCurrentUser(null);
         setCurrentView('login');
+        localStorage.removeItem('gpds_currentUser');
     };
 
     const startTest = (testId) => {
@@ -167,7 +170,7 @@ export default function App() {
 
         // Guardar los datos en la Base de Datos en la nube
         if (firebaseUser && currentUser) {
-            const docRef = doc(db, 'artifacts', appId, 'users', firebaseUser.uid, 'profiles', currentUser);
+            const docRef = doc(db, 'app_profiles', currentUser);
             setDoc(docRef, updatedStats).catch(err => console.error("Error guardando progreso:", err));
         }
 
@@ -251,6 +254,12 @@ export default function App() {
                         className="w-full py-3 px-4 bg-gradient-to-r from-indigo-500 to-indigo-600 hover:from-indigo-600 hover:to-indigo-700 text-white rounded-xl font-semibold transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
                     >
                         Entrar como Aarón
+                    </button>
+                    <button
+                        onClick={() => handleLogin('Invitado')}
+                        className="w-full py-3 px-4 bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white rounded-xl font-semibold transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
+                    >
+                        Entrar como Invitado
                     </button>
                 </div>
             </div>

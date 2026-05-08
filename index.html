@@ -56,8 +56,8 @@
     function App() {
       const [testData, setTestData] = useState({});
       const [loading, setLoading] = useState(true);
-      const [currentUser, setCurrentUser] = useState(null);
-      const [currentView, setCurrentView] = useState('login');
+      const [currentUser, setCurrentUser] = useState(() => localStorage.getItem('gpds_currentUser') || null);
+      const [currentView, setCurrentView] = useState(() => localStorage.getItem('gpds_currentUser') ? 'dashboard' : 'login');
       const [activeTestId, setActiveTestId] = useState(null);
       const [qIndex, setQIndex] = useState(0);
       const [answers, setAnswers] = useState({});
@@ -80,7 +80,8 @@
 
       useEffect(() => {
         if (!db || !fbUser || !currentUser) return;
-        const ref = db.collection('users').doc(fbUser.uid).collection('profiles').doc(currentUser);
+        // Guardamos los datos por perfil para que no se pierdan si cambia el ID anónimo o el dispositivo
+        const ref = db.collection('app_profiles').doc(currentUser);
         return ref.onSnapshot(snap => {
           if (snap.exists) setStats(snap.data());
           else setStats({ history: [], failedQuestions: [], passedQuestions: [] });
@@ -90,7 +91,7 @@
       const saveStats = (updated) => {
         setStats(updated);
         if (db && fbUser && currentUser) {
-          db.collection('users').doc(fbUser.uid).collection('profiles').doc(currentUser).set(updated).catch(console.error);
+          db.collection('app_profiles').doc(currentUser).set(updated).catch(console.error);
         }
       };
 
@@ -99,8 +100,17 @@
         return testData[activeTestId];
       };
 
-      const login = (u) => { setCurrentUser(u); setCurrentView('dashboard'); };
-      const logout = () => { setCurrentUser(null); setCurrentView('login'); };
+      const login = (u) => { 
+        setCurrentUser(u); 
+        setCurrentView('dashboard'); 
+        localStorage.setItem('gpds_currentUser', u);
+      };
+      
+      const logout = () => { 
+        setCurrentUser(null); 
+        setCurrentView('login'); 
+        localStorage.removeItem('gpds_currentUser');
+      };
 
       const startTest = (id) => {
         setActiveTestId(id); setQIndex(0); setAnswers({}); setCurrentView('test');
@@ -161,7 +171,7 @@
             <h1 className="text-3xl font-bold text-gray-800 mb-2">TestApp GPDS</h1>
             <p className="text-gray-500 mb-8">Selecciona tu perfil para comenzar</p>
             <div className="space-y-3">
-              {['Rubén', 'Aarón'].map(u => (
+              {['Rubén', 'Aarón', 'Invitado'].map(u => (
                 <button key={u} onClick={() => login(u)}
                   className="w-full py-3 px-4 bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white rounded-xl font-semibold transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5 transform">
                   Entrar como {u}
