@@ -71,8 +71,10 @@
       const [instantFeedback, setInstantFeedback] = useState(false);
       const [fbUser, setFbUser] = useState(null);
       const [stats, setStats] = useState({ history: [], failedQuestions: [], passedQuestions: [] });
-      const [statsLoaded, setStatsLoaded] = useState(false); // para saber si Firebase ya cargó
-      const [selectedHistoryItem, setSelectedHistoryItem] = useState(null); // para detalle de historial
+      const [statsLoaded, setStatsLoaded] = useState(false);
+      const [selectedHistoryItem, setSelectedHistoryItem] = useState(null);
+      // "Foto" del test en el momento de iniciarlo: evita que re-renders de Firebase rompan el test en curso
+      const [frozenTest, setFrozenTest] = useState(null);
 
       // Efecto para sincronizar la URL con la vista actual
       // NOTA: no depende de currentUser para evitar bucles al hacer logout
@@ -130,11 +132,7 @@
         }
       };
 
-      const getTest = () => {
-        const tid = activeTestId || sessionStorage.getItem('gpds_activeTestId');
-        if (tid === 'errores') return { id: 'err', name: 'Test de Errores', questions: stats.failedQuestions || [] };
-        return testData[tid] || null;
-      };
+      const getTest = () => frozenTest;
 
       const login = (u) => {
         if (u === 'Invitado') {
@@ -164,9 +162,21 @@
       };
 
       const startTest = (id) => {
-        // Guardamos el activeTestId en sessionStorage para que no se pierda si hay re-render
+        // Congelamos las preguntas en este momento exacto para que Firebase no las cambie durante el test
+        let testSnapshot;
+        if (id === 'errores') {
+          testSnapshot = { id: 'err', name: 'Test de Errores', questions: [...(stats.failedQuestions || [])] };
+        } else {
+          const t = testData[id];
+          testSnapshot = t ? { ...t, questions: [...t.questions] } : null;
+        }
+        if (!testSnapshot || !testSnapshot.questions.length) return; // no iniciar si no hay preguntas
         sessionStorage.setItem('gpds_activeTestId', id);
-        setActiveTestId(id); setQIndex(0); setAnswers({}); navigate('test');
+        setActiveTestId(id);
+        setFrozenTest(testSnapshot);
+        setQIndex(0);
+        setAnswers({});
+        navigate('test');
       };
 
       const finishTest = () => {
@@ -442,18 +452,13 @@
 
       // TEST
       if (currentView === 'test') {
-        const tid = activeTestId || sessionStorage.getItem('gpds_activeTestId');
-        // Si es el test de errores y Firebase aún no ha cargado, mostramos spinner
-        if (tid === 'errores' && !statsLoaded) return (
-          <div className="flex items-center justify-center min-h-screen">
-            <div className="text-center">
-              <div className="w-16 h-16 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-              <p className="text-gray-500 font-medium">Cargando preguntas falladas...</p>
-            </div>
+        const test = frozenTest;
+        if (!test || !test.questions || !test.questions.length) return (
+          <div className="flex flex-col items-center justify-center min-h-screen gap-4">
+            <p className="text-gray-500">No hay preguntas disponibles.</p>
+            <button onClick={() => navigate('dashboard')} className="px-4 py-2 bg-blue-600 text-white rounded-xl font-semibold hover:bg-blue-700">← Volver al inicio</button>
           </div>
         );
-        const test = getTest();
-        if (!test || !test.questions || !test.questions.length) return <div className="flex items-center justify-center min-h-screen"><p className="text-gray-500">No hay preguntas disponibles.</p></div>;
         const q = test.questions[qIndex];
         const isLast = qIndex === test.questions.length - 1;
         const answered = answers[qIndex] !== undefined;
