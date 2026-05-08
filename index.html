@@ -121,20 +121,37 @@
         if (!db || !fbUser || !currentUser) return;
         const ref = db.collection('app_profiles').doc(currentUser);
         return ref.onSnapshot(snap => {
-          // NO actualizar stats si hay un test en curso, para no romperlo
           if (testInProgressRef.current) return;
-          if (snap.exists) setStats(snap.data());
-          else setStats({ history: [], failedQuestions: [], passedQuestions: [] });
+          if (snap.exists) {
+            const data = snap.data();
+            setStats(data);
+            // Sincronizar el backup local con lo que Firebase tenga (fuente de verdad)
+            if (currentUser !== 'Invitado') {
+              try { localStorage.setItem('gpds_stats_' + currentUser, JSON.stringify(data)); } catch(e) {}
+            }
+          } else {
+            setStats({ history: [], failedQuestions: [], passedQuestions: [] });
+          }
           setStatsLoaded(true);
         }, error => {
           console.error('Error en onSnapshot:', error);
+          // Si Firebase falla, intentar cargar del backup local
+          if (currentUser && currentUser !== 'Invitado') {
+            try {
+              const local = localStorage.getItem('gpds_stats_' + currentUser);
+              if (local) setStats(JSON.parse(local));
+            } catch(e) {}
+          }
         });
       }, [fbUser, currentUser]);
 
       const saveStats = (updated) => {
         setStats(updated);
-        // Evitamos que los invitados guarden permanentemente su progreso para no ensuciar la BD,
-        // Opcional: Si quieres que el invitado sí guarde, quita esta condición.
+        // Backup local por usuario: siempre disponible, incluso si Firebase falla
+        if (currentUser && currentUser !== 'Invitado') {
+          try { localStorage.setItem('gpds_stats_' + currentUser, JSON.stringify(updated)); } catch(e) {}
+        }
+        // Escritura a Firebase (async)
         if (db && fbUser && currentUser && currentUser !== 'Invitado') {
           db.collection('app_profiles').doc(currentUser).set(updated).catch(console.error);
         }
@@ -149,6 +166,11 @@
         } else {
           localStorage.setItem('gpds_currentUser', u);
           sessionStorage.removeItem('gpds_currentUser');
+          // Restaurar stats del backup local INMEDIATAMENTE (Firebase es async y puede tardar)
+          try {
+            const local = localStorage.getItem('gpds_stats_' + u);
+            if (local) setStats(JSON.parse(local));
+          } catch(e) {}
         }
         setCurrentUser(u);
         navigate('dashboard');
@@ -158,7 +180,8 @@
         localStorage.removeItem('gpds_currentUser');
         sessionStorage.removeItem('gpds_currentUser');
         sessionStorage.removeItem('gpds_activeTestId');
-        // Reseteamos todo el estado antes de navegar para evitar renders con currentUser=null
+        // NO borramos localStorage de stats del usuario: gpds_stats_Rubén etc.
+        // Así cuando vuelvan a loguearse, sus datos siguen ahí
         testInProgressRef.current = false;
         frozenTestRef.current = null;
         sessionStorage.removeItem('gpds_frozenTest');
@@ -166,7 +189,6 @@
         setStatsLoaded(false);
         setActiveTestId(null);
         setSelectedHistoryItem(null);
-        // Navegamos ANTES de limpiar currentUser para que el dashboard no renderice con null
         setCurrentView('login');
         window.location.hash = '/login';
         setCurrentUser(null);
