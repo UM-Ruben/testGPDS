@@ -1,0 +1,12 @@
+# Dependencias de Node.js
+node_modules/
+
+# Metadatos del Sistema Operativo
+.DS_Store
+Thumbs.db
+
+# Archivos de logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
