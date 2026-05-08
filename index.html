@@ -267,6 +267,14 @@
         navigate('results');
       };
 
+      const deleteHistoryItem = (e, idx) => {
+        e.stopPropagation();
+        if (!confirm('¿Seguro que quieres eliminar este intento del historial?')) return;
+        const newHistory = [...stats.history];
+        newHistory.splice(idx, 1);
+        saveStats({ ...stats, history: newHistory });
+      };
+
       const grouped = Object.entries(testData).reduce((acc, [k, t]) => {
         const b = t.block || 'Otros';
         if (!acc[b]) acc[b] = [];
@@ -376,13 +384,18 @@
                   {stats.history.slice(0, 5).map((item, idx) => {
                     const ok = item.score >= item.total / 2;
                     return (
-                      <button key={idx} onClick={() => { setSelectedHistoryItem(idx); navigate('history'); }} className="w-full flex justify-between items-center p-4 border-b border-gray-50 last:border-0 hover:bg-blue-50 transition-colors text-left">
-                        <div><p className="font-semibold text-gray-800 text-sm">{item.testName}</p><p className="text-xs text-gray-400 mt-0.5">{item.date}</p></div>
-                        <div className="flex items-center gap-3">
-                          <span className={`px-3 py-1 rounded-full font-bold text-sm ${ok ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>{item.score}/{item.total}</span>
-                          <span className="text-gray-400 text-xs">›</span>
-                        </div>
-                      </button>
+                      <div key={idx} className="w-full flex items-center border-b border-gray-50 last:border-0 hover:bg-blue-50 transition-colors">
+                        <button onClick={() => { setSelectedHistoryItem(idx); navigate('history'); }} className="flex-1 flex justify-between items-center p-4 text-left">
+                          <div><p className="font-semibold text-gray-800 text-sm">{item.testName}</p><p className="text-xs text-gray-400 mt-0.5">{item.date}</p></div>
+                          <div className="flex items-center gap-3">
+                            <span className={`px-3 py-1 rounded-full font-bold text-sm ${ok ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>{item.score}/{item.total}</span>
+                            <span className="text-gray-400 text-xs">›</span>
+                          </div>
+                        </button>
+                        <button onClick={(e) => deleteHistoryItem(e, idx)} className="p-4 text-gray-300 hover:text-red-500 hover:bg-red-50 transition-colors" title="Eliminar del historial">
+                          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                        </button>
+                      </div>
                     );
                   })}
                 </div>
@@ -487,20 +500,24 @@
                     const pct = Math.round(item.score / item.total * 100);
                     const ok = pct >= 50;
                     return (
-                      <button key={idx} onClick={() => setSelectedHistoryItem(idx)}
-                        className="w-full flex justify-between items-center p-4 border-b border-gray-50 last:border-0 hover:bg-blue-50 transition-colors text-left">
-                        <div>
-                          <p className="font-semibold text-gray-800 text-sm">{item.testName}</p>
-                          <p className="text-xs text-gray-400 mt-0.5">{item.date}</p>
-                        </div>
-                        <div className="flex items-center gap-3">
-                          <div className="hidden sm:block w-24 bg-gray-200 rounded-full h-1.5">
-                            <div className={`h-1.5 rounded-full ${ok ? 'bg-green-500' : 'bg-red-400'}`} style={{width: `${pct}%`}}></div>
+                      <div key={idx} className="w-full flex items-center border-b border-gray-50 last:border-0 hover:bg-blue-50 transition-colors">
+                        <button onClick={() => setSelectedHistoryItem(idx)} className="flex-1 flex justify-between items-center p-4 text-left">
+                          <div>
+                            <p className="font-semibold text-gray-800 text-sm">{item.testName}</p>
+                            <p className="text-xs text-gray-400 mt-0.5">{item.date}</p>
                           </div>
-                          <span className={`px-3 py-1 rounded-full font-bold text-sm ${ok ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>{item.score}/{item.total}</span>
-                          <span className="text-gray-400 text-xs">›</span>
-                        </div>
-                      </button>
+                          <div className="flex items-center gap-3">
+                            <div className="hidden sm:block w-24 bg-gray-200 rounded-full h-1.5">
+                              <div className={`h-1.5 rounded-full ${ok ? 'bg-green-500' : 'bg-red-400'}`} style={{width: `${pct}%`}}></div>
+                            </div>
+                            <span className={`px-3 py-1 rounded-full font-bold text-sm ${ok ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>{item.score}/{item.total}</span>
+                            <span className="text-gray-400 text-xs">›</span>
+                          </div>
+                        </button>
+                        <button onClick={(e) => deleteHistoryItem(e, idx)} className="p-4 text-gray-300 hover:text-red-500 hover:bg-red-50 transition-colors" title="Eliminar del historial">
+                          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                        </button>
+                      </div>
                     );
                   })}
                 </div>
