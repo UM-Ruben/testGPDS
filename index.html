@@ -32,7 +32,7 @@
 <body class="bg-gray-50">
   <div id="root"></div>
   <script type="text/babel">
-    const { useState, useEffect } = React;
+    const { useState, useEffect, useRef } = React;
 
     // ⚠️ REEMPLAZA ESTO con tu configuración real de Firebase
     // Ve a https://console.firebase.google.com → tu proyecto → Configuración → Web app
@@ -73,8 +73,12 @@
       const [stats, setStats] = useState({ history: [], failedQuestions: [], passedQuestions: [] });
       const [statsLoaded, setStatsLoaded] = useState(false);
       const [selectedHistoryItem, setSelectedHistoryItem] = useState(null);
-      // "Foto" del test en el momento de iniciarlo: evita que re-renders de Firebase rompan el test en curso
-      const [frozenTest, setFrozenTest] = useState(null);
+      // useRef para el test congelado: inmune a re-renders, no se pierde NUNCA
+      const frozenTestRef = useRef(null);
+      // Flag para saber si hay un test en curso y pausar actualizaciones de Firebase
+      const testInProgressRef = useRef(false);
+      // Trigger para forzar re-render cuando se congela el test (useRef no causa re-render solo)
+      const [testVersion, setTestVersion] = useState(0);
 
       // Efecto para sincronizar la URL con la vista actual
       // NOTA: no depende de currentUser para evitar bucles al hacer logout
@@ -117,9 +121,13 @@
         if (!db || !fbUser || !currentUser) return;
         const ref = db.collection('app_profiles').doc(currentUser);
         return ref.onSnapshot(snap => {
+          // NO actualizar stats si hay un test en curso, para no romperlo
+          if (testInProgressRef.current) return;
           if (snap.exists) setStats(snap.data());
           else setStats({ history: [], failedQuestions: [], passedQuestions: [] });
-          setStatsLoaded(true); // Firebase ya respondió
+          setStatsLoaded(true);
+        }, error => {
+          console.error('Error en onSnapshot:', error);
         });
       }, [fbUser, currentUser]);
 
@@ -132,7 +140,7 @@
         }
       };
 
-      const getTest = () => frozenTest;
+      const getTest = () => frozenTestRef.current;
 
       const login = (u) => {
         if (u === 'Invitado') {
@@ -151,6 +159,9 @@
         sessionStorage.removeItem('gpds_currentUser');
         sessionStorage.removeItem('gpds_activeTestId');
         // Reseteamos todo el estado antes de navegar para evitar renders con currentUser=null
+        testInProgressRef.current = false;
+        frozenTestRef.current = null;
+        sessionStorage.removeItem('gpds_frozenTest');
         setStats({ history: [], failedQuestions: [], passedQuestions: [] });
         setStatsLoaded(false);
         setActiveTestId(null);
@@ -162,20 +173,24 @@
       };
 
       const startTest = (id) => {
-        // Congelamos las preguntas en este momento exacto para que Firebase no las cambie durante el test
+        // Congelamos las preguntas en un useRef que es INMUNE a re-renders
         let testSnapshot;
         if (id === 'errores') {
-          testSnapshot = { id: 'err', name: 'Test de Errores', questions: [...(stats.failedQuestions || [])] };
+          testSnapshot = { id: 'err', name: 'Test de Errores', questions: JSON.parse(JSON.stringify(stats.failedQuestions || [])) };
         } else {
           const t = testData[id];
-          testSnapshot = t ? { ...t, questions: [...t.questions] } : null;
+          testSnapshot = t ? { id: t.id, name: t.name, questions: JSON.parse(JSON.stringify(t.questions)) } : null;
         }
-        if (!testSnapshot || !testSnapshot.questions.length) return; // no iniciar si no hay preguntas
+        if (!testSnapshot || !testSnapshot.questions.length) return;
         sessionStorage.setItem('gpds_activeTestId', id);
+        // Guardar también en sessionStorage como backup absoluto
+        sessionStorage.setItem('gpds_frozenTest', JSON.stringify(testSnapshot));
         setActiveTestId(id);
-        setFrozenTest(testSnapshot);
+        frozenTestRef.current = testSnapshot;
+        testInProgressRef.current = true;
         setQIndex(0);
         setAnswers({});
+        setTestVersion(v => v + 1); // forzar re-render
         navigate('test');
       };
 
@@ -210,6 +225,8 @@
           failedQuestions: failed,
           passedQuestions: passed
         });
+        // Test terminó: permitir actualizaciones de Firebase de nuevo
+        testInProgressRef.current = false;
         navigate('results');
       };
 
@@ -452,11 +469,22 @@
 
       // TEST
       if (currentView === 'test') {
-        const test = frozenTest;
+        // Intentar recuperar del ref, y si no existe, del sessionStorage
+        let test = frozenTestRef.current;
+        if (!test) {
+          try {
+            const saved = sessionStorage.getItem('gpds_frozenTest');
+            if (saved) {
+              test = JSON.parse(saved);
+              frozenTestRef.current = test;
+              testInProgressRef.current = true;
+            }
+          } catch(e) {}
+        }
         if (!test || !test.questions || !test.questions.length) return (
           <div className="flex flex-col items-center justify-center min-h-screen gap-4">
             <p className="text-gray-500">No hay preguntas disponibles.</p>
-            <button onClick={() => navigate('dashboard')} className="px-4 py-2 bg-blue-600 text-white rounded-xl font-semibold hover:bg-blue-700">← Volver al inicio</button>
+            <button onClick={() => { testInProgressRef.current = false; navigate('dashboard'); }} className="px-4 py-2 bg-blue-600 text-white rounded-xl font-semibold hover:bg-blue-700">← Volver al inicio</button>
           </div>
         );
         const q = test.questions[qIndex];
