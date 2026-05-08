@@ -51,6 +51,8 @@
       const fbApp = firebase.initializeApp(firebaseConfig);
       auth = firebase.auth();
       db = firebase.firestore();
+      // Habilitar caché offline de Firestore para mayor robustez
+      db.enablePersistence({ synchronizeTabs: true }).catch(e => console.warn('Persistence:', e.code));
     } catch (e) { console.warn('Firebase no disponible, usando almacenamiento local', e); }
 
     function App() {
@@ -125,17 +127,30 @@
           if (snap.exists) {
             const data = snap.data();
             setStats(data);
-            // Sincronizar el backup local con lo que Firebase tenga (fuente de verdad)
             if (currentUser !== 'Invitado') {
               try { localStorage.setItem('gpds_stats_' + currentUser, JSON.stringify(data)); } catch(e) {}
             }
           } else {
+            // El doc NO existe en Firebase. En lugar de borrar datos locales,
+            // intentamos subir lo que tengamos en localStorage para crear el doc.
+            if (currentUser !== 'Invitado') {
+              try {
+                const local = localStorage.getItem('gpds_stats_' + currentUser);
+                if (local) {
+                  const parsed = JSON.parse(local);
+                  // Tenemos datos locales: restaurarlos y subirlos a Firebase
+                  setStats(parsed);
+                  ref.set(parsed).catch(console.error);
+                  return; // No borrar nada
+                }
+              } catch(e) {}
+            }
+            // Solo si realmente no hay datos en ningún sitio, inicializar vacío
             setStats({ history: [], failedQuestions: [], passedQuestions: [] });
           }
           setStatsLoaded(true);
         }, error => {
           console.error('Error en onSnapshot:', error);
-          // Si Firebase falla, intentar cargar del backup local
           if (currentUser && currentUser !== 'Invitado') {
             try {
               const local = localStorage.getItem('gpds_stats_' + currentUser);
