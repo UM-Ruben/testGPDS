@@ -71,31 +71,27 @@
       const [stats, setStats] = useState({ history: [], failedQuestions: [], passedQuestions: [] });
 
       // Efecto para sincronizar la URL con la vista actual
+      // NOTA: no depende de currentUser para evitar bucles al hacer logout
       useEffect(() => {
         const handleHashChange = () => {
           const hash = window.location.hash.replace('#/', '');
-          if (hash) {
+          const validViews = ['login', 'dashboard', 'test', 'results', 'folder', 'history'];
+          if (hash && validViews.includes(hash)) {
             setCurrentView(hash);
-          } else {
-            window.location.hash = currentUser ? '/dashboard' : '/login';
           }
         };
-        
         window.addEventListener('hashchange', handleHashChange);
-        
-        if (!window.location.hash) {
-          window.location.hash = currentUser ? '/dashboard' : '/login';
-        } else {
-          // Asegurarnos de que el estado coincida con el hash inicial
-          handleHashChange();
+        if (!window.location.hash || window.location.hash === '#') {
+          const stored = localStorage.getItem('gpds_currentUser') || sessionStorage.getItem('gpds_currentUser');
+          window.location.hash = stored ? '/dashboard' : '/login';
         }
-        
         return () => window.removeEventListener('hashchange', handleHashChange);
-      }, [currentUser]);
+      }, []); // Solo se ejecuta una vez al montar
 
       // Función para navegar y actualizar URL
       const navigate = (view) => {
         window.location.hash = `/${view}`;
+        setCurrentView(view);
       };
 
       useEffect(() => {
@@ -131,31 +127,38 @@
       };
 
       const getTest = () => {
-        if (activeTestId === 'errores') return { id: 'err', name: 'Test de Errores', questions: stats.failedQuestions };
-        return testData[activeTestId];
+        // Recuperamos el activeTestId del sessionStorage como fallback si el estado se perdió
+        const tid = activeTestId || sessionStorage.getItem('gpds_activeTestId');
+        if (tid === 'errores') return { id: 'err', name: 'Test de Errores', questions: stats.failedQuestions };
+        return testData[tid];
       };
 
-      const login = (u) => { 
-        setCurrentUser(u); 
-        navigate('dashboard'); 
+      const login = (u) => {
         if (u === 'Invitado') {
-          // Invitado usa sesión temporal (se borra al cerrar pestaña)
           sessionStorage.setItem('gpds_currentUser', u);
           localStorage.removeItem('gpds_currentUser');
         } else {
           localStorage.setItem('gpds_currentUser', u);
           sessionStorage.removeItem('gpds_currentUser');
         }
+        setCurrentUser(u);
+        navigate('dashboard');
       };
       
-      const logout = () => { 
-        setCurrentUser(null); 
-        navigate('login'); 
+      const logout = () => {
+        // Limpiamos storage PRIMERO, luego actualizamos estado y URL
         localStorage.removeItem('gpds_currentUser');
         sessionStorage.removeItem('gpds_currentUser');
+        sessionStorage.removeItem('gpds_activeTestId');
+        setStats({ history: [], failedQuestions: [], passedQuestions: [] });
+        setCurrentUser(null);
+        setActiveTestId(null);
+        navigate('login');
       };
 
       const startTest = (id) => {
+        // Guardamos el activeTestId en sessionStorage para que no se pierda si hay re-render
+        sessionStorage.setItem('gpds_activeTestId', id);
         setActiveTestId(id); setQIndex(0); setAnswers({}); navigate('test');
       };
 
@@ -284,10 +287,13 @@
               </div>
             ))}
             {stats.history.length > 0 && (
-              <div>
-                <h3 className="text-lg font-bold text-gray-800 mb-4">📋 Tu Historial</h3>
+              <div className="mb-8">
+                <div className="flex justify-between items-center mb-4">
+                  <h3 className="text-lg font-bold text-gray-800">📋 Tu Historial</h3>
+                  <button onClick={() => navigate('history')} className="text-sm text-blue-600 font-semibold hover:underline">Ver todo →</button>
+                </div>
                 <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-                  {stats.history.slice(0, 10).map((item, idx) => (
+                  {stats.history.slice(0, 5).map((item, idx) => (
                     <div key={idx} className="flex justify-between items-center p-4 border-b border-gray-50 last:border-0 hover:bg-gray-50">
                       <div><p className="font-semibold text-gray-800 text-sm">{item.testName}</p><p className="text-xs text-gray-400">{item.date}</p></div>
                       <span className={`px-3 py-1 rounded-full font-bold text-sm ${item.score >= item.total / 2 ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>{item.score}/{item.total}</span>
@@ -323,6 +329,46 @@
                 </div>
               ))}
             </div>
+          </main>
+        </div>
+      );
+
+      // HISTORY
+      if (currentView === 'history') return (
+        <div className="min-h-screen bg-gray-50">
+          <header className="bg-white border-b py-4 px-6 sticky top-0 z-10 shadow-sm">
+            <div className="max-w-4xl mx-auto flex justify-between items-center">
+              <span className="font-extrabold text-xl">Test<span className="text-blue-600">App</span></span>
+              <button onClick={() => navigate('dashboard')} className="px-4 py-2 bg-gray-100 rounded-lg text-sm font-medium hover:bg-gray-200">← Volver</button>
+            </div>
+          </header>
+          <main className="max-w-4xl mx-auto py-8 px-4">
+            <h2 className="text-2xl font-bold mb-2">📋 Historial Completo</h2>
+            <p className="text-gray-500 mb-6 text-sm">Todos tus intentos de test, del más reciente al más antiguo.</p>
+            {stats.history.length === 0 ? (
+              <p className="text-gray-400 text-center py-16">Aún no has realizado ningún test.</p>
+            ) : (
+              <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                {stats.history.map((item, idx) => {
+                  const pct = Math.round(item.score / item.total * 100);
+                  const ok = pct >= 50;
+                  return (
+                    <div key={idx} className="flex justify-between items-center p-4 border-b border-gray-50 last:border-0 hover:bg-gray-50 transition-colors">
+                      <div>
+                        <p className="font-semibold text-gray-800 text-sm">{item.testName}</p>
+                        <p className="text-xs text-gray-400 mt-0.5">{item.date}</p>
+                      </div>
+                      <div className="text-right flex items-center gap-3">
+                        <div className="hidden sm:block w-24 bg-gray-200 rounded-full h-1.5">
+                          <div className={`h-1.5 rounded-full ${ok ? 'bg-green-500' : 'bg-red-400'}`} style={{width: `${pct}%`}}></div>
+                        </div>
+                        <span className={`px-3 py-1 rounded-full font-bold text-sm ${ok ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>{item.score}/{item.total}</span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
           </main>
         </div>
       );
