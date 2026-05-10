@@ -81,6 +81,8 @@
       const testInProgressRef = useRef(false);
       // Trigger para forzar re-render cuando se congela el test (useRef no causa re-render solo)
       const [testVersion, setTestVersion] = useState(0);
+      const isExamRef = useRef(false);
+      const [isExam, setIsExam] = useState(false);
 
       // Efecto para sincronizar la URL con la vista actual
       // NOTA: no depende de currentUser para evitar bucles al hacer logout
@@ -198,6 +200,8 @@
         // NO borramos localStorage de stats del usuario: gpds_stats_Rubén etc.
         // Así cuando vuelvan a loguearse, sus datos siguen ahí
         testInProgressRef.current = false;
+        isExamRef.current = false;
+        setIsExam(false);
         frozenTestRef.current = null;
         sessionStorage.removeItem('gpds_frozenTest');
         setStats({ history: [], failedQuestions: [], passedQuestions: [] });
@@ -245,6 +249,30 @@
         setActiveTestId(id);
         frozenTestRef.current = testSnapshot;
         testInProgressRef.current = true;
+        isExamRef.current = false;
+        setIsExam(false);
+        setQIndex(0);
+        setAnswers({});
+        setTestVersion(v => v + 1);
+        navigate('test');
+      };
+
+      const startExam = () => {
+        const allQ = [];
+        Object.values(testData).forEach(t => {
+          t.questions.forEach(q => allQ.push(JSON.parse(JSON.stringify(q))));
+        });
+        if (!allQ.length) return;
+        const count = Math.min(60, allQ.length);
+        const selected = shuffle(allQ).slice(0, count).map(shuffleOptions);
+        const testSnapshot = { id: 'exam', name: `Examen Completo (${count} preguntas)`, questions: selected, isExam: true };
+        sessionStorage.setItem('gpds_activeTestId', 'exam');
+        sessionStorage.setItem('gpds_frozenTest', JSON.stringify(testSnapshot));
+        setActiveTestId('exam');
+        frozenTestRef.current = testSnapshot;
+        testInProgressRef.current = true;
+        isExamRef.current = true;
+        setIsExam(true);
         setQIndex(0);
         setAnswers({});
         setTestVersion(v => v + 1);
@@ -285,6 +313,61 @@
         // Test terminó: permitir actualizaciones de Firebase de nuevo
         testInProgressRef.current = false;
         navigate('results');
+      };
+
+      const finishExam = () => {
+        const test = getTest();
+        let correctas = 0, incorrectas = 0, blancos = 0;
+        let failed = [...stats.failedQuestions];
+        let passed = [...stats.passedQuestions];
+        test.questions.forEach((q, i) => {
+          const answered = answers[i] !== undefined;
+          const ok = answers[i] === q.correct;
+          if (!answered) { blancos++; return; }
+          if (ok) { correctas++; } else { incorrectas++; }
+          const wasFailed = failed.some(f => f.q === q.q);
+          if (ok) {
+            if (wasFailed) { failed = failed.filter(f => f.q !== q.q); if (!passed.some(p => p.q === q.q)) passed.push(q); }
+          } else {
+            if (!wasFailed) failed.push(q);
+            passed = passed.filter(p => p.q !== q.q);
+          }
+        });
+        const notaBruta = correctas - incorrectas / 3;
+        const notaFinal = Math.max(0, Math.round(notaBruta * 100) / 100);
+        const details = test.questions.map((q, i) => ({
+          q: q.q,
+          userAnswer: answers[i] !== undefined ? q.options[answers[i]] : null,
+          correctAnswer: q.options[q.correct],
+          isCorrect: answers[i] === q.correct,
+          isBlank: answers[i] === undefined
+        }));
+        saveStats({
+          history: [{ testName: test.name, score: notaFinal, total: 60, correctas, incorrectas, blancos, notaFinal, date: new Date().toLocaleString(), details, isExam: true }, ...stats.history].slice(0, 50),
+          failedQuestions: failed,
+          passedQuestions: passed
+        });
+        testInProgressRef.current = false;
+        isExamRef.current = false;
+        setIsExam(false);
+        navigate('results');
+      };
+
+      const startExamReview = () => {
+        const test = getTest();
+        const toReview = test.questions.filter((q, i) => answers[i] === undefined || answers[i] !== q.correct);
+        if (!toReview.length) { alert('¡No hay preguntas para repasar, lo has hecho perfecto!'); return; }
+        const reviewQ = shuffle(toReview.map(shuffleOptions));
+        const testSnapshot = { id: 'exam_review', name: `Repaso del Examen (${reviewQ.length} preguntas)`, questions: reviewQ };
+        sessionStorage.setItem('gpds_activeTestId', 'exam_review');
+        sessionStorage.setItem('gpds_frozenTest', JSON.stringify(testSnapshot));
+        setActiveTestId('exam_review');
+        frozenTestRef.current = testSnapshot;
+        testInProgressRef.current = true;
+        setQIndex(0);
+        setAnswers({});
+        setTestVersion(v => v + 1);
+        navigate('test');
       };
 
       const deleteHistoryItem = (e, idx) => {
@@ -399,6 +482,28 @@
                 </div>
               </div>
             )}
+            <div className="mb-10">
+              <div className="bg-gradient-to-br from-indigo-600 to-purple-700 rounded-2xl p-6 text-white shadow-lg">
+                <div className="flex flex-col md:flex-row md:items-center gap-5">
+                  <div className="flex-1">
+                    <div className="flex items-center gap-3 mb-2">
+                      <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center text-xl">📝</div>
+                      <h3 className="text-xl font-bold">Examen Completo</h3>
+                    </div>
+                    <p className="text-white/80 text-sm mb-3">60 preguntas aleatorias de todos los bloques</p>
+                    <div className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-white/70">
+                      <span>• Navegación libre entre preguntas</span>
+                      <span>• Penalización: −1 por cada 3 fallos</span>
+                      <span>• Repaso de fallos y blancos al finalizar</span>
+                    </div>
+                  </div>
+                  <button onClick={startExam}
+                    className="py-3 px-8 bg-white text-indigo-700 rounded-xl font-bold hover:bg-indigo-50 transition-colors shadow-md whitespace-nowrap self-start md:self-center">
+                    Comenzar Examen →
+                  </button>
+                </div>
+              </div>
+            </div>
             {Object.entries(grouped).map(([block, tests]) => (
               <div key={block} className="mb-10">
                 <h3 className="text-lg font-bold text-gray-700 mb-4 pb-2 border-b-2 border-blue-100">📚 {block}</h3>
@@ -646,15 +751,50 @@
                   })}
                 </div>
               </div>
+              {test.isExam && (
+                <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-4 mb-6">
+                  <div className="flex items-center justify-between mb-3">
+                    <h4 className="text-xs font-bold text-gray-500 uppercase tracking-wider">Navegar preguntas</h4>
+                    <div className="flex gap-3 text-xs text-gray-400">
+                      <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded bg-blue-100 inline-block border border-blue-300"></span>Respondida</span>
+                      <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded bg-gray-100 inline-block border border-gray-300"></span>Sin responder</span>
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5 mb-4">
+                    {test.questions.map((_, i) => {
+                      const isAnswered = answers[i] !== undefined;
+                      const isCurrent = i === qIndex;
+                      let btnCls = 'w-8 h-8 rounded-lg text-xs font-bold transition-all ';
+                      if (isCurrent) btnCls += 'bg-blue-600 text-white shadow ring-2 ring-blue-300 ring-offset-1';
+                      else if (isAnswered) btnCls += 'bg-blue-100 text-blue-700 hover:bg-blue-200 border border-blue-200';
+                      else btnCls += 'bg-gray-100 text-gray-500 hover:bg-gray-200 border border-gray-200';
+                      return <button key={i} onClick={() => setQIndex(i)} className={btnCls}>{i + 1}</button>;
+                    })}
+                  </div>
+                  <div className="flex items-center justify-between pt-3 border-t border-gray-100">
+                    <span className="text-xs text-gray-500 font-medium">{Object.keys(answers).length} de {test.questions.length} respondidas</span>
+                    <button onClick={finishExam}
+                      className="py-2 px-6 bg-green-500 hover:bg-green-600 text-white rounded-xl font-bold text-sm transition-colors shadow-sm">
+                      Finalizar Examen ✓
+                    </button>
+                  </div>
+                </div>
+              )}
               <div className="flex justify-between">
                 <button onClick={() => setQIndex(Math.max(0, qIndex - 1))} disabled={qIndex === 0}
                   className={`flex items-center gap-2 py-3 px-6 rounded-xl font-semibold transition-colors ${qIndex === 0 ? 'text-gray-300 bg-gray-100 cursor-not-allowed' : 'text-gray-700 bg-white border border-gray-200 hover:bg-gray-50'}`}>
                   ← Anterior
                 </button>
-                {!isLast
-                  ? <button onClick={() => setQIndex(Math.min(test.questions.length - 1, qIndex + 1))} className="py-3 px-6 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-semibold shadow-md transition-colors">Siguiente →</button>
-                  : <button onClick={finishTest} className="py-3 px-8 bg-green-500 hover:bg-green-600 text-white rounded-xl font-bold shadow-md transition-colors">Finalizar ✓</button>
-                }
+                {test.isExam ? (
+                  <button onClick={() => setQIndex(Math.min(test.questions.length - 1, qIndex + 1))} disabled={isLast}
+                    className={`py-3 px-6 rounded-xl font-semibold shadow-md transition-colors ${isLast ? 'bg-gray-100 text-gray-300 cursor-not-allowed' : 'bg-blue-600 hover:bg-blue-700 text-white'}`}>
+                    Siguiente →
+                  </button>
+                ) : !isLast ? (
+                  <button onClick={() => setQIndex(Math.min(test.questions.length - 1, qIndex + 1))} className="py-3 px-6 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-semibold shadow-md transition-colors">Siguiente →</button>
+                ) : (
+                  <button onClick={finishTest} className="py-3 px-8 bg-green-500 hover:bg-green-600 text-white rounded-xl font-bold shadow-md transition-colors">Finalizar ✓</button>
+                )}
               </div>
             </main>
           </div>
@@ -665,6 +805,99 @@
       if (currentView === 'results') {
         const test = getTest();
         if (!test) return null;
+
+        // EXAM RESULTS
+        if (test.isExam) {
+          let correctas = 0, incorrectas = 0, blancos = 0;
+          const withRes = test.questions.map((q, i) => {
+            const answered = answers[i] !== undefined;
+            const ok = answers[i] === q.correct;
+            if (!answered) blancos++; else if (ok) correctas++; else incorrectas++;
+            return { ...q, userAnswer: answers[i], isCorrect: ok, isBlank: !answered };
+          });
+          const notaBruta = correctas - incorrectas / 3;
+          const notaFinal = Math.max(0, Math.round(notaBruta * 100) / 100);
+          const nota10 = Math.round(notaFinal / 60 * 10 * 100) / 100;
+          const passed = notaFinal >= 30;
+          const questionsToReview = test.questions.filter((q, i) => answers[i] === undefined || answers[i] !== q.correct);
+          return (
+            <div className="min-h-screen bg-gray-50">
+              <header className="bg-white border-b py-4 px-6 shadow-sm">
+                <div className="max-w-4xl mx-auto"><span className="font-extrabold text-xl">Test<span className="text-blue-600">App</span></span></div>
+              </header>
+              <main className="max-w-4xl mx-auto py-8 px-4">
+                <div className={`p-8 rounded-3xl text-white text-center mb-8 shadow-lg ${passed ? 'bg-gradient-to-br from-indigo-500 to-purple-600' : 'bg-gradient-to-br from-red-500 to-rose-600'}`}>
+                  <div className="w-28 h-28 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4 flex-col">
+                    <span className="text-3xl font-black leading-none">{notaFinal}</span>
+                    <span className="text-sm font-bold text-white/70">de 60</span>
+                  </div>
+                  <h2 className="text-2xl font-bold mb-1">{passed ? `¡Aprobado, ${currentUser}!` : `Suspenso, ${currentUser}`}</h2>
+                  <p className="text-white/80 mb-5">Nota equivalente: <span className="font-bold text-white">{nota10} / 10</span></p>
+                  <div className="grid grid-cols-3 gap-3 text-center mb-5">
+                    <div className="bg-white/20 rounded-xl p-3">
+                      <div className="text-2xl font-black">{correctas}</div>
+                      <div className="text-xs text-white/80 mt-0.5">Correctas</div>
+                    </div>
+                    <div className="bg-white/20 rounded-xl p-3">
+                      <div className="text-2xl font-black">{incorrectas}</div>
+                      <div className="text-xs text-white/80 mt-0.5">Incorrectas</div>
+                    </div>
+                    <div className="bg-white/20 rounded-xl p-3">
+                      <div className="text-2xl font-black">{blancos}</div>
+                      <div className="text-xs text-white/80 mt-0.5">En blanco</div>
+                    </div>
+                  </div>
+                  <p className="text-white/50 text-xs">Fórmula: {correctas} − {incorrectas}/3 = {Math.round(notaBruta * 100) / 100} → nota final = {notaFinal}</p>
+                </div>
+                {questionsToReview.length > 0 && (
+                  <div className="mb-6 p-4 bg-amber-50 border border-amber-200 rounded-2xl flex items-center justify-between gap-4 flex-wrap">
+                    <div>
+                      <h4 className="font-bold text-amber-800">📚 Repaso pendiente</h4>
+                      <p className="text-sm text-amber-700 mt-0.5">
+                        {incorrectas > 0 && `${incorrectas} incorrecta${incorrectas !== 1 ? 's' : ''}`}
+                        {incorrectas > 0 && blancos > 0 && ' y '}
+                        {blancos > 0 && `${blancos} en blanco`}
+                        {' — puedes repasar estas preguntas ahora'}
+                      </p>
+                    </div>
+                    <button onClick={startExamReview}
+                      className="py-2 px-5 bg-amber-500 hover:bg-amber-600 text-white rounded-xl font-bold text-sm transition-colors whitespace-nowrap shadow-sm">
+                      Repasar ahora →
+                    </button>
+                  </div>
+                )}
+                <h3 className="text-xl font-bold text-gray-800 mb-4">Revisión de respuestas</h3>
+                <div className="space-y-4 mb-8">
+                  {withRes.map((q, i) => (
+                    <div key={i} className={`p-5 rounded-2xl border ${q.isBlank ? 'border-gray-200 bg-gray-50/60' : q.isCorrect ? 'border-green-200 bg-green-50/40' : 'border-red-200 bg-red-50/40'}`}>
+                      <div className="flex items-start gap-3 mb-3">
+                        <span className="text-xl flex-shrink-0">{q.isBlank ? '⬜' : q.isCorrect ? '✅' : '❌'}</span>
+                        <h4 className="font-semibold text-gray-800 text-sm leading-relaxed">{i + 1}. {q.q}</h4>
+                      </div>
+                      <div className="ml-8 space-y-2">
+                        <div className="p-3 bg-white rounded-lg border border-gray-200 text-sm">
+                          <span className="text-xs font-bold text-gray-400 block mb-1">TU RESPUESTA:</span>
+                          <span className={q.isBlank ? 'text-gray-400 italic' : q.isCorrect ? 'text-green-700' : 'text-red-600 line-through'}>{q.userAnswer !== undefined ? q.options[q.userAnswer] : 'No respondida'}</span>
+                        </div>
+                        {!q.isCorrect && (
+                          <div className="p-3 bg-red-50 rounded-lg border border-red-200 text-sm">
+                            <span className="text-xs font-bold text-red-600 block mb-1">RESPUESTA CORRECTA:</span>
+                            <span className="text-red-800 font-medium">{q.options[q.correct]}</span>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <div className="flex justify-center">
+                  <button onClick={() => navigate('dashboard')} className="py-3 px-8 bg-gray-800 hover:bg-gray-900 text-white rounded-xl font-bold shadow-md transition-colors">← Volver al Inicio</button>
+                </div>
+              </main>
+            </div>
+          );
+        }
+
+        // REGULAR TEST RESULTS
         let correct = 0;
         const withRes = test.questions.map((q, i) => {
           const ok = answers[i] === q.correct;
