@@ -2331,5 +2331,2012 @@
         "correct": 3
       }
     ]
+  },
+  "exam2025": {
+    "id": "exam2025",
+    "name": "Examen Completo 2025",
+    "block": "Exámenes Oficiales",
+    "questions": [
+      {
+        "q": "Indica qué conjunto de datos seríá más importante, y más útil, en relación con las actividades de Seguimiento y Control aplicado a los costes de un proyecto",
+        "options": [
+          "A: Valor Ganado (EV),  Coste Real (AC), Reserva para Contingencias (RC)",
+          "B: Valor Planificado (PV), Valor Ganado (EV), Reserva para Contingencias (RC)",
+          "C: Valor Planificado (PV), Valor Ganado (EV), Coste Real (AC)",
+          "D: Solo Valor Planificado (PV) y Valor Ganado (EV), para saber cómo vamos en relación al cronograma"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "¿Cuál de las siguientes afirmaciones es verdadera?",
+        "options": [
+          "A: Las estrategias de reutilización pueden constituir en sí mismas un proceso de Ingeniería de Requisitos, pero no pueden integrarse con otros métodos, estándares o enfoques de RE (tradicionales, ágiles)",
+          "B: Las estrategias de reutilización no pueden constituir en sí mismas un proceso de Ingeniería de Requisitos, y deben integrarse con otros métodos, estándares o enfoques de RE (tradicionales, ágiles)",
+          "C: Las estrategias de reutilización pueden constituir en sí mismas un proceso de Ingeniería de Requisitos, o pueden integrarse con otros métodos, estándares o enfoques de RE (tradicionales, ágiles).",
+          "D: Las estrategias de reutilización solo pueden integrarse con otros métodos, estándares o enfoques de RE tradicionales o prescriptivos"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "“FAST” (Facilitated Application Specification Techniques):",
+        "options": [
+          "A: Es una técnica ágil de desarrollo de software",
+          "B: Es un enfoque orientado a equipos de trabajo para la recogida de requisitos",
+          "C: Es una técnica de recogida de información donde el analista es el único responsable de detectar posibles errores",
+          "D: Es una técnica de recogida de información basada en entrevistas individuales limitadas en el tiempo"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "La sentencia “La aplicación mostrará un listado de los alumnos que hayan adquirido en préstamo un determinado libro” describe:",
+        "options": [
+          "A: Un requisito que define relaciones entre objetos, funciones o estados",
+          "B: Un requisito que limita las acciones asociadas con un objeto, función o estado",
+          "C: Un requisito no funcional",
+          "D: No es un requisito válido, al no ser posible su comprobación de forma medible"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Disponemos de datos históricos de proyectos anteriores. Para la estimación de costes de un nuevo proyecto grande, complejo y crítico es preferible usar una técnica",
+        "options": [
+          "A: Paramétrica, como COCOMO",
+          "B: De estimación por Analogías (ROM)",
+          "C: Bastará con preguntar a profesionales con suficiente experiencia, usando técnicas como Delphi",
+          "D: Tarea a tarea, y para cada tarea, usar ROM o bien distribución porcentual"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "En el modelo CMMI v3.0, indica cuántas áreas de práctica expresamente dedicadas a los requisitos existen:",
+        "options": [
+          "A: Ninguna",
+          "B: 3",
+          "C: 2",
+          "D: 1"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "¿Cuáles son las dimensiones de la visión proceso según la estructura bi-dimensional de la Ingeniería del Software?",
+        "options": [
+          "A: Dimensión actividad y dimensión requisitos del sistema",
+          "B: Dimensión “desarrollo” y dimensión “gestión”",
+          "C: Dimensión “actividad” y dimensión “aspecto”",
+          "D: Ninguna de las anteriores"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "En CMMi v3.0 se definen un total de:",
+        "options": [
+          "A: 20 áreas de práctica",
+          "B: 17 áreas de práctica",
+          "C: 31 áreas de práctica",
+          "D: Ninguna de las anteriores"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Para la especificación de un nuevo sistema de información de gestión de nóminas de socios en una cooperativa de enseñanza de inglés, con aproximadamente 37 miembros, la mejor técnica de especificación de requisitos a usar sería:",
+        "options": [
+          "A: Z o especificaciones algebraicas, ambos proporcionan el máximo rigor en la especificación",
+          "B: No usaría una técnica formal, sino cualquier otra más convencional e intuitiva, basada en texto y notaciones diagramáticas, como UML o AE (Análisis Estructurado)",
+          "C: Lo ideal sería una solución intermedia en la que intervengan especificaciones algebraicas (con Maude para los prototipos evolutivos), texto y notaciones diagramáticas como UML o AE",
+          "D: Especificaciones algebraicas, pues dispone de herramientas que ejecutan directamente las especificaciones y se pueden generar directamente los prototipos evolutivos"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "En una organización que dispone de una oficina de dirección de proyectos (PMO), los cambios significativos en el alcance del programa son gestionados por:",
+        "options": [
+          "A: El director del proyecto",
+          "B: La propia oficina de dirección de proyectos (PMO)",
+          "C: El equipo de dirección del proyecto",
+          "D: El equipo de dirección del proyecto junto con el equipo de desarrollo, de forma consensuada"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "En relación a un modelo de proceso, indique la respuesta FALSA:",
+        "options": [
+          "A: Permite a las compañías afrontar retos importantes de la industria con el fin ofrecer soluciones de mayor calidad",
+          "B: CMMi es un modelo de proceso",
+          "C: Es una colección estructurada de prácticas que describen las características de procesos efectivos",
+          "D: Ninguna de las anteriores"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "En relación a MAGERIT indica la respuesta verdadera:",
+        "options": [
+          "A: Es un método exclusivo de Ingeniería de Requisitos, especializado en requisitos de seguridad",
+          "B: Es un método de Análisis y Gestión de Riesgos en Sistemas de Información, que puede ser utilizado como fuente de requisitos de seguridad",
+          "C: Se utiliza en combinación con CMMi y PMBOK, no siendo posible utilizarlo de forma independiente",
+          "D: B y C son ciertas"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Para el desarrollo de un software aeroportuario se requiere una buena interfaz de usuario,  potenciar los aspectos de reutilización y es prioritario asegurar la calidad de los requisitos, ¿Qué herramienta CARE seleccionarías entre las siguientes?:",
+        "options": [
+          "A: PROVER",
+          "B: MAUDE",
+          "C: SIRENc, conjuntamente con SIRENd",
+          "D: TRC Systems Engineering Suite"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "Indica la respuesta FALSA en relación con el grupo de procesos de seguimiento de un proyecto",
+        "options": [
+          "A: El seguimiento del proyecto contempla también la construcción de un histórico del proyecto, para reflejar lo que va ocurriendo y las medidas que se puedan ir tomando",
+          "B: El seguimiento del proyecto incluye la contabilización efectiva de los costes en que va incurriendo cada actividad",
+          "C: El seguimiento del proyecto persigue la identificación de diferencias entre el desarrollo efectivo del proyecto y el plan previsto",
+          "D: El seguimiento del proyecto se realiza sólo en las fases finales del mismo, para asegurar que se están consiguiendo los objetivos finales marcados"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "Para software y sistemas de información convencionales de gestión, no críticos, la especificación de requisitos debe hacerse:",
+        "options": [
+          "A: Exclusivamente usando texto en lenguaje natural",
+          "B: Combinando exclusivamente técnicas formales con figuras y diagramas",
+          "C: Usando texto en lenguaje natural y combinándolo con técnicas formales basadas en teorías matemáticas, pues dan la precisión necesaria para estos sistemas",
+          "D: Usando texto en lenguaje natural y combinándolo con figuras o diagramas para complementar la informacion"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "El requisito \"Como cliente, quiero poder ejecutar la app tanto en Android como en iOS, en todas sus versiones desde 2015\":",
+        "options": [
+          "A: Puedo expresarlo sin problemas como Historia de Usuario",
+          "B: No puedo expresarlo como Historia de Usuario, ya que es un requisito no funcional",
+          "C: No puedo expresarlo como Historia de Usuario, aunque sea un requisito funcional",
+          "D: En realidad no es un requisito, sino una restricción del proyecto que por tanto sólo puede aparecer en la documentación del proyecto, no en la especificación de requisitos"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "¿Qué estrategia de desarrollo de software sería conveniente EVITAR en caso de requisitos poco claros y cambiantes?",
+        "options": [
+          "A: Modelo de ciclo de vida incremental e iterativo",
+          "B: Modelo de ciclo de vida en cascada",
+          "C: Metodologías ágiles",
+          "D: Ninguna de las anteriores es una estrategia adecuada en este contexto"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "En las evaluaciones CMMi v3.0:",
+        "options": [
+          "A: Se puede alcanzar un nivel 3 de capacidad en un área de práctica aunque no hayan definidos grupos de práctica de nivel de evolución 3 dentro del área de práctica",
+          "B: La evaluación de tipo “benchmark appraisal” se realiza como segunda oportunidad, cuando la primera evaluación no ha sido superada con éxito",
+          "C: En caso de que una evaluación no resulte exitosa la compañía puede volver a evaluarse formalmente con una evaluación de tipo “evaluation appraisal”",
+          "D: Actualmente una compañía puede evaluarse en CMMi con un SCAMPI A, B o C"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "En qué deriva una especificación de requisitos errónea:",
+        "options": [
+          "A: En un producto con funciones correctas",
+          "B: En un producto con errores difíciles de corregir",
+          "C: En un producto con errores ocultos",
+          "D: En un producto con errores corregibles"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "La principal ventaja de usar técnicas formales en el desarrollo de software consiste en:",
+        "options": [
+          "A: Su interés como alternativa para sustituir completamente a las técnicas intuitivas más al uso, pero poco rigurosas, como los DFD, ER, etc.",
+          "B: Su capacidad para describir sistemas con precisión y poder comprobar el cumplimiento o no de propiedades sobre los mismos, a modo de demostración de teoremas, por ejemplo",
+          "C: La existencia de numerosas y potentes herramientas CASE en el mercado con facilidades de edición, gráficos y ayudas muy usables",
+          "D: Su facilidad de aprendizaje"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "La mejora de la sostenibilidad ambiental en organizaciones TIC se puede reflejar en:",
+        "options": [
+          "A: Evitar el retrabajo y tener menos errores",
+          "B: Gastar menos tiempo y esfuerzo de desarrollo",
+          "C: Ahorro de recursos utilizados y menor mantenimiento posterior",
+          "D: Todas las anteriores"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "Con respecto a la información de trazabilidad¿Cuál de las siguientes afirmaciones es verdadera?",
+        "options": [
+          "A: Puede facilitar la reutilización de los componentes del producto mediante la identificación de paquetes de requisitos, diseños, códigos, pruebas y otros artefactos relacionados",
+          "B: Puede facilitar la reutilización de los componentes del producto al identificar solo los paquetes de diseños y códigos relacionados.",
+          "C: Puede facilitar la reutilización de los componentes del producto al identificar solo los paquetes de identificación del código y las pruebas relacionadas.",
+          "D: Ninguna de las anteriores"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "En un proyecto de desarrollo de software para gestionar el inventario completo de una gran empresa de distribución, con almacenes en 7 comunidades autónomas, y donde el cliente exige que todos los procesos queden muy bien documentados:",
+        "options": [
+          "A: Recomendaría usar un método iterativo e incremental, como RUP o el llamado proceso de Larman",
+          "B: Recomendaría usar un método ágil, como MAGERIT o SCRUM",
+          "C: Recomendaría usar un método ágil, como SCRUM o KANBAN",
+          "D: Recomendaría usar un método iterativo e incremental como MAGERIT o ITIL"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Como empresa de desarrollo hemos obtenido un contrato para realizar un proyecto importante, por 700.000€, a realizar en el plazo de 1 año. Identificamos el riesgo de no tener personal suficientemente preparado. Indica posibles medidas de salvaguarda:",
+        "options": [
+          "A: Si hay tiempo suficiente, formar a nuestro personal actual en las tecnologías necesarias para ese proyecto",
+          "B: Renunciar al proyecto, para no deteriorar la imagen de la empresa, y optar a proyectos más manejables",
+          "C: Contratar más personal con talento suficiente para el proyecto",
+          "D: A y C son correctas"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "Como responsable de la identificación de riesgos en un proyecto complejo, qué técnicas de recopilación de información utilizarías para esta identificación :",
+        "options": [
+          "A: Entrevistas, Análisis de Debilidades, Amenazas, Fortalezas y Oportunidades (DAFO)",
+          "B: Tormenta de Ideas, Técnica Delphi (entrevistas a participantes experimentados, interesados y expertos)",
+          "C: Cualquiera de las anteriores",
+          "D: Ninguna de las anteriores"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "En el método del camino crítico (CPM) indica qué valor asignamos como fecha de Terminación más Tardía (TT) en el recorrido de derecha a izquierda, para el nodo de terminación del proyecto",
+        "options": [
+          "A: Ningún valor para TT. En el recorrido de derecha a izquierda se trabaja con la fecha de Inicio más Tardía (IT), no con TT",
+          "B: Se asigna el valor de TT que haya resultado de la estimación previa realizada externamente por uno o varios expertos, usando un método tipo DELPHI, sin tener en cuenta las fechas IP, TP, IT",
+          "C: Se copia la última fecha de terminación más temprano (TP) fecha calculada para ese nodo, TT (nodo)= TP (nodo)",
+          "D: Se copia la última fecha de inicio más temprano (IP), en el recorrido de izquierda a derecha;  fecha calculada para ese nodo, TT (nodo)= IP (nodo)"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "Indica qué elemento o componente de los siguientes NO forma parte de la información de entrada necesaria para aplicar la técnica de puntos de función de Albrecht",
+        "options": [
+          "A: Entradas Externas, procesos en los que se introducen datos y que suponen la actualización de ficheros internos",
+          "B: Ficheros Externos, o grupos lógicos de datos de interfaz",
+          "C: Salidas Externas, procesos en los que se envían datos al exterior de la aplicación con algún tratamiento previo (derivados)",
+          "D: Todos los anteriores forman parte de la información de entrada necesaria"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "En Ingeniería de Requisitos, ¿qué se entiende por “baseline”?",
+        "options": [
+          "A: Objetivos de alto nivel de la organización o del cliente del sistema o producto",
+          "B: Conjunto de requisitos identificados y acordados en un instante de tiempo determinado",
+          "C: El acto de aprobación de los requisitos por parte del cliente",
+          "D: Ninguna de las anteriores"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Indicar la respuesta que incluye sólo actividades pertenecientes a los procesos de control de un proyecto, de las siguientes:",
+        "options": [
+          "A: Estimar costes, Identificar y Analizar Cualitativamente  los Riesgos, Medir los resultados e Iniciar acciones correctivas",
+          "B: Estimar costes, Identificar y Analizar Cuantitativamente  los Riesgos e Iniciar acciones correctivas",
+          "C: Establecer sistemas de monitorización e informes,  Medir los resultados e Iniciar acciones correctivas",
+          "D: Cualquiera de las anteriores"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "En relación con la Lista de Producto (PB, Product Backlog) en SCRUM, indica la respuesta CORRECTA:",
+        "options": [
+          "A: Los programadores del equipo de trabajo son directa y solidariamente los únicos responsables del PB, y de la priorización de las historias de usuario que contiene",
+          "B: El Scrum Master define las prioridades de las historias de usuario en el PB",
+          "C: El Product Owner es el principal responsable del PB",
+          "D: Ninguna de las anteriores es correcta"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "De acuerdo con el Vocabulario estándar de la I.S. y de sistemas de ISO/IEC/IEEE, “Análisis de Requisitos” es:",
+        "options": [
+          "A: El proceso de estudiar las necesidades de los usuarios para conseguir una definición de requisitos de software, hardware o de sistemas",
+          "B: El proceso de estudiar y refinar requisitos de software, hardware o de sistemas",
+          "C: A y B  son correctas",
+          "D: Ninguna de las anteriores"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "La empresa que desarrolla el caso de estudio Cruceristas desea conseguir el nivel 2 de madurez en CMMi-DEV, V3.0. Para ello,",
+        "options": [
+          "A: Debe incluir todas las denominadas áreas de práctica core hasta alcanzar en cada una de ellas el nivel 2 de evolución",
+          "B: Debe incluir todas las denominadas áreas de práctica core más Technical Solution y Product Integration",
+          "C: Debe incluir un subconjunto de las denominadas áreas de práctica core más Technical Solution y Product Integration",
+          "D: Debe incluir solamente un subconjunto de las denominadas áreas de práctica core hasta alcanzar en cada una de ellas el nivel 2 de evolución"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "¿Qué características introduce las especificaciones formales en ingeniería de software?",
+        "options": [
+          "A: Crear un contrato sin ambigüedades entre proveedores y clientes",
+          "B: Comprensión de propiedades intrínsecas del software a construir",
+          "C: Reducción significativa de tiempos y costes de desarrollo en las etapas tempranas",
+          "D: A y B son verdaderas"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "Para alcanzar el nivel 5 de madurez en CMMi, v3.0, en la vista de desarrollo:",
+        "options": [
+          "A: Basta con conseguir el mayor nivel de capacidad (CL3) en las áreas de práctica que disponen de nivel 5 de evolución",
+          "B: Es necesario conseguir el mayor nivel de capacidad (CL3) en TODAS las áreas de práctica del modelo para esta vista",
+          "C: Basta con conseguir el mayor nivel de capacidad (CL3) en las áreas de práctica que disponen de nivel 4 y 5 de evolución, para permitir el paso sencillo desde el nivel 3 al 5 de madurez",
+          "D: Como en B, pero extendido además a todas las áreas de la vista de CMMi v3.0 para Servicios, con la que está muy ligada"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "En PMBOK, los 12 principios de la dirección de proyectos están alineados...",
+        "options": [
+          "A: Con valores como la responsabilidad, honestidad, imparcialidad y respeto",
+          "B: Con valores como competitividad, liderazgo y capacidad de innovación",
+          "C: Con valores ligados a las denominadas soft skills, o habilidades blandas, como motivación y capacidad de comunicación",
+          "D: Los principios de PMBOK no mencionan alineamientos con valores, es un estándar de tipo técnico"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Ante un conjunto de riesgos con impacto positivo en el proyecto (oportunidades), se deben intentar aprovechar con mayor énfasis los que tienen",
+        "options": [
+          "A: Alta probabilidad, alto impacto",
+          "B: Alta probabilidad, bajo impacto",
+          "C: Baja probabilidad, bajo impacto",
+          "D: Baja probabilidad, alto impacto"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Indique, con respecto a los casos de uso, qué afirmación es VERDADERA:",
+        "options": [
+          "A: Los casos de uso normalmente representan requisitos no funcionales",
+          "B: Los casos de uso son fáciles de comprender y validar por parte de los usuarios",
+          "C: Los casos de uso se emplean como técnica para la especificación de requisitos pero no son de utilidad como técnica de recogida de requisitos",
+          "D: Los casos de uso, a diferencia de otras técnicas de especificación de requisitos, guían todo el proceso de desarrollo"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Para estimar los costes de sistemas software podemos utilizar técnicas de estimación...",
+        "options": [
+          "A: Basadas tanto en el producto como en el proceso",
+          "B: Basadas solo en el producto",
+          "C: Basadas solo en el proceso",
+          "D: No existen técnicas de estimación de sistemas software basadas en el producto ni en el proceso"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Un diagrama de BurnDown del Sprint muestra, cada día:",
+        "options": [
+          "A: El coste efectivo del trabajo realizado hasta ese día, según su valor económico",
+          "B: Mediante tarjetas o \"post it\", el estado en que se encuentra cada Historia de Usuario o Tarea (pendiente, en proceso, terminada,...)",
+          "C: Una estimación de cuánto trabajo queda, hasta que el equipo haya terminado",
+          "D: El nivel de desgaste o cansancio físico, de cada miembro del equipo de desarrollo, de forma individualizada"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "En Gestión de Proyectos, la noción de outcome (resultado):",
+        "options": [
+          "A: Coincide con la noción de output (salida), indicando cualquier artefacto producido a lo largo del proyecto",
+          "B: Coincide con la noción de impacto, indicando los beneficios directos producidos en la organización que realiza el proyecto",
+          "C: Se refiere a aquellos outputs (salidas) que ofrecen algún tipo de valor al cliente",
+          "D: Se refiere a aquellos artefactos producidos con el objetivo de facilitar el seguimiento del proyecto a su director"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Con las debidas precauciones, la reutilización de requisitos puede tener el(los) siguiente(s) beneficio(s):",
+        "options": [
+          "A: Mejoras en la calidad",
+          "B: Mejoras en la productividad",
+          "C: Mejoras en la sostenibilidad",
+          "D: Todas las anteriores"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "Las reservas de gestión de un proyecto",
+        "options": [
+          "A: Forman parte tanto del presupuesto del proyecto como de su Línea Base de Coste",
+          "B: Están incluidas en el presupuesto del proyecto, pero no de su Línea Base de Coste",
+          "C: Forman parte de la Línea Base de Coste del proyecto, pero no del presupuesto del proyecto",
+          "D: No se incluyen ni en el presupuesto ni en la Línea Base de Coste del proyecto, se asignan solo a la Gestión de Riesgos"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Los principales tipos de requisitos considerados por CMMi son:",
+        "options": [
+          "A: Requisitos del cliente, de producto y de componentes de producto",
+          "B: Requisitos del cliente, de empresa y de producto",
+          "C: Requisitos funcionales, no funcionales y específicos de producto",
+          "D: Ninguna de las  anteriores"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "De acuerdo al estándar IEEE Std. 830-1998, un documento de especificación de requisitos software NO debe incluir:",
+        "options": [
+          "A: Requisitos de restricciones de diseño",
+          "B: Requisitos de proyecto",
+          "C: Requisitos de rendimiento",
+          "D: Todas las anteriores"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Indica cuál(es) de las siguientes técnicas y/o herramientas podemos usar para realizar el Análisis Cualitativo de los riesgos de un proyecto:",
+        "options": [
+          "A: Entrevistas/reuniones con participantes seleccionados",
+          "B: Evaluación de probabilidad e impacto de los riesgos",
+          "C: Categorización de los riesgos",
+          "D: Todas las anteriores"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "En Ingeniería de Requisitos, ¿qué se entiende por “stakeholder”?",
+        "options": [
+          "A: Persona que sujeta una estaca (por ejemplo, para controlar al equipo de desarrollo)",
+          "B: Persona, grupo u organización con un interés directo o indirecto en un producto o proyecto",
+          "C: Persona que apuesta en un casino por el éxito de un proyecto, frente a otros que apuestan por lo contrario",
+          "D: Persona, no grupo ni organización,  con un interés directo o indirecto en un producto o proyecto"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "El requisito de un SRS “la aplicación mostrará un menú emergente con publicidad de la empresa, en los dos segundos siguientes a la selección del producto para su detalle informativo”:",
+        "options": [
+          "A: Limita, o concreta, la ocurrencia de la función “mostrar menú emergente”",
+          "B: Es un requisito de empresa y como tal no puede figurar en el SRS",
+          "C: Sólo define un objeto de interfaz, no funcional",
+          "D: Ninguna de las anteriores"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "En relación con las fechas de inicio/terminación de una determinada actividad en un proyecto, Indica la ecuación correcta, siendo IP: Inicio Pronto; TP: Terminación más pronta; IT: Inicio más tardío; TT: Terminación más tardía",
+        "options": [
+          "A: TP= IP + Duración de la tarea o actividad",
+          "B: IT= TT+Duración de la tarea o actividad",
+          "C: TP= IP - Duración de la tarea o actividad",
+          "D: Las dos primeras son correctas"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Una empresa TIC que desarrolla el caso de estudio \"Cruceristas\", quiere adoptar CMMi para mejorar solamente las áreas relacionadas con la gestión y el desarrollo de requisitos. En ese caso:",
+        "options": [
+          "A: CMMi no indica nada sobre los requisitos",
+          "B: Puede definir un nivel de capacidad de 0 a 5",
+          "C: Puede definir una vista para la evaluación",
+          "D: Ninguna de las anteriores"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "En relación con los dominios de desempeño de PMBOK, indica la respuesta FALSA:",
+        "options": [
+          "A: Contiene un dominio de desempeño de gestión de los interesados  que trata la gestión de todos los stakeholders del proyecto",
+          "B: Contiene un dominio de desempeño de gestión de la sostenibilidad",
+          "C: Contiene un dominio de desempeño de medición, orientado a la estimación de los proyectos y a facilitar su seguimiento",
+          "D: Contiene un dominio de desempeño de enfoque de desarrollo y ciclo de vida"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Para poder clasificar y priorizar numéricamente los riesgos sobre un determinado objetivo del proyecto informático:",
+        "options": [
+          "A: Usamos la Estructura de Desglose del Riesgo, donde se establecen directamente los valores numéricos obtenidos de las tablas de MAGERIT",
+          "B: Usamos la denominada matriz de probabilidad e impacto, donde cada objetivo del proyecto es clasificado de acuerdo con su probabilidad de ocurrencia y el impacto sobre un riesgo, en caso de que ocurra",
+          "C: Usamos la Estructura de Desglose de Trabajo, estableciendo para cada actividad la probabilidad del impacto de que ocurra el riesgo sobre esa actividad",
+          "D: Usamos la denominada matriz de probabilidad e impacto, donde cada riesgo es clasificado de acuerdo con su probabilidad de ocurrencia y el impacto sobre un objetivo, en caso de que ocurra"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "Cuando se observan desviaciones significativas del proyecto con respecto a lo programado habrá que...",
+        "options": [
+          "A: Replanificar el proyecto",
+          "B: Cancelar el proyecto, antes de que las pérdidas sean importantes",
+          "C: Renegociar el plan del proyecto con los clientes",
+          "D: A y C serían opciones válidas"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "Que una tarea forme parte de un camino crítico en una planificación de un proyecto indica:",
+        "options": [
+          "A: Que podemos retrasarnos en esa tarea, sin perjudicar la fecha de finalización del proyecto",
+          "B: Que la holgura de esa tarea es mayor que cero, por lo que cualquier retraso en su realización implicaría un retraso en el proyecto",
+          "C: Que la holgura de esa tarea es cero, por lo que cualquier retraso en su realización implicaría un retraso en el proyecto",
+          "D: Ninguna de las anteriores"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Marca la opción CORRECTA sobre CMMi:",
+        "options": [
+          "A: Se estructura en categorías > áreas de prácticas > áreas de capacidad",
+          "B: La versión 3.0 del modelo CMMi es gratuita",
+          "C: A día de hoy se siguen realizando evaluaciones oficiales CMMi v1.3",
+          "D: Ninguna de las anteriores"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "¿En qué reuniones de Scrum se presenta el incremento del producto y se orientan las discusiones hacia el producto y el cliente?",
+        "options": [
+          "A: En las reuniones de planificación del Sprint",
+          "B: En las reuniones diarias de Scrum",
+          "C: En las reuniones de revisión del Sprint",
+          "D: En las reuniones de retrospectiva del Sprint"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Cuando tratamos de trazabilidad en relación con los requisitos (como por ejemplo, en CMMi):",
+        "options": [
+          "A: Nos referimos exclusivamente  a trazabilidad entre requisitos del mismo o de distintos documentos de requisitos",
+          "B: Nos referimos a las relaciones entre requisitos en general,  y entre estos y cualquier otro artefacto  del desarrollo que sea posterior a la especificacion de requisitos",
+          "C: Nos referimos exclusivamente a trazabilidad entre requisitos del mismo documento",
+          "D: Como en B, y además a la trazabilidad de los requisitos con cualquier otro elemento relacionado, existente de forma previa a la especificación de requisitos"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "La Planificación de la Respuesta a los Riesgos en proyectos, según PMBOK:",
+        "options": [
+          "A: Persigue desarrollar opciones y determinar acciones para mejorar las oportunidades a los objetivos del proyecto, exclusivamente",
+          "B: Persigue desarrollar opciones y determinar acciones para reducir las amenazas a los objetivos del proyecto, exclusivamente",
+          "C: Persigue desarrollar opciones y determinar acciones tanto para para mejorar las oportunidades  como para reducir las amenazas a los objetivos del proyecto",
+          "D: La Planificación de la Respuesta a los Riesgos no es un proceso de PMBOK, sino del método de Análisis y Gestión de Riesgos MAGERIT, exclusivamente"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Indica la respuesta FALSA",
+        "options": [
+          "A: PMBOK es una guía para la gestión y dirección de proyectos en cualquier ámbito (ingeniería, software, construcción,...)",
+          "B: En PMBOK se consideran enfoques adaptativos o ágiles, además de los prescriptivos y de los híbridos",
+          "C: PMBOK organiza sus procesos tanto en dominios de desempeño  como en principios de la dirección de proyectos",
+          "D: PMBOK es una guía para la gestión y dirección de proyectos TIC, pero no es aplicable en otros sectores como la construcción o la defensa"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "En mi empresa me piden que seleccione un método o guía para analizar y gestionar los riesgos de nuestros sistemas de información en funcionamiento, hardware, software, personal, etc…Para ello:",
+        "options": [
+          "A: Usaría MAGERIT",
+          "B: Usaría  PMBOK, en particular las recomendaciones del llamado dominio del desempeño de la incertidumbre",
+          "C: Podría usar tanto MAGERIT como las recomendaciones del llamado dominio del desempeño de la incertidumbre de PMBOK para ese fin",
+          "D: Ninguna de las otras"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "¿Qué componentes debe tener un lenguaje para que una especificación realizada en dicho lenguaje se considere formal?",
+        "options": [
+          "A: Sintaxis, semántica y teoría de prueba",
+          "B: Representación gráfica, representación textual y una representación mixta que una a ambas",
+          "C: Actores, escenarios, sistema y límites del mismo",
+          "D: Ninguna de las anteriores"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "¿Qué son las herramientas CARE?",
+        "options": [
+          "A: Herramientas que facilitan el trabajo mediante la representación de requisitos con métodos formales",
+          "B: Herramientas que facilitan el trabajo, permitiendo la definición y organización de requisitos en un determinado lenguaje formal",
+          "C: Herramientas que facilitan el trabajo, permitiendo la definición, organización, almacenamiento y gestión de los requisitos",
+          "D: Son exactamente lo mismo que las denominadas CASE, de uso por ingenieros de software"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "El método COCOMO de estimación de costes del software, utiliza:",
+        "options": [
+          "A: Un mismo modelo, con independencia del tipo o sector  de mercado al que pertenece el sistema software a estimar",
+          "B: COCOMO no considera ningún modelo en particular según el tipo o sector de mercado al que pertenece el sistema software a estimar",
+          "C: Cinco modelos diferentes, que se aplican a distintos sistemas software, según el tipo o sector de mercado al que estos pertenezcan",
+          "D: Tres modelos diferentes, que se aplican a distintos sistemas software, según el tipo o sector de mercado al que estos pertenezcan"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "Indica qué acciones se recomienda tomar en caso de un proyecto descontrolado (proyecto en crisis):",
+        "options": [
+          "A: Realizar un estudio \"postmortem\" de la crisis, para examinar qué fue mal, identificar problemas sistemáticas y documentar lo aprendido",
+          "B: Reasignar recursos, permitiendo la utilización en su caso de equipos más rápidos de otros proyectos",
+          "C: Establecer una fecha límite de finalización de la crisis, a partir de la cual, si se sobrepasa, debería replantearse la viabilidad del proyecto",
+          "D: Todas las anteriores"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "Indica la sentencia CORRECTA:",
+        "options": [
+          "A: La línea base del cronograma del proyecto es una instancia del cronograma del proyecto que se toma como planificación concreta del proyecto",
+          "B: El cronograma del proyecto es idéntico al modelo de programación",
+          "C: El modelo de programación forma parte del  cronograma del proyecto excluyendo la información sobre calendario y fechas de festivos",
+          "D: Ninguna de las anteriores es correcta"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "¿Cuál de los siguientes enfoques propone encontrar modelos comunes o genéricos, puntos de variabilidad y modos de instanciación para generar modelos concretos?",
+        "options": [
+          "A: Análisis de dominio",
+          "B: Patrones de requisitos",
+          "C: Desarrollo ágil",
+          "D: Ninguno de los anteriores"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Los denominados KPI (Key Performance Indicator o indicadores clave de desempeño):",
+        "options": [
+          "A: Son medidas cuantificables utilizadas para evaluar el éxito de un proyecto",
+          "B: Pueden servir para predecir cambios o tendencias en el proyecto",
+          "C: Pueden servir para medir los entregables o eventos del proyecto",
+          "D: Todas las anteriores son ciertas"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "Para calcular el camino crítico en un proyecto, se utiliza el método:",
+        "options": [
+          "A: CPM (Critical path method),  como viene indicado por su nombre",
+          "B: PF (Técnica de puntos función)",
+          "C: CPM o PF , indistintamente",
+          "D: Diagramación de Gantt, indicando hitos de inicio y terminación"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Si quiero certificarme oficialmente como experto en PMBOK:",
+        "options": [
+          "A: Tengo que acudir al Project Management Institute (PMI) donde me ofrecen una única certificación reconocida",
+          "B: Tengo que acudir al Project Management Institute (PMI) donde me ofrecen varios tipos de certificaciones reconocidas",
+          "C: Sólo las universidades pueden ofrecer certificaciones reconocidas por la empresa, como experto en  PMBOK",
+          "D: Ninguna de las anteriores"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "En un proyecto de desarrollo de una app para seguimiento de alergias al pólen, necesitamos describir muy claramente la trazabilidad entre requisitos. Para ello:",
+        "options": [
+          "A: No podemos usar Historias de Usuario, que no dan cuenta de la trazabilidad, sólo requisitos textuales convencionales siguiendo estándares del tipo de IEEE 830-1998 o bien ISO/IEC/IEEE 29148-2011",
+          "B: Podemos usar tanto Historias de Usuario como requisitos textuales convencionales siguiendo estándares del tipo de IEEE 830-1998 o bien ISO/IEC/IEEE 29148-2011",
+          "C: Como en B, pero añadiendo obligatoriamente un árbol o matriz de trazabilidad a la documentación de SCRUM",
+          "D: No podemos usar requisitos textuales convencionales siguiendo estándares del tipo de IEEE 830-1998 o bien ISO/IEC/IEEE 29148-2011, que no dan cuenta de la trazabilidad, sólo Historias de Usuario"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "En cuanto a las cifras sobre evaluaciones en CMMi v3.0:",
+        "options": [
+          "A: La cantidad de evaluaciones decrementa con los años",
+          "B: En el continente americano es donde más evaluaciones se realizan",
+          "C: Asia, con China a la cabeza, es el continente donde más evaluaciones se están realizando en los últimos años",
+          "D: Ninguna de las anteriores"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "El tiempo y coste total de un proyecto está estimado, respectivamente,  en 1 mes y  1000 euros. En relación con el Análisis y Gestión de Riesgos contemplado en PMBOK, para este proyecto:",
+        "options": [
+          "A: Aplicaría de forma rigurosa todos sus procesos, incluyendo la responsabilidad de la gestión de los riesgos en una persona que se dedique exclusivamente a esta tarea a jornada completa",
+          "B: Aplicaría de forma rigurosa todos sus procesos, incluyendo el cálculo detallado de todos sus riesgos, probabilidades e impactos sobre todos los objetivos del proyecto",
+          "C: Las dos anteriores",
+          "D: Ninguna de las anteriores, el coste del proyecto no justifica la realización con tanto detalle de estas actividades"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "En MAGERIT, la estimación de la exposición efectiva de un activo a una amenaza se denomina",
+        "options": [
+          "A: Vulnerabilidad",
+          "B: Impacto",
+          "C: Riesgo",
+          "D: Nivel, o Grado, de Riesgo efectivo"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Indica la relación de jerarquía CORRECTA en métodos ágiles como SCRUM que usan historias de usuario:",
+        "options": [
+          "A: Una historia de usuario puede contener tareas, pero no temas",
+          "B: Una historia de usuario puede contener tareas y también temas",
+          "C: Una historia de usuario puede contener tanto tareas como “epics”",
+          "D: Un “epic” contiene tanto historias de usuario como temas"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "La certificación ItMark:",
+        "options": [
+          "A: Está orientada a grandes empresas",
+          "B: Tiene una amplia presencia en América Latina",
+          "C: Está diseñada para procesos industriales en general",
+          "D: Ninguna de las anteriores"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "En el proyecto en curso se detecta la amenaza, para el objetivo de calidad,  de  \"90% de los programadores contratados son alumnos en prácticas\", con una probabilidad de ocurrencia de 0,90 y un impacto de 0,80 (escala 0-1). El riesgo es calificado como:",
+        "options": [
+          "A: Alto",
+          "B: Moderado",
+          "C: Bajo",
+          "D: No se considera un riesgo, si pensamos adoptar medidas de salvaguarda, como formación intensiva para esos programadores en prácticas"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Indique qué afirmación es FALSA:",
+        "options": [
+          "A: El modelado mediante determinados diagramas está incluido en la disciplina de Ingeniería de Requisitos, como una alternativa para la representación de los requisitos",
+          "B: Se pueden definir métricas sobre los requisitos",
+          "C: Cuando la decisión es comprar un producto ya existente en el mercado es inútil realizar una especificación de requisitos previa",
+          "D: La comunicación de los requisitos forma parte de la disciplina de Ingeniería de Requisitos y facilita la incorporación de una cultura de requisitos en la organización"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Los tipos de evaluaciones que se definen en relación con CMMI 3.0 son:",
+        "options": [
+          "A: Benchmark Appraisal, Sustainment Appraisal, Action Plan Reappraisal, Evaluation Appraisal",
+          "B: Benchmark Appraisal, Sustainment Appraisal, Action Plan Reappraisal, SCAMPI A",
+          "C: Benchmark Appraisal, Sustainment Appraisal, Action Plan Reappraisal, SCAMPI A y SCAMPI B",
+          "D: Solo hay una: Evaluation Appraisal"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Indica qué conjunto de datos seríá más importante, y más útil, en relación con las actividades de Seguimiento y Control aplicado a los costes de un proyecto",
+        "options": [
+          "A: Valor Planificado (PV), Valor Ganado (EV), Reserva para Contingencias (RC)",
+          "B: ROI (Retorno de la inversión),  Valor Planificado (PV) y Valor Ganado (EV), para saber cómo vamos en relación al cronograma",
+          "C: Valor Planificado (PV), Valor Ganado (EV), Coste Real (AC)",
+          "D: Valor Ganado (EV),  Coste Real (AC), Reservas de gestión (RG)"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Indica la respuesta VERDADERA:",
+        "options": [
+          "A: PMBOK es el único método reconocido en gestión de proyectos, siguiendo un enfoque prescriptivo",
+          "B: PMBOK e ITIL son  ambos métodos reconocidos  en gestión de proyectos, siguiendo un enfoque prescriptivo",
+          "C: PMBOK, PRINCE2  e ISO 21500:2012 son  métodos reconocidos  en gestión de proyectos, que pueden seguir un enfoque prescriptivo",
+          "D: PMBOK y SCRUM son  ambos métodos reconocidos  en gestión de proyectos, siguiendo un enfoque prescriptivo"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "El requisito “La sala de servidores dispondrá de extintores y armarios ignífugos” y en relación con lo que indica el estándar IEEE 830-1998:",
+        "options": [
+          "A: No puede aparecer en el SRS, ya que es un requisito de sistema y por tanto debería estar solamente en el SyRS",
+          "B: No puede aparecer en el SRS, debido a que no es un requisito de software",
+          "C: Puede estar incluido en el SRS, como un requisito de seguridad",
+          "D: A y B son ciertas"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Indica la respuesta FALSA de las siguientes en relación con la Oficina de Gestión de Proyectos (PMO)",
+        "options": [
+          "A: El Director del Proyecto tiene una visión más detallada de la marcha de un determinado proyecto, que la que tiene la PMO",
+          "B: La PMO optimiza el uso de recursos compartidos de la organización en todos los proyectos en marcha",
+          "C: La PMO puede supervisar proyectos concretos directamente",
+          "D: La aplicación de PMBOK en una organización exige necesariamente la creación previa de una PMO"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "Una vista del modelo CMMi v3.0:",
+        "options": [
+          "A: Es una selección predefinida de áreas de práctica",
+          "B: Permiten acometer una evaluación de forma más general",
+          "C: Son 3, desarrollo, servicios y gestión de activos",
+          "D: Ninguna de las anteriores"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "En relación con las fases, eventos o \"bloques de tiempo\", un proyecto SCRUM tiene:",
+        "options": [
+          "A: Una única fase, compuesta por un número de sprints determinados",
+          "B: Dos fases: Planificación del proyecto y conjunto de sprints o iteraciones",
+          "C: Tres fases: Planificación del proyecto, conjunto de sprints o iteraciones y fase de cierre o clausura",
+          "D: Tres fases: Planificación del proyecto, conjunto de sprints o iteraciones y conjunto de reuniones de Revisión de los Sprints"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "¿Cuál de los siguientes requisitos contribuiría más a mejorar la sostenibilidad en el caso de los cruceristas?",
+        "options": [
+          "A: Sólo los usuarios registrados podrán realizar reservas de un crucero",
+          "B: La página principal mostrará gifts y animaciones para conseguir atraer a usuarios visitantes aún no registrados",
+          "C: La aplicación generará documentos impresos para aquellos que sean identificados como imprescindibles en papel, siendo el resto archivos pdf",
+          "D: Se adoptarán criterios de diseño de las páginas basado en criterios multicolor, con el fin de hacer muy atractiva la aplicación"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Indica qué técnica o método sería más adecuado para representar la secuencia de actividades en un plan de proyecto",
+        "options": [
+          "A: Estructura de Desglose del Trabajo (EDT)",
+          "B: Método de diagramación por precedencia (PDM), donde los nodos representan actividades y las flechas las dependencias",
+          "C: Método de diagramación con flechas (ADM), donde las flechas representan actividades y los nodos las dependencias e hitos de inicio/finalización de actividad",
+          "D: Cualquiera de los dos anteriores (PDM, ADM) sería una alternativa adecuada"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "Indica la respuesta VERDADERA, según se consideran en PMBOK:",
+        "options": [
+          "A: Un proyecto puede contener tanto programas como portafolios",
+          "B: Un portafolio puede contener tanto programas como proyectos individuales",
+          "C: Un portafolio solo puede contener programas y/o sub portafolios",
+          "D: Un programa puede contener varios proyectos así como sub programas y sub portafolios"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Entre los objetivos de los requisitos, NO se encuentra:",
+        "options": [
+          "A: Documentar los cambios realizados sobre los modelos de diseño",
+          "B: Servir como soporte para la verificación y validación de los productos obtenidos",
+          "C: Proporcionar la base para el diseño de software",
+          "D: Ninguna de las anteriores constituye un objetivo de los requisitos"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "La Gestión de Riesgos en proyectos TIC, se abordan según PMBOK por parte del:",
+        "options": [
+          "A: Dominio de desempeño de la Entrega",
+          "B: Dominio de desempeño de la Incertidumbre",
+          "C: Dominio de desempeño de la Medición",
+          "D: Ninguno de los anteriores, este tipo de riesgos en proyectos se aborda con otros métodos, como MAGERIT"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "¿Cuál de los siguientes es un enfoque basado en la reutilización?",
+        "options": [
+          "A: Patrones de requisitos",
+          "B: Método MAGERIT",
+          "C: Método SIREN",
+          "D: A y C son correctas"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "¿Cuál de los siguientes servicios NO son habituales en una herramienta CARE convencional (como Doors o ReqView)?",
+        "options": [
+          "A: Integración con otras herramientas",
+          "B: Detección de errores en el contenido de los requisitos introducidos",
+          "C: Generación de informes de alto nivel",
+          "D: Permitir el uso de plantillas para la documentación del proyecto"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "En el desarrollo de una app de gestión de mascotas con Scrum, la frase: Como usuario sin autenticar quiero iniciar sesión en el sistema indicando mi correo electrónico y mi contraseña para poder actuar como usuario autenticado",
+        "options": [
+          "A: Dado el nivel de abstracción y detalle con el que está expresado, sólo podría ser considerado como una tarea en Scrum",
+          "B: Dado el nivel de abstracción y detalle con el que está expresado, sólo podría ser considerado como un “epic” en Scrum",
+          "C: Tal y como está redactado, sólo podría considerarse como una historia de usuario",
+          "D: Podría considerarse tanto un requisito convencional como una historia de usuario"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "Ante un conjunto de amenazas identificadas, con impacto negativo en el proyecto, se deben intentar eliminar las que tienen",
+        "options": [
+          "A: Alta probabilidad, alto impacto",
+          "B: Alta probabilidad, bajo impacto",
+          "C: Baja probabilidad, alto impacto",
+          "D: Todos los riesgos y amenazas deben eliminarse, con independencia de su probabilidad o impacto"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "En Ingeniería del Software, ¿cuál es la diferencia entre el ciclo de vida y el ciclo de desarrollo?",
+        "options": [
+          "A: El ciclo de vida engloba desde la concepción del software hasta su retirada mientras que el ciclo de desarrollo va desde el análisis hasta la entrega al usuario",
+          "B: En ambos casos, el ciclo comienza al inicio del desarrollo del software, pero el ciclo de desarrollo engloba hasta el fin de su uso mientras que el ciclo de vida llega hasta la entrega al cliente",
+          "C: En ambos casos, el ciclo finaliza con la retirada del software, pero el ciclo de vida comienza en la concepción del producto mientras que el ciclo de desarrollo comienza al inicio del desarrollo",
+          "D: No existen diferencias entre estos conceptos, hacen referencia a lo mismo"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "En relación con la información sobre el rendimiento de un proyecto, el Valor Ganado (EV) es:",
+        "options": [
+          "A: El importe que llevamos ganado (como Beneficio) hasta la fecha en la realización del proyecto",
+          "B: El valor del trabajo presupuestado hasta la fecha, se haya completado o no (Presupuesto)",
+          "C: El importe que llevamos realmente gastado (Coste Real) en el proyecto, por el trabajo completado hasta la fecha",
+          "D: El valor del trabajo completado hasta la fecha (Trabajo Realizado), expresado en términos del presupueso aprobado asignado a dicho trabajo"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "En relación con los métodos de diagramación por precedencia para representar la planificación y dependencias de las tareas:",
+        "options": [
+          "A: Los métodos de diagramación por precedencia representan las actividades y desglose de las mismas, pero no sus dependencias",
+          "B: Las flechas representan actividades, los nodos representan dependencias entre actividades",
+          "C: Las flechas representan dependencias entre actividades, los nodos representan actividades",
+          "D: Se puede adoptar cualquiera de las interpretaciones indicadas en las dos respuestas anteriores B o C"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "Las unidades de especificación de sistemas o software en Z son:",
+        "options": [
+          "A: Operaciones, denotando los cambios de estado, exclusivamente",
+          "B: Esquemas y Operaciones, denotando respectivamente estados y sus cambios",
+          "C: Esquemas denotando los estados, exclusivamente",
+          "D: No existen unidades de especificación en Z, ésta se realiza de forma compacta, no modular, es uno de los principales problemas de Z"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "En cuanto al impacto (coste) de los cambios según la fase en que se producen, ¿En qué fase es mayor este impacto?",
+        "options": [
+          "A: Definición/Requisitos",
+          "B: Desarrollo (Análisis, Diseño, Programación)",
+          "C: Pruebas unitarias y de integración",
+          "D: Después de la entrega"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "¿Cuál de las siguientes sería una métrica basada en el proceso?",
+        "options": [
+          "A: La cantidad de requisitos que han sido rechazados por el cliente en la especificación denominada baseline",
+          "B: El número de líneas de código del producto final",
+          "C: Los llamados puntos de función sin ajustar (PFSA)",
+          "D: La velocidad de programación, medida en líneas de código producidas por jornada de trabajo"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "Una técnica formal matemática, aplicada a la especificación de software, incluye necesariamente:",
+        "options": [
+          "A: Una notación o lenguaje formal, basado en una teoría matemática o lógica",
+          "B: Una notación o lenguaje formal y un procedimiento o modelo de proceso indicando los pasos a seguir en su aplicación",
+          "C: Una notación o lenguaje formal que sea ejecutable, para poder construir prototipos funcionales",
+          "D: La utilización de especificaciones algebraicas, basadas en lógica ecuacional"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "En Ingeniería de Requisitos, “especificación de requisitos software” se entiende como:",
+        "options": [
+          "A: Representación de los requisitos esenciales (funciones, rendimiento, restricciones de diseño y atributos) del software y de sus interfaces externas",
+          "B: Una representación documentada de una condición o capacidad necesitada por un usuario para resolver un problema o alcanzar un objetivo",
+          "C: El proceso de estudiar y refinar requisitos de software, hardware o de sistema",
+          "D: Ninguna de las anteriores"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "En relación con la  Lista de Producto (PB, Product Backlog) en SCRUM, indica la respuesta FALSA:",
+        "options": [
+          "A: El Product Owner es el principal responsable del PB",
+          "B: El Scrum Master es el principal responsable del PB",
+          "C: El PB puede contener tanto Historias de Usuario como Tareas, incluso podría contener requisitos  textuales ordinarios o casos de uso.",
+          "D: Los elementos del PB pueden estar priorizados de manera ordenada, usando técnicas como la llamada \"MoSCoW\""
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Si a los tres meses de iniciado un proyecto, obtenemos un valor de 1,5 para SPI =EV / PV (índice de rendimiento del cronograma):",
+        "options": [
+          "A: Vamos retrasados con respecto a lo planificado",
+          "B: Vamos adelantados con respecto a lo planificado",
+          "C: Estamos gastando más fondos de los previstos inicialmente",
+          "D: Estamos gastando menos fondos de los previstos inicialmente"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "La técnica de “historias de usuario” (HU):",
+        "options": [
+          "A: Es una técnica de recopilación de información en grupo, bajo el esquema FAST/JAD",
+          "B: Se usa exclusivamente bajo un método ágil como SCRUM",
+          "C: También se denomina “instancia de caso de uso” y describe la interacción con el usuario",
+          "D: Se puede usar como alternativa para escribir requisitos en métodos ágiles y también en métodos tradicionales"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "En un método que sigue un enfoque adaptativo o ágil:",
+        "options": [
+          "A: Se consideran elementos fijos el coste y el tiempo, y estimado el alcance",
+          "B: Se consideran elementos fijos el alcance, el coste y el tiempo",
+          "C: Se consideran elementos estimados el alcance, el coste y el tiempo",
+          "D: Se consideran elementos fijos el alcance y el coste, y estimado el tiempo"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Indica qué acciones se recomienda tomar en caso de un proyecto descontrolado (proyecto en crisis):",
+        "options": [
+          "A: Comunicar a todos los los miembros del equipo del proyecto el problema existente, para que ayuden sin reservas e interioricen la situación",
+          "B: Cancelar el proyecto en el momento en que se detectan las primeras desviaciones, pues es un síntoma de que se ha planificado mal",
+          "C: Mantener el máximo secreto, evitando que se conozca la situación real por parte de los miembros del equipo del proyecto, o del cliente, para evitar que cunda el pánico",
+          "D: Mantener el máximo secreto, evitando que se conozca la situación real por parte de los miembros del equipo del proyecto, pero informando, al momento y detalladamente, al cliente sobre el problema"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Indica cuál de los siguientes métodos NO es un método válido de estimación de puntos de historia en un método ágil como Scrum.",
+        "options": [
+          "A: El método MoSCoW",
+          "B: El método de “Planning Poker”",
+          "C: Buscar una historia de usuario cuyo valor conozcamos bien por experiencia, y al resto asignarle los puntos en función de la de referencia",
+          "D: Buscar una historia de usuario de referencia (por ejemplo, la más sencilla, o bien una de dificultad intermedia), y al resto asignarle los puntos en función de la de referencia"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "En cuanto a la relación entre distintos tipos de requisitos,",
+        "options": [
+          "A: Los requisitos de usuario son más generales que los requisitos de empresa",
+          "B: Los requisitos de empresa son más generales que los requisitos software",
+          "C: Los requisitos de software son más generales que los requisitos de usuario",
+          "D: Ninguna de las anteriores"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "¿Qué es ReqIF?",
+        "options": [
+          "A: Un método de ingeniería de requisitos que se utiliza especialmente para la definición de sistemas que proceden de la integración de otros existentes con anterioridad",
+          "B: Una técnica de elicitación (o captura) de requisitos, que se puede utilizar como alternativa a las entrevistas",
+          "C: Un formato de intercambio de requisitos entre herramientas CARE, que es un estándar de facto del OMG",
+          "D: Una herramienta CARE, basada en técnicas formales, que permite seleccionar de manera automática los requisitos más adecuados para sistemas de enclavamiento ferroviario"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Sobre la relación de métodos prescriptivos, como PMBOK, y métodos ágiles, como SCRUM, en su aplicación a un proyecto que incluye, entre otras actividades, el desarrollo de software, indica la respuesta CORRECTA:",
+        "options": [
+          "A: Al usar PMBOK, tanto el desarrollo de software, como el resto de actividades (sean del dominio que sean) deben gestionarse exclusivamente con PMBOK, sin poder usar  ningún otro método de Ingeniería",
+          "B: En el mismo proyecto podría usar PMBOK para la gestión del proyecto y SCRUM para el desarrollo de software",
+          "C: Usaría SCRUM para la parte general de gestión del proyecto, y PMBOK para el desarrollo de software",
+          "D: No podría usar SCRUM. Para el desarrollo de software en ese proyecto sólo podría usar un método también prescriptivo como, por ejemplo, el de Larman"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Indica la respuesta VERDADERA, en relación con los siguientes procesos del área de Gestión de los riesgos del proyecto",
+        "options": [
+          "A: El análisis cuantitativo se realiza después del  análisis  cualitativo",
+          "B: El análisis cuantitativo se realiza antes del  análisis  cualitativo",
+          "C: El análisis cualitativo se realiza simultáneamente al análisis cuantitativo",
+          "D: Si el proyecto es complejo, no es necesario realizar un análisis cuantitativo"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "La Metainformación asociada a los requisitos:",
+        "options": [
+          "A: Se refiere a la información general que sobre el proyecto se aporta en la introducción y texto, por ejemplo en el estándar IEEE 830-1998, secciones 1 y 2",
+          "B: La Metainformación del requisito describe exclusivamente su identificación (código), nombre y descripción, que puede ser textual o bien gráfica",
+          "C: La Metainformación es lo mismo que la trazabilidad, y solo se refiere a este atributo del requisito, en caso de que exista",
+          "D: Se refiere a los atributos que podemos asociar a cada requisito, como nombre, prioridad, fuente, fecha,etc."
+        ],
+        "correct": 3
+      },
+      {
+        "q": "De las siguientes técnicas para modelar requisitos, indica cuál es más expresiva, en función de los tipos de requisitos que se pueden representar con ellas:",
+        "options": [
+          "A: Teoría de Especificaciones Algebraicas",
+          "B: Diagrama de casos de uso de UML",
+          "C: Diagramas Entidad-Relación extendidos",
+          "D: Diagramas de clases de UML"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Un proyecto se define como:",
+        "options": [
+          "A: Una actividad repetitiva y rutinaria, similar al concepto de operación",
+          "B: Una actividad única, con una duración y objetivos determinados, fecha de inicio y final",
+          "C: Una actividad repetitiva que supone un esfuerzo en el tiempo, mientras se mantenga esa actividad, y que por tanto no es única",
+          "D: A y C son verdaderas"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Los gastos de los salarios de los desarrolladores asignados a un proyecto software, forman parte...",
+        "options": [
+          "A: De los llamados costes indirectos",
+          "B: De la reserva de gestión del presupuesto",
+          "C: De los llamados costes directos",
+          "D: De la reserva de contingencia del presupuesto"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Según diversos estudios y recomendaciones de expertos, ¿Cuál es el tamaño ideal de un equipo SCRUM?",
+        "options": [
+          "A: No hay un tamaño estándar recomendado",
+          "B: Lo más grande posible, según los recursos de la organización",
+          "C: 3 ó menos",
+          "D: Entre 3-9"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "Aplicar una estrategia de teletrabajo en una empresa de desarrollo de software sería una forma de mejorar la sostenibilidad en la estrategia denominada:",
+        "options": [
+          "A: El teletrabajo no mejora la sostenibilidad",
+          "B: Green by IT",
+          "C: Green in IT",
+          "D: En ambas: Green by IT y Green in IT"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "En el dominio de desempeño de la medición de PMBOK...",
+        "options": [
+          "A: Tras una observación y cuantificación de los datos que interesan, se establecen medidas y posteriormente métricas de interés",
+          "B: Tras una observación y cuantificación de los datos que interesan, se establecen métricas y posteriormente medidas de interés",
+          "C: A partir de las observaciones, se establecen directamente los KPI (Key Performance Indicator)",
+          "D: Coinciden los conceptos de métrica, medida y cuantificación, todas derivadas de la observación de los datos de interés"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Indica la respuesta VERDADERA:",
+        "options": [
+          "A: Las técnicas formales pueden garantizar que el software construido basado en ellas sea perfecto, completamente libre de errores, especialmente en sistemas de gestión convencionales",
+          "B: Las técnicas formales sólo pueden utilizarse en un equipo de desarrollo que incluya matemáticos muy entrenados en su uso",
+          "C: Las técnicas formales son especialmente útiles para sistemas de seguridad crítica y también para otros sistemas, como los de alta calidad por requerimientos comerciales",
+          "D: Las técnicas formales no se usan en la práctica del desarrollo de software"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Los objetivos más importantes de un proyecto de los que trata PMBOK, sobre los que debemos extremar precauciones en cuanto a riesgos y oportunidades son (elige la mejor respuesta):",
+        "options": [
+          "A: El coste y el tiempo",
+          "B: El tiempo y la calidad",
+          "C: El coste, el tiempo, la calidad y el alcance",
+          "D: El coste, el tiempo, la calidad, el proceso de desarrollo software y el alcance"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Los métodos de evaluación y las propias evaluaciones para determinar y certificar un determinado nivel de madurez o capacidad en CMMi:",
+        "options": [
+          "A: No forman parte de la Suite de CMMi, sino que se realizan exclusivamente por examinadores externos, que deben estar convenientemente certificados",
+          "B: No forman parte de la Suite de CMMi, sino que se realizan exclusivamente por examinadores externos, que no necesitan estar certificados",
+          "C: Forman parte de la Suite de CMMi, que aporta el material y guías necesarias para su realización",
+          "D: No se aplican en la versión 3.0 de CMMi, en la que estas evaluaciones han evolucionado hacia métodos propios de autoevaluación de cada organización"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "En relación con las técnicas de recogida de información para identificar requisitos, en una empresa donde hemos identificado 15 stakeholders para que participen en el proceso de elicitación:",
+        "options": [
+          "A: Con ese número, sólo es posible aplicar FAST (o JAD, que es un caso particular)",
+          "B: Con ese número, lo ideal es que los ingenieros de requisitos elaboren directamente los casos de uso, evitando así el tiempo necesario para cualquiera de las técnicas anteriores (FAST,JAD,entrevistas)",
+          "C: Las técnicas basadas en entrevistas exigen mayor dedicación en tiempo a los ingenieros de requisitos que las basadas en técnicas FAST (o JAD, que es un caso particular)",
+          "D: Las técnicas FAST (o JAD, que es un caso particular) exigen mayor dedicación en tiempo a los ingenieros de requisitos que las basadas en entrevistas"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Indica cuáles son los criterios que deben cumplir métricas efectivas (denominados criterios SMART):",
+        "options": [
+          "A: Específica (Specific) , Significativa (Meaningful), Alcanzable (Achievable), Relevante (Relevant), Oportuna (Timely)",
+          "B: Específica (Specific), Sostenible (Sustainable), Alcanzable (Achievable), Relevante (Relevant), Oportuna (Timely)",
+          "C: Específica (Specific), Sostenible (Sustainable), Alcanzable (Achievable), Reutilizable (Reusable), Oportuna (Timely)",
+          "D: Todas las anteriores"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Si participas en un proyecto de software para un sistema de enclavamiento ferroviario ¿Cuál de las siguientes herramientas CARE sugerirías utilizar?",
+        "options": [
+          "A: PROVER",
+          "B: CMMi-DEV",
+          "C: Doors",
+          "D: Requisite"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Indica la respuesta CORRECTA, en relación con el Análisis y Gestión de Riesgos, según PMBOK,  :",
+        "options": [
+          "A: La Planificación de Respuesta a los Riesgos se realiza después de haber realizado el Análisis Cualitativo y el Análisis Cuantitativo de Riesgos",
+          "B: El Análisis Cuantitativo de Riesgos se realiza después de la Planificación de Respuesta a los Riesgos, sólo sobre los riesgos más importantes identificados en esta Planificación",
+          "C: El Análisis Cualitativo de Riesgos se realiza después de la Planificación de Respuesta a los Riesgos",
+          "D: Ninguna de las anteriores, ya que la Planificación de Respuesta a los Riesgos, no es un proceso de PMBOK"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Indique, con respecto a las especificaciones formales, qué afirmación es VERDADERA:",
+        "options": [
+          "A: Las especificaciones formales aumentan el coste de la fase de especificación",
+          "B: Las especificaciones formales aseguran la corrección del software construido con ellas",
+          "C: Las especificaciones formales aumentan el coste de la fase de validación",
+          "D: Las especificaciones formales han dejado de usarse en la construcción de sistemas de seguridad crítica"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Según los datos de la encuesta de Scott W. Ambler:",
+        "options": [
+          "A: Las metodologías de desarrollo de software tradicionales son las que producen un porcentaje superior de proyectos que resultan exitosos",
+          "B: Las metodologías de desarrollo de software “ad-hoc” son las que producen un porcentaje superior de proyectos que resultan exitosos",
+          "C: A y B son correctas",
+          "D: Ninguna de las anteriores"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "De acuerdo con PMBOK, las habilidades de liderazgo se valoran:",
+        "options": [
+          "A: Únicamente como habilidades del director del proyecto",
+          "B: No se consideran necesarias en los miembros del equipo, cuando en la organización exista una Oficina de Dirección de Proyectos (PMO)",
+          "C: Especialmente en los miembros del equipo de desarrollo",
+          "D: En todos los miembros del equipo, tanto los de perfil técnico como los pertenecientes al equipo de dirección"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "La Gestión de Riesgos del proyecto, según PMBOK tiene como objetivos:",
+        "options": [
+          "A: Disminuir la probabilidad y el impacto de los eventos negativos o adversos para el proyecto",
+          "B: Aumentar la probabilidad y el impacto de los eventos positivos para el proyecto",
+          "C: Las dos anteriores",
+          "D: Ninguna de las anteriores, no podemos influir sobre estas probabilidades e impactos"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "De acuerdo con los resultados sobre certificaciones CMMi, publicados por el  informe del CMMi Institute  en 2023, en España se ha realizado:",
+        "options": [
+          "A: Un número elevado de certificaciones, encontrándose en posiciones muy relevantes con respecto a otros países europeos",
+          "B: Un número bajo de certificaciones, encontrándose en posiciones nada relevantes con respecto a otros países",
+          "C: España está la primera en cuanto a número de certificaciones en el estudio citado, siendo la primera en el ranking mundial",
+          "D: Un número medio de certificaciones, encontrándose en posiciones poco relevantes con respecto a otros países"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Indica la respuesta que mejor describe las acciones a realizar una vez terminado un proyecto que ha estado en crisis (Recuperación tras la crisis):",
+        "options": [
+          "A: Anuncio y publicidad general tanto al equipo de desarrollo como al cliente.",
+          "B: Detección del desfase, Gestión de la Crisis, Recuperación tras la crisis.",
+          "C: Reasignación de responsabilidades y autoridad; Eliminar al personal que ya no es necesario; Establecer la fecha de terminación de la crisis",
+          "D: Realizar estudio \"postmortem\" del proyecto."
+        ],
+        "correct": 3
+      },
+      {
+        "q": "En el proyecto cruceristas, como desarrolladores, se nos presenta la oportunidad de solicitar una ayuda al Instituto de Fomento de la Región de Murcia, para proyectos del sector turístico, que podría cubrir el 80% del coste total. Para EXPLOTAR esta oportunidad:",
+        "options": [
+          "A: Abordaríamos nosotros mismos la solicitud del proyecto, sin ayuda externa, aunque no tengamos experiencia, así vamos aprendiendo",
+          "B: Contrataríamos a alguna empresa o grupo de investigación universitario experto en este tipo de solicitudes, aunque nos cueste lo mismo o más que la ayuda esperada",
+          "C: Contrataríamos a alguna empresa o grupo de investigación universitario experto en este tipo de solicitudes, siempre que nos cueste menos que la ayuda esperada",
+          "D: Tanto A como C serían opciones posibles y válidas"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "El llamado “documento de visión” está compuesto por:",
+        "options": [
+          "A: La especificación de requisitos software (SRS) y la especificación de tests software (STS)",
+          "B: La especificación de requisitos hardware y la especificación de tests hardware",
+          "C: Las necesidades del usuario y el documento de requisitos del producto (PRD)",
+          "D: Todas las anteriores"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "La versión de especificación de requisitos denominada \"baseline\" se acuerda y fija en el acto llamado:",
+        "options": [
+          "A: Sign-off, cierre de capítulo o aprobación de requisitos",
+          "B: JAD, o Joint Application Development",
+          "C: FAST, o Desarrollo rápido a término de la aprobación de requisitos",
+          "D: Brainstorming, o cierre de tormenta de ideas"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "En el documento de requisitos de la aplicación Cruceristas.com, queremos decir que “la aplicación tendrá versiones  instalables tanto en entornos WINDOWS como en LINUX”:",
+        "options": [
+          "A: Tal y como está en el enunciado es la única manera de expresar ese requisito",
+          "B: No podemos decir esto, son requisitos incompatibles en un mismo documento para un proyecto concreto. Deberán generarse dos proyectos diferentes",
+          "C: Podemos expresar el requisito como está en el enunciado, o bien como dos requisitos separados, uno indicando que la aplicación funcionará en WINDOWS y otro indicando que lo hará también en LINUX",
+          "D: Como en C, pero marcando esos dos requisitos separados como exclusivos"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Indique qué afirmación es FALSA:",
+        "options": [
+          "A: La Ingeniería de Requisitos abarca la gestión y definición de necesidades, restricciones y atributos de calidad para sistemas nuevos o actuales",
+          "B: La Ingeniería de Requisitos se concentra en el estudio de aproximaciones para  operar y mantener software de un modo sistemático, disciplinado y cuantificable",
+          "C: La Ingeniería de Requisitos requiere de nociones de Ingeniería del Software",
+          "D: Según se trate de forma suficiente o no, la Ingeniería de Requisitos influye decisivamente en el éxito o fracaso de un proyecto software"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "En la construcción a través de SIRENp de un catálogo de requisitos de gestión hotelera reutilizable, indique qué requisito sería más adecuado incluir:",
+        "options": [
+          "A: El sistema confirmará al cliente la reserva realizada por [medio de comunicación] en un plazo de [tiempo]",
+          "B: El sistema confirmará al cliente la reserva realizada por [medio de comunicación] en el plazo de 3 días",
+          "C: El sistema confirmará al cliente la reserva realizada por SMS, email o llamada telefónica en un plazo de 3 días",
+          "D: El sistema confirmará la reserva realizada al cliente"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "El requisito \"el sistema de búsqueda de empleo proporcionará las siguientes respuestas en función del número de meses (N) que el trabajador lleva parado.\" no-aceptado (N mayor que 0 y menor que 3), pendiente (N mayor que 3 y menor que 6), aceptado (N mayor que 6) es:",
+        "options": [
+          "A: Inconsistente",
+          "B: Correcto y no ambiguo",
+          "C: Ambiguo",
+          "D: Incompleto"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "En un proyecto de tamaño pequeño conocemos muy bien la división del trabajo en actividades individuales, su duración, valoración y asignación de recursos, pero no contamos con personal experimentado, ni disponemos de un modelo de análisis inicial suficiente. Para la estimación de costes será mejor usar",
+        "options": [
+          "A: Una estimación basada en Delphi",
+          "B: Una estimación basada en Puntos Función",
+          "C: Una estimación basada en COCOMO",
+          "D: Una estimación tarea a tarea"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "Un modelo de estimación de costes de distribución porcentual",
+        "options": [
+          "A: Es compatible exclusivamente con un modelo tarea a tarea",
+          "B: Es compatible exclusivamente con el uso de técnicas basadas en la experiencia",
+          "C: Es compatible tanto con un modelo tarea a tarea, como con el uso de técnicas basadas en la experiencia",
+          "D: Es incompatible tanto con un modelo tarea a tarea, como con el uso de técnicas basadas en la experiencia"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Iniciar acciones correctivas en un proyecto para ajustar metas, o replanificar forma parte de",
+        "options": [
+          "A: Las actividades de Cierre de un proyecto",
+          "B: Las actividades de Control de un proyecto",
+          "C: Las actividades de Seguimiento de un proyecto",
+          "D: Todas las anteriores"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Identifico en mi proyecto los siguientes Ficheros lógicos internos (ILF) de la complejidad que se indica: 1 baja; 1 media; 0 alta. Los pesos asignados a ILF en la tabla de ponderaciones según complejidad son: baja(7); media(10); alta (15). El Ajuste de Complejidad Técnica (ACT) es 10. Los Puntos de Función sin Ajustar relativos a ILF son:",
+        "options": [
+          "A: 2",
+          "B: 170",
+          "C: 12,75",
+          "D: 17"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "El lenguaje Z es una técnica formal que:",
+        "options": [
+          "A: Usa sólo la teoría de especificaciones algebraicas como base formal matemática",
+          "B: Está basado en lógica de predicados de primer orden y especificaciones algebraicas",
+          "C: Usa, básicamente, teoría de conjuntos y lógica de predicados de primer orden",
+          "D: Se caracteriza por la existencia de numerosos lenguajes ejecutables que permiten la edición y representación de diagramas y gráficos expresados en esta notación"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Indica cuál de las siguientes entidades da soporte a la herramienta PILAR para el método MAGERIT:",
+        "options": [
+          "A: Naciones Unidas, a través de su Agenda 2030 para conseguir los 17 ODS (Objetivos de Desarrollo Sostenible)",
+          "B: El CNI (Centro Nacional de Inteligencia), España, a través del Centro Criptológico Nacional",
+          "C: No existe ninguna herramienta llamada PILAR para dar soporte al método MAGERIT",
+          "D: La Dirección General de Informática, de la Comunidad Autónoma de la Región de Murcia (CARM)"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Indica de los siguientes elementos, cuáles NO formarían parte de una Historia de Usuario (HU) típica de los métodos ágiles",
+        "options": [
+          "A: El diagrama de Caso de Uso que describe la secuencia de interacciones con el usuario, ya que ésta es otra técnica diferente a los HUs",
+          "B: Las pruebas de aceptación. Éstas se describen en otro documento separado de las HUs",
+          "C: Atributos como las dependencias (trazabilidad), que no deben incluirse en la HU",
+          "D: Atributos como la estimación de esfuerzo o la prioridad, que corresponden más a la descripción del proyecto que al requisito que describe la HU"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "En la técnica de puntos de función de Albrecht",
+        "options": [
+          "A: Se calcula primero el coste estimado del proyecto, y a partir de ahí el esfuerzo requerido (en líneas de código) y finalmente los puntos función",
+          "B: Se calcula primero los puntos función ajustados, a continuación los puntos función sin ajustar y finalmente el esfuerzo en líneas de código",
+          "C: Se calcula primero los puntos de función sin ajustar, a continuación los puntos de función ajustados, el esfuerzo, la duración y finalmente el presupuesto total",
+          "D: Es independiente el orden en que calculemos todos los elementos citados anteriormente, al final el resultado es el mismo"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "¿A quién se dirigen los requisitos y con qué finalidad?",
+        "options": [
+          "A: A usuarios potenciales o clientes, que requieren una descripción muy específica y detallada",
+          "B: A programadores de software, que requieren una descripción muy general que les permita adoptar distintas soluciones",
+          "C: A y B son falsas",
+          "D: A y B son verdaderas"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "En relación con la información sobre el rendimiento del proyecto, un valor de CPI (Índice del desempeño del coste) = 0,75 indica",
+        "options": [
+          "A: Estamos gastando más de lo que teníamos planificado en el proyecto",
+          "B: Estamos cumpliendo exactamente con la planificación económica del proyecto",
+          "C: Estamos gastando menos de lo que teníamos planificado en el proyecto",
+          "D: Estamos adelantados con respecto a la planificación temporal del proyecto"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Las restricciones de diseño impuestas en una implementación (políticas sobre estándares, lenguajes de programación, entornos operativos,...):",
+        "options": [
+          "A: Se incluyen en el documento TST, donde se especifica además cómo verificar los requisitos una vez implementado el sistema",
+          "B: Se incluyen en el documento SRS de acuerdo con el estándar IEEE 830-98",
+          "C: No se incluyen en el documento SRS de acuerdo con el estándar IEEE 830-98, sino en el plan del proyecto, en documento aparte",
+          "D: No se incluyen en el documento SRS de acuerdo con el estándar IEEE 830-98, sino en los correspondientes modelos de diseño"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "En relación con el  estándar de requisitos de IEEE 830-98 indica la sentencia VERDADERA:",
+        "options": [
+          "A: Ofrece 7 plantillas posibles para organizar los requisitos específicos de un proyecto, que no pueden combinarse en ningún caso, hay que elegir y decidirse por una de ellas",
+          "B: Ofrece 8 plantillas posibles para organizar los requisitos específicos de un proyecto, siendo la octava la que permite combinar dos o más de las anteriores",
+          "C: Ofrece 8 plantillas posibles para organizar los requisitos específicos de un proyecto, de las que deben combinarse al menos 2 de forma obligatoria",
+          "D: Ninguna de las anteriores es cierta"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Se identifica un  riesgo de alta prioridad en el proyecto cruceristas, relativo al bajo número  de ingenieros asignados a la actividad de testing, que puede ocasionar retrasos en el proyecto. Esta amenaza se puede MITIGAR:",
+        "options": [
+          "A: Disminuyendo la probabilidad de que esto ocurra, asignando más ingenieros a la tarea de testing",
+          "B: Aceptar la amenaza sin tomar medidas proactivas, ya que se trata de una amenaza de alta prioridad",
+          "C: Aumentando el impacto, procurando que la tarea de testing esté dentro de la ruta crítica del proyecto",
+          "D: Aplicando A y C simultáneamente"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Según varios estudios llevados a cabo por expertos en Ingeniería de Requisitos, en relación con un conjunto de proyectos analizados:",
+        "options": [
+          "A: A mayor esfuerzo y tiempo dedicado a los requisitos, mayor rapidez en la terminación de los proyectos",
+          "B: A menor esfuerzo y tiempo dedicado a los requisitos, mayor rapidez en la terminación de los proyectos",
+          "C: No existe ningún tipo de correlación entre el esfuerzo y tiempo dedicado a los requisitos y el tiempo empleado en un proyecto de desarrollo software",
+          "D: Ninguna de las anteriores"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Según el “Software Engineering Institute”, ¿qué estructura tiene la Ingeniería del Software?",
+        "options": [
+          "A: Una estructura uni-dimensional basada en el ciclo de vida típico: “requisitos”, “especificación”, “diseño”, “implementación”, “testing” y “mantenimiento”",
+          "B: Una estructura bi-dimensional basada en las visiones “proceso” y “producto”",
+          "C: Una estructura dinámica, que se adapta en función del tipo de software a desarrollar",
+          "D: Ninguna de las anteriores"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Indica la sentencia VERDADERA entre las siguientes:",
+        "options": [
+          "A: La relación de trazabilidad de Exclusión es la inversa a la relación de trazabilidad inclusiva (también llamada de refinamiento)",
+          "B: La relación de trazabilidad de Exclusión NO debe aparecer en los llamados documentos de requisitos que son catálogos reutilizables",
+          "C: La relacion de trazabilidad de Exclusión NO debe aparecer en el documento de requisitos de un proyecto concreto, pues generaría conflictos",
+          "D: La relacion de trazabilidad de Exclusión puede aparecer en cualquier tipo de documento de requisitos"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Las áreas de capacidad en CMMi 3.0 se pueden agrupar en",
+        "options": [
+          "A: Las áreas de práctica de Desarrollo, Gestión de Suministros y Servicios",
+          "B: Las categorías de Desarrollo, Gestión de Suministros y Servicios",
+          "C: Las categorías Hacer, Mejorar, Gestionar y Habilitar",
+          "D: Las áreas de capacidad de Hacer, Mejorar, Gestionar y Habilitar"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "El estándar IEEE 29148-2011 sobre ingeniería de requisitos ofrece guías para los siguientes tipos de documentos de requisitos:",
+        "options": [
+          "A: SRS (Software requirements specification), SyRS (System requirements specification) y StRS (Stakeholder requirements specification)",
+          "B: SRS (Software requirements specification), SyRS (System requirements specification), StRS (Stakeholder requirements specification) y StS (Software test specification)",
+          "C: Sólo SRS (Software requirements specification)",
+          "D: Sólo SRS (Software requirements specification) y SyRS (System requirements specification)"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Indica cuál de los siguientes conceptos estarían dentro de los denominados costes indirectos de un proyecto software",
+        "options": [
+          "A: Gastos de licencias de software necesarias para la realización y/o despliegue del proyecto",
+          "B: Los salarios de los desarrolladores",
+          "C: Porcentaje de gastos generales de electricidad, teléfono o de personal administrativo de la organización estimados para el proyecto",
+          "D: Gastos de equipamiento físico (ordenadores, tablets, etc...) adquiridos para la realización del proyecto, aunque puedan usarse más adelante para otros proyectos"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "La sentencia “La aplicación mostrará la información actualizada sobre los alumnos que hayan adquirido en préstamo un determinado libro” DESCRIBE:",
+        "options": [
+          "A: No es un requisito válido, al no ser posible su comprobación de forma medible",
+          "B: Un requisito no funcional",
+          "C: Un requisito que limita las acciones asociadas con un objeto, función o estado",
+          "D: Un requisito que define relaciones entre objetos, funciones o estados"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "Marca la respuesta FALSA sobre el modelo de madurez MMIS v2.0:",
+        "options": [
+          "A: Fue elaborado por el organismo de estandarización AENOR",
+          "B: Es una adaptación de la familia de normas ISO 33000",
+          "C: Sirve de referencia para mejorar los procesos industriales en general",
+          "D: Ninguna de las anteriores"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "En el enfoque SIREN, ¿cuál de las siguientes afirmaciones es FALSA?",
+        "options": [
+          "A: Se basa en estándares internacionales de ingeniería de requisitos.",
+          "B: Se basa en el uso de catálogos de requisitos reutilizables, almacenados en un repositorio de requisitos",
+          "C: Es un enfoque incompatible con otros métodos de Ingeniería de Requisitos.",
+          "D: Está dirigido principalmente a la reutilización de requisitos, tanto funcionales como no funcionales."
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Para limitar el trabajo en progreso en Kanban, ¿qué indicador usamos para referirnos al número máximo de tareas que se puede realizar simultáneamente en cada fase?:",
+        "options": [
+          "A: WIP",
+          "B: Muro Kanban",
+          "C: “Lead time”",
+          "D: Ninguna de las anteriores. En KANBAN no se recomienda limitar el trabajo en progreso"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Los bloques de tiempo, o fases, principales de Scrum son:",
+        "options": [
+          "A: Planificación del proyecto, Fase iterativa, Cierre",
+          "B: Planificación del Sprint, Iteraciones del Sprint, Entrega de Incremento de Producto",
+          "C: Planificación del proyecto, Reunión de revisión, Reunión de Retrospectiva, Cierre",
+          "D: Planificación del Sprint, Reunión diaria, Reunión de revisión, Reunión de Retrospectiva"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "¿Qué relación debe existir entre los proyectos gestionados por La Oficina de Gestión de Proyectos (PMO)?",
+        "options": [
+          "A: Solo proyectos que  están relacionados temáticamente",
+          "B: Proyectos que pueden estar relacionados temáticamente o bien cualquier otra relación definida por la PMO (por ejemplo, que se realicen al mismo tiempo)",
+          "C: Solo proyectos que se realizan al mismo tiempo, pero no con relación temática (esto está implícito en la noción de programa)",
+          "D: Ninguna de las anteriores"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Cuál de las siguientes es una situación favorable para la reutilización de requisitos:",
+        "options": [
+          "A: Requisitos frecuentes que expresan restricciones sobre el sistema o sobre el funcionamiento del sistema",
+          "B: Requisitos relacionados con el estilo de presentación de la información",
+          "C: Requisitos relacionados con ciertas políticas de la empresa o normas legales",
+          "D: Todas las anteriores"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "Indique, con respecto a diversos estudios publicados, qué afirmación es FALSA:",
+        "options": [
+          "A: Al pasar de los requisitos del problema a los requisitos de la solución, se produce una reducción de “requisitos derivados”",
+          "B: Una de las causas más comunes de proyectos descontrolados es la inestabilidad de los requisitos",
+          "C: Los errores relacionados con los requisitos son los más caros de corregir durante la construcción del software",
+          "D: El problema más difícil de corregir, relacionado con los requisitos, es que no sean descubiertos a tiempo requisitos que son relevantes para el proyecto"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "El control de los riesgos de un proyecto es un proceso que puede implicar :",
+        "options": [
+          "A: Identificar por primera vez  las principales categorías de riesgos y elaborar la correspondiente matriz de probabilidades e impactos",
+          "B: Revisar ejecución de respuestas a riesgos y evaluar su efectividad",
+          "C: A y B serían respuestas válidas",
+          "D: Las acciones indicadas en A y B añadiendo además la aplicación de un plan de contingencias o de reserva"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "De acuerdo con el Vocabulario estándar de la I.S. y de sistemas de ISO/IEC/IEEE, “Requisito” es:",
+        "options": [
+          "A: Una condición o capacidad necesitada por un usuario para resolver un problema o alcanzar un objetivo",
+          "B: Una condición o capacidad que debe ser cumplida, o poseída, por un sistema o componente de sistema, para satisfacer un contrato, estándar, especificación u otros documentos impuestos formalmente",
+          "C: Una representación documentada de una condición o capacidad relativa a una necesidad de un usuario o las características de un sistema o componente de sistema",
+          "D: Todas las anteriores"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "En relación con los componentes que forman parte del presupuesto de costes, indica la respuesta CORRECTA:",
+        "options": [
+          "A: La reserva de contingencia coincide con la reserva de gestión, que sumada a la línea base de coste nos da el presupuesto total",
+          "B: El presupuesto está formado por la suma de la línea base de coste más la reserva de contingencia",
+          "C: El presupuesto de costes y la línea base de coste coinciden, son el mismo concepto",
+          "D: El presupuesto está formado por la suma de la línea base de coste más la reserva de gestión"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "El requisito “El editor resaltará en un color llamativo las palabras no reconocidas” es:",
+        "options": [
+          "A: Inconsistente",
+          "B: Correcto",
+          "C: Completo y no ambiguo",
+          "D: Incompleto y ambiguo"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "¿Por qué son necesarias las actividades de seguimiento y control de proyectos?",
+        "options": [
+          "A: Porque los objetivos definidos inicialmente pueden cambiar",
+          "B: Porque las planificaciones realizadas están basadas en estimaciones, no en datos definitivos",
+          "C: Cualquiera de las anteriores",
+          "D: No son necesarias si hemos realizado adecuadamente la planificación y estimación de costes, especialmente en proyectos grandes y complejos"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Indica cuál de los siguientes requisitos tiene mayor impacto ambiental negativo en una aplicación de escritorio en una sucursal bancaria:",
+        "options": [
+          "A: La aplicación contará con funcionalidades que facilitarán su uso por parte de personas con baja visión",
+          "B: La aplicación mostrará a través de animaciones y/o videos con colores llamativos cómo gestionar un préstamo bancario",
+          "C: Al finalizar la jornada laboral y el usuario se desconecta, la aplicación recomendará apagar el equipo",
+          "D: La información sobre cambio de moneda extranjera se presentará en español, inglés y árabe, a elección del cliente que lo requiera"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Una organización que adopta CMMI y que desea mejorar únicamente el área de práctica de Planificación (Planning), debe:",
+        "options": [
+          "A: Atender todas las áreas de práctica que forman parte del área de capacidad en la que se encuentra la de Planificación",
+          "B: Definir una vista personalizada y el nivel de capacidad que desea alcanzar para ese área de práctica",
+          "C: Atender todas las áreas de práctica que forman parte de la categoría a la que pertenece la de Planificación",
+          "D: Cumplir con lo que CMMi requiere para alcanzar el nivel 2 de madurez en la organización"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Indica, de las siguientes, cuáles son dominios o vistas predefinidas en la Suite de CMMi v 3.0:",
+        "options": [
+          "A: CMMI-DEV (Desarrollo),   CMMI-SVC (Servicios) y  CMMI-SM (Proveedores)",
+          "B: CMMI-DEV (Desarrollo) y CMMI-SVC (Servicios)  y CMMI-ACQ (Adquisiciones)",
+          "C: CMMI-DEV (Desarrollo) y CMMI-SCAMPI (Evaluaciones de CMMI-DEV)",
+          "D: CMMI-DEV (Desarrollo),   CMMI-SVC (Servicios),   CMMI-SM (Gestión de proveedores) y CMMI-SCAMPI (Evaluaciones)"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "La noción de \"stakeholder\" o interesado en el proyecto",
+        "options": [
+          "A: En Ingeniería de Requisitos es general (cualquier interesado, usuario, desarrollador, directivo,...) pero en Gestión de Proyectos se refiere solo al Equipo de de dirección del proyecto",
+          "B: Es exclusiva de la actividad de Gestíón de Proyectos, en particular realizada con PMBOK",
+          "C: Es general y válida tanto para Ingeniería de Requisitos como para Gestión de Proyectos",
+          "D: Es exclusiva de la actividad de Ingeniería de Requisitos, no se aplica en Gestión de Proyectos"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Una oficina de dirección de proyectos (PMO):",
+        "options": [
+          "A: Puede existir en cualquier estructura organizativa, excepto aquellas con una organización funcional",
+          "B: Sólo puede existir en estructuras organizativas orientadas a la gestión de proyectos (como despachos de arquitectos, por ejemplo)",
+          "C: Puede existir en cualquier estructura organizativa, incluidas aquellas con una organización funcional",
+          "D: Sólo puede existir en estructuras con una organización funcional (como bufetes de abogados, por ejemplo)"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Una aplicación móvil que brinde información en tiempo real sobre los niveles de contaminación del aire en las ciudades visitadas por los clientes de un crucero turístico, sería:",
+        "options": [
+          "A: Al no influir directamente en la mejora de la calidad del aire, sino únicamente proporcionar información, no pertenecería ni a Green in IT ni a Green by IT",
+          "B: Una aportación al llamado Green in IT",
+          "C: Una aportación al llamado Green by IT",
+          "D: Una aportación a las dos categorías: Green in IT y Green by IT"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "En el método CPM, la inclusión de tareas ficticias o \"dummy\"",
+        "options": [
+          "A: Puede influir  en el cálculo del camino crítico, aunque su duración sea de tiempo cero",
+          "B: Puede influir  en el cálculo del camino crítico, ya que su duración es distinta de cero",
+          "C: No puede influir  en el cálculo del camino crítico, ya que su duración es mayor de cero",
+          "D: No puede influir  en el cálculo del camino crítico, ya que su duración es de tiempo cero"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "El método de “patrones de requisitos” es un método:",
+        "options": [
+          "A: Basado en las cinco dimensiones de Karlskrona, al ser un método propio de Naciones Unidas",
+          "B: Propio de la reutilización basada en requisitos",
+          "C: Basado en el enfoque orientado a objetivos",
+          "D: Basado en la técnica FAST, o en una de sus variantes, JAD de IBM"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "En un proyecto identificamos el riesgo \"El personal contratado se retrasa en la entrega del sistema de notificaciones automáticas SMS\", con probabilidad de ocurrencia 20%, e impacto de 4 semanas de retraso sobre el proyecto. La exposición a riesgo es:",
+        "options": [
+          "A: La probabilidad efectiva de que ocurra este riesgo, 20%",
+          "B: El impacto real, solo valorado en caso de que ocurra, 4 semanas",
+          "C: El producto de la probabilidad por el impacto, 0,8 semanas",
+          "D: Ninguna de las anteriores"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Indica cuál de los siguientes elementos NO podría formar parte de una historia de usuario:",
+        "options": [
+          "A: Las pruebas de aceptación",
+          "B: La meta información o atributos de la historia",
+          "C: Las relaciones de trazabilidad con otras historias",
+          "D: Todos los elementos anteriores podrían formar parte de una historia de usuario"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "Indique la respuesta FALSA de las siguientes:",
+        "options": [
+          "A: El software se puede construir con criterios de sostenibilidad, para ayudar a alcanzar los Objetivos de Desarrollo Sostenible de las Naciones Unidas",
+          "B: El software no puede ayudar a mejorar el medio ambiente, ya que no es algo físico, ni genera residuos",
+          "C: La dimensión social y la dimensión ambiental son posibles categorías de requisitos de software a considerar para mejorar la sostenibilidad.",
+          "D: Además de la dimensión técnica, existen otras dimensiones que podemos tener en cuenta como fuente de requerimientos de sostenibilidad, como la económica, entre otras."
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Se nos ha encargado liderar el Análisis y Gestión de Riesgos del proyecto. Con el fin de poder identificar y organizar directamente  las diversas fuentes de donde pueden surgir riesgos necesitamos:",
+        "options": [
+          "A: Definir La Estructura de Desglose de Tareas (EDT, o WBS)",
+          "B: Definir la Estructura de Desglose Riesgos (EDR, o RBS)",
+          "C: Definir la Escala de Impactos para los tres objetivos más importantes del proyecto",
+          "D: Seguir las guías MAGERIT estrictamente, donde encontramos el procedimiento para  poder identificar y organizar directamente  las diversas fuentes de riesgos en el proyecto de desarrollo de software"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Indica la respuesta VERDADERA:",
+        "options": [
+          "A: PMBOK es un método de gestión de proyectos mientras que ITIL es un método orientado a la gestión de trabajos operativos",
+          "B: ITIL es un método de gestión de proyectos mientras que PMBOK es un método orientado a la gestión de trabajos operativos",
+          "C: Tanto ITIL como PMBOK son métodos de gestión de proyectos",
+          "D: Tanto ITIL como PMBOK son métodos de gestión de operaciones"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Sobre SPICE indique la respuesta CORRECTA:",
+        "options": [
+          "A: Es un estándar de facto",
+          "B: El número de evaluaciones es mayor que en CMMi",
+          "C: Ha sido reemplazado por la familia de estándares  ISO/IEC 33000, que describe procesos en las organizaciones en general",
+          "D: Ninguna de las anteriores"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Las listas de comprobación (checklists) en Ingeniería de Requisitos:",
+        "options": [
+          "A: Ayudan en la actividad de inspección de requisitos a detectar posibles problemas en los documentos de requisitos",
+          "B: Ayudan en la actividad de inspección de requisitos a detectar posibles problemas en los requisitos",
+          "C: Estas listas no se usan en Ingeniería de Requisitos, sino sólo en la fase de pruebas del software ya implementado, por ello se denominan checklists",
+          "D: A y B son ciertas"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "¿Qué obstáculos podemos encontrar en la reutilización de requisitos?",
+        "options": [
+          "A: Los requisitos existentes no están actualizados",
+          "B: Los requisitos existentes están incompletos",
+          "C: Los requisitos existentes están pobremente estructurados",
+          "D: Todas las anteriores"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "La presentación del incremento del producto al cliente y el análisis de posibles cambios en el mercado que puedan afectar al producto, se realiza en:",
+        "options": [
+          "A: La reunión de retrospectiva del Sprint",
+          "B: La reunión diaria de cada Sprint",
+          "C: La reunión de planificación del Sprint",
+          "D: La reunión de revisión del Sprint"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "En el seguimiento y control del proyecto...",
+        "options": [
+          "A: Se realiza una estimación de los costes del proyecto",
+          "B: Se realiza una planificación tanto temporal como económica del proyecto",
+          "C: Se compara el trabajo realizado con las metas y planes establecidos",
+          "D: Cualquiera de las anteriores"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "¿Cuáles son las áreas de práctica que expresan más directamente el nivel de institucionalización en una organización que adopta CMMi 3.0?",
+        "options": [
+          "A: Todas las de Planificación de Proyectos y Gestión de Requisitos, que son las más cruciales en relación con el éxito de los proyectos software",
+          "B: Infraestructura de Implementación y Gobernanza",
+          "C: Solo las de Planificación de Proyectos,  Gestión de Requisitos, Infraestructura de Implementación y Gobernanza",
+          "D: Ninguna de las demás respuestas son ciertas"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "En el contexto de la relación que existe entre las reglas de negocio y los requisitos de software:",
+        "options": [
+          "A: Cuando el software ignore, controle o fuerce la regla de negocio, esta debe aparecer obligatoriamente como requisito software en el documento de especificación",
+          "B: En caso de inconsistencia, puede ser conveniente reformular la regla de negocio para que los posibles requisitos derivados sean consistentes",
+          "C: A y B son correctas",
+          "D: Ninguna de las anteriores"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Como responsable de la identificación de riesgos en un proyecto complejo, qué técnicas de diagramación utilizarías para representar las causas principales y secundarias de un riesgo:",
+        "options": [
+          "A: Diagramas causa-efecto, o de Espina de Pescado",
+          "B: Diagramas de casos de uso o diagramas de actividades",
+          "C: Diagramas de flujo o de sistemas",
+          "D: Diagramas  de influencia, indicando solamente  los bucles de realimentación negativa"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Indica la respuesta CORRECTA. La Gestión de recursos físicos y de las adquisiciones del proyecto en PMBOK:",
+        "options": [
+          "A: Se realiza aparte de las actividades de la Gestión de Proyectos, ya que no está incluido en PMBOK",
+          "B: Se trata sobre todo en el dominio de desempeño del equipo",
+          "C: Se trata especialmente en el dominio de desempeño de gestión de interesados",
+          "D: Se trata especialmente en el dominio de desempeño de trabajo del proyecto"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "Indica cuál de los siguientes roles NO se considera como tal en SCRUM",
+        "options": [
+          "A: Scrum master",
+          "B: Jefe de proyecto",
+          "C: Programador del equipo de desarrollo",
+          "D: Dueño del producto (Product owner)"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Las estimaciones económicas en los proyectos software tienen un nivel de incertidumbre",
+        "options": [
+          "A: Mayor al principio del proyecto, menor según vamos avanzando en el mismo",
+          "B: Menor al principio del proyecto, mayor según vamos avanzando en el mismo",
+          "C: Se mantiene constante a lo largo de todo el proyecto, cuando la estimación está hecha con técnicas matemáticas",
+          "D: Puede ocurrir cualquiera de las situaciones anteriores en la mayoría de los proyectos, no hay pautas"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "La versión actual de PMBOK está basada en:",
+        "options": [
+          "A: 12 dominios de desempeño y 8 principios de la dirección de proyectos",
+          "B: 10 dominios de desempeño y 8 principios de la dirección de proyectos",
+          "C: 8 dominios de desempeño y 10 principios de la dirección de proyectos",
+          "D: 8 dominios de desempeño y 12 principios de la dirección de proyectos"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "Los procesos de control del proyecto según PMBOK  incluyen directamente:",
+        "options": [
+          "A: Realizar tanto el control de costes como el control del cronograma, pero no la identificación de stakeholders",
+          "B: Realizar tanto el control de costes como el control del cronograma y también la identificación de stakeholders",
+          "C: Realizar el control de costes, pero no el control del cronograma",
+          "D: Realizar el control del cronograma, pero no el control de costes"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "En Scrum, para representar, cada día, la estimación (en horas o puntos de historia) de trabajo restante hasta completar un Sprint, se utiliza:",
+        "options": [
+          "A: En Scrum no se realiza este control, ya que el equipo de trabajo es suficientemente responsable para auto gestionar sus tareas",
+          "B: El llamado diagrama de “BurnDown” del Sprint",
+          "C: El llamado tablero de Scrum",
+          "D: En cada historia de usuario, indicando el tiempo restante como valor de la metainformación"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "La determinación de la cadencia de los entregables (única, múltiple, periódica, continua) en un proyecto se determina en el",
+        "options": [
+          "A: Dominio de desempeño de la Entrega",
+          "B: Dominio de desempeño del Enfoque",
+          "C: Dominio de desempeño de Trabajo del proyecto",
+          "D: Dominio de desempeño del Equipo"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Indica cuál de los siguientes elementos NO forma parte expresa de los conceptos manejados en KANBAN",
+        "options": [
+          "A: Tableros de tareas, para visualizar los estados del proceso de desarrollo, mediante tarjetas",
+          "B: El llamado WIP (Work in Progress), que se usa para describir el número máximo de tareas que se puede realizar en cada fase de Kanban",
+          "C: La medición de los flujos de trabajo, con indicadores como el denominado \"lead time\"",
+          "D: Ciclo de desarrollo, o modelo de proceso, estrictamente secuencial (sin iteraciones)"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "La empresa que desarrolla el caso de estudio Cruceristas se ha especializado en aplicaciones de software para tour operadores, por este motivo:",
+        "options": [
+          "A: Para este tipo de desarrollo de aplicaciones turísticas, no es interesante aplicar la estrategia de reutilización de requisitos, dada la naturaleza cambiante del sector",
+          "B: Te interesará utilizar los posibles catálogos SIREN disponibles de requisitos no funcionales (seguridad, privacidad, i18n, ...)",
+          "C: Te interesará construir un catálogo SIREN de requisitos funcionales reutilizables para este tipo de aplicaciones turísticas",
+          "D: B y C son ciertas"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "De acuerdo con el Vocabulario estándar de la I.S. y de sistemas de ISO/IEC/IEEE, ¿qué es la Ingeniería del Software?",
+        "options": [
+          "A: La aplicación sistemática de conocimiento científico y tecnológico, métodos y experiencia al diseño, implementación, pruebas y documentación del software",
+          "B: Programas de computador, procedimientos, y, posiblemente, la documentación asociada y los datos pertenecientes a las operaciones de un sistema de computación",
+          "C: A y B  son correctas",
+          "D: Ninguna de las anteriores"
+        ],
+        "correct": 0
+      }
+    ]
   }
 }

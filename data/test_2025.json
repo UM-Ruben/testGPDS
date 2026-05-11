@@ -1,0 +1,2002 @@
+[
+    {
+        "opciones": {
+            "A": "Valor Ganado (EV),  Coste Real (AC), Reserva\npara Contingencias (RC)",
+            "B": "Valor Planificado (PV), Valor Ganado (EV),\nReserva para Contingencias (RC)",
+            "C": "Valor Planificado (PV), Valor Ganado (EV), Coste\nReal (AC)",
+            "D": "Solo Valor Planificado (PV) y Valor Ganado (EV),\npara saber c\u00f3mo vamos en relaci\u00f3n al cronograma"
+        },
+        "pregunta": "Indica qu\u00e9 conjunto de datos ser\u00ed\u00e1 m\u00e1s importante, y m\u00e1s \u00fatil, en relaci\u00f3n con las actividades de Seguimiento y Control aplicado a los costes de un proyecto",
+        "respuesta": "C"
+    },
+    {
+        "opciones": {
+            "A": "Las estrategias de reutilizaci\u00f3n pueden constituir\nen s\u00ed mismas un proceso de Ingenier\u00eda de\nRequisitos, pero no pueden integrarse con otros\nm\u00e9todos, est\u00e1ndares o enfoques de RE\n(tradicionales, \u00e1giles)",
+            "B": "Las estrategias de reutilizaci\u00f3n no pueden\nconstituir en s\u00ed mismas un proceso de Ingenier\u00eda de\nRequisitos, y deben integrarse con otros m\u00e9todos,\nest\u00e1ndares o enfoques de RE (tradicionales, \u00e1giles)",
+            "C": "Las estrategias de reutilizaci\u00f3n pueden constituir\nen s\u00ed mismas un proceso de Ingenier\u00eda de\nRequisitos, o pueden integrarse con otros m\u00e9todos,\nest\u00e1ndares o enfoques de RE (tradicionales, \u00e1giles).",
+            "D": "Las estrategias de reutilizaci\u00f3n solo pueden\nintegrarse con otros m\u00e9todos, est\u00e1ndares o enfoques\nde RE tradicionales o prescriptivos"
+        },
+        "pregunta": "\u00bfCu\u00e1l de las siguientes afirmaciones es verdadera?",
+        "respuesta": "C"
+    },
+    {
+        "opciones": {
+            "A": "Es una t\u00e9cnica \u00e1gil de desarrollo de software",
+            "B": "Es un enfoque orientado a equipos de trabajo\npara la recogida de requisitos",
+            "C": "Es una t\u00e9cnica de recogida de informaci\u00f3n donde\nel analista es el \u00fanico responsable de detectar\nposibles errores",
+            "D": "Es una t\u00e9cnica de recogida de informaci\u00f3n\nbasada en entrevistas individuales limitadas en el\ntiempo"
+        },
+        "pregunta": "\u201cFAST\u201d (Facilitated Application Specification Techniques):",
+        "respuesta": "B"
+    },
+    {
+        "opciones": {
+            "A": "Un requisito que define relaciones entre objetos,\nfunciones o estados",
+            "B": "Un requisito que limita las acciones asociadas\ncon un objeto, funci\u00f3n o estado",
+            "C": "Un requisito no funcional",
+            "D": "No es un requisito v\u00e1lido, al no ser posible su\ncomprobaci\u00f3n de forma medible"
+        },
+        "pregunta": "La sentencia \u201cLa aplicaci\u00f3n mostrar\u00e1 un listado de los alumnos que hayan adquirido en pr\u00e9stamo un determinado libro\u201d describe:",
+        "respuesta": "A"
+    },
+    {
+        "opciones": {
+            "A": "Param\u00e9trica, como COCOMO",
+            "B": "De estimaci\u00f3n por Analog\u00edas (ROM)",
+            "C": "Bastar\u00e1 con preguntar a profesionales con\nsuficiente experiencia, usando t\u00e9cnicas como Delphi",
+            "D": "Tarea a tarea, y para cada tarea, usar ROM o\nbien distribuci\u00f3n porcentual"
+        },
+        "pregunta": "Disponemos de datos hist\u00f3ricos de proyectos anteriores. Para la estimaci\u00f3n de costes de un nuevo proyecto grande, complejo y cr\u00edtico es preferible usar una t\u00e9cnica",
+        "respuesta": "A"
+    },
+    {
+        "opciones": {
+            "A": "Ninguna",
+            "B": "3",
+            "C": "2",
+            "D": "1"
+        },
+        "pregunta": "En el modelo CMMI v3.0, indica cu\u00e1ntas \u00e1reas de pr\u00e1ctica expresamente dedicadas a los requisitos existen:",
+        "respuesta": "D"
+    },
+    {
+        "opciones": {
+            "A": "Dimensi\u00f3n actividad y dimensi\u00f3n requisitos del\nsistema",
+            "B": "Dimensi\u00f3n \u201cdesarrollo\u201d y dimensi\u00f3n \u201cgesti\u00f3n\u201d",
+            "C": "Dimensi\u00f3n \u201cactividad\u201d y dimensi\u00f3n \u201caspecto\u201d",
+            "D": "Ninguna de las anteriores"
+        },
+        "pregunta": "\u00bfCu\u00e1les son las dimensiones de la visi\u00f3n proceso seg\u00fan la estructura bi-dimensional de la Ingenier\u00eda del Software?",
+        "respuesta": "C"
+    },
+    {
+        "opciones": {
+            "A": "20 \u00e1reas de pr\u00e1ctica",
+            "B": "17 \u00e1reas de pr\u00e1ctica",
+            "C": "31 \u00e1reas de pr\u00e1ctica",
+            "D": "Ninguna de las anteriores"
+        },
+        "pregunta": "En CMMi v3.0 se definen un total de:",
+        "respuesta": "C"
+    },
+    {
+        "opciones": {
+            "A": "Z o especificaciones algebraicas, ambos\nproporcionan el m\u00e1ximo rigor en la especificaci\u00f3n",
+            "B": "No usar\u00eda una t\u00e9cnica formal, sino cualquier otra\nm\u00e1s convencional e intuitiva, basada en texto y\nnotaciones diagram\u00e1ticas, como UML o AE (An\u00e1lisis\nEstructurado)",
+            "C": "Lo ideal ser\u00eda una soluci\u00f3n intermedia en la que\nintervengan especificaciones algebraicas (con Maude\npara los prototipos evolutivos), texto y notaciones\ndiagram\u00e1ticas como UML o AE",
+            "D": "Especificaciones algebraicas, pues dispone de\nherramientas que ejecutan directamente las\nespecificaciones y se pueden generar directamente\nlos prototipos evolutivos"
+        },
+        "pregunta": "Para la especificaci\u00f3n de un nuevo sistema de informaci\u00f3n de gesti\u00f3n de n\u00f3minas de socios en una cooperativa de ense\u00f1anza de ingl\u00e9s, con aproximadamente 37 miembros, la mejor t\u00e9cnica de especificaci\u00f3n de requisitos a usar ser\u00eda:",
+        "respuesta": "B"
+    },
+    {
+        "opciones": {
+            "A": "El director del proyecto",
+            "B": "La propia oficina de direcci\u00f3n de proyectos (PMO)",
+            "C": "El equipo de direcci\u00f3n del proyecto",
+            "D": "El equipo de direcci\u00f3n del proyecto junto con el\nequipo de desarrollo, de forma consensuada"
+        },
+        "pregunta": "En una organizaci\u00f3n que dispone de una oficina de direcci\u00f3n de proyectos (PMO), los cambios significativos en el alcance del programa son gestionados por:",
+        "respuesta": "B"
+    },
+    {
+        "opciones": {
+            "A": "Permite a las compa\u00f1\u00edas afrontar retos\nimportantes de la industria con el fin ofrecer\nsoluciones de mayor calidad",
+            "B": "CMMi es un modelo de proceso",
+            "C": "Es una colecci\u00f3n estructurada de pr\u00e1cticas que\ndescriben las caracter\u00edsticas de procesos efectivos",
+            "D": "Ninguna de las anteriores"
+        },
+        "pregunta": "En relaci\u00f3n a un modelo de proceso, indique la respuesta FALSA:",
+        "respuesta": "D"
+    },
+    {
+        "opciones": {
+            "A": "Es un m\u00e9todo exclusivo de Ingenier\u00eda de\nRequisitos, especializado en requisitos de seguridad",
+            "B": "Es un m\u00e9todo de An\u00e1lisis y Gesti\u00f3n de Riesgos\nen Sistemas de Informaci\u00f3n, que puede ser utilizado\ncomo fuente de requisitos de seguridad",
+            "C": "Se utiliza en combinaci\u00f3n con CMMi y PMBOK,\nno siendo posible utilizarlo de forma independiente",
+            "D": "B y C son ciertas"
+        },
+        "pregunta": "En relaci\u00f3n a MAGERIT indica la respuesta verdadera:",
+        "respuesta": "B"
+    },
+    {
+        "opciones": {
+            "A": "PROVER",
+            "B": "MAUDE",
+            "C": "SIRENc, conjuntamente con SIRENd",
+            "D": "TRC Systems Engineering Suite"
+        },
+        "pregunta": "Para el desarrollo de un software aeroportuario se requiere una buena interfaz de usuario,  potenciar los aspectos de reutilizaci\u00f3n y es prioritario asegurar la calidad de los requisitos, \u00bfQu\u00e9 herramienta CARE seleccionar\u00edas entre las siguientes?:",
+        "respuesta": "D"
+    },
+    {
+        "opciones": {
+            "A": "El seguimiento del proyecto contempla tambi\u00e9n la\nconstrucci\u00f3n de un hist\u00f3rico del proyecto, para\nreflejar lo que va ocurriendo y las medidas que se\npuedan ir tomando",
+            "B": "El seguimiento del proyecto incluye la\ncontabilizaci\u00f3n efectiva de los costes en que va\nincurriendo cada actividad",
+            "C": "El seguimiento del proyecto persigue la\nidentificaci\u00f3n de diferencias entre el desarrollo\nefectivo del proyecto y el plan previsto",
+            "D": "El seguimiento del proyecto se realiza s\u00f3lo en las\nfases finales del mismo, para asegurar que se est\u00e1n\nconsiguiendo los objetivos finales marcados"
+        },
+        "pregunta": "Indica la respuesta FALSA en relaci\u00f3n con el grupo de procesos de seguimiento de un proyecto",
+        "respuesta": "D"
+    },
+    {
+        "opciones": {
+            "A": "Exclusivamente usando texto en lenguaje natural",
+            "B": "Combinando exclusivamente t\u00e9cnicas formales\ncon figuras y diagramas",
+            "C": "Usando texto en lenguaje natural y combin\u00e1ndolo\ncon t\u00e9cnicas formales basadas en teor\u00edas\nmatem\u00e1ticas, pues dan la precisi\u00f3n necesaria para\nestos sistemas",
+            "D": "Usando texto en lenguaje natural y combin\u00e1ndolo\ncon figuras o diagramas para complementar la\ninformacion"
+        },
+        "pregunta": "Para software y sistemas de informaci\u00f3n convencionales de gesti\u00f3n, no cr\u00edticos, la especificaci\u00f3n de requisitos debe hacerse:",
+        "respuesta": "D"
+    },
+    {
+        "opciones": {
+            "A": "Puedo expresarlo sin problemas como Historia de\nUsuario",
+            "B": "No puedo expresarlo como Historia de Usuario,\nya que es un requisito no funcional",
+            "C": "No puedo expresarlo como Historia de Usuario,\naunque sea un requisito funcional",
+            "D": "En realidad no es un requisito, sino una\nrestricci\u00f3n del proyecto que por tanto s\u00f3lo puede\naparecer en la documentaci\u00f3n del proyecto, no en la\nespecificaci\u00f3n de requisitos"
+        },
+        "pregunta": "El requisito \"Como cliente, quiero poder ejecutar la app tanto en Android como en iOS, en todas sus versiones desde 2015\":",
+        "respuesta": "A"
+    },
+    {
+        "opciones": {
+            "A": "Modelo de ciclo de vida incremental e iterativo",
+            "B": "Modelo de ciclo de vida en cascada",
+            "C": "Metodolog\u00edas \u00e1giles",
+            "D": "Ninguna de las anteriores es una estrategia\nadecuada en este contexto"
+        },
+        "pregunta": "\u00bfQu\u00e9 estrategia de desarrollo de software ser\u00eda conveniente EVITAR en caso de requisitos poco claros y cambiantes?",
+        "respuesta": "B"
+    },
+    {
+        "opciones": {
+            "A": "Se puede alcanzar un nivel 3 de capacidad en un\n\u00e1rea de pr\u00e1ctica aunque no hayan definidos grupos\nde pr\u00e1ctica de nivel de evoluci\u00f3n 3 dentro del \u00e1rea de\npr\u00e1ctica",
+            "B": "La evaluaci\u00f3n de tipo \u201cbenchmark appraisal\u201d se\nrealiza como segunda oportunidad, cuando la\nprimera evaluaci\u00f3n no ha sido superada con \u00e9xito",
+            "C": "En caso de que una evaluaci\u00f3n no resulte exitosa\nla compa\u00f1\u00eda puede volver a evaluarse formalmente\ncon una evaluaci\u00f3n de tipo \u201cevaluation appraisal\u201d",
+            "D": "Actualmente una compa\u00f1\u00eda puede evaluarse en\nCMMi con un SCAMPI A, B o C"
+        },
+        "pregunta": "En las evaluaciones CMMi v3.0:",
+        "respuesta": "A"
+    },
+    {
+        "opciones": {
+            "A": "En un producto con funciones correctas",
+            "B": "En un producto con errores dif\u00edciles de corregir",
+            "C": "En un producto con errores ocultos",
+            "D": "En un producto con errores corregibles"
+        },
+        "pregunta": "En qu\u00e9 deriva una especificaci\u00f3n de requisitos err\u00f3nea:",
+        "respuesta": "C"
+    },
+    {
+        "opciones": {
+            "A": "Su inter\u00e9s como alternativa para sustituir\ncompletamente a las t\u00e9cnicas intuitivas m\u00e1s al uso,\npero poco rigurosas, como los DFD, ER, etc.",
+            "B": "Su capacidad para describir sistemas con\nprecisi\u00f3n y poder comprobar el cumplimiento o no de\npropiedades sobre los mismos, a modo de\ndemostraci\u00f3n de teoremas, por ejemplo",
+            "C": "La existencia de numerosas y potentes\nherramientas CASE en el mercado con facilidades de\nedici\u00f3n, gr\u00e1ficos y ayudas muy usables",
+            "D": "Su facilidad de aprendizaje"
+        },
+        "pregunta": "La principal ventaja de usar t\u00e9cnicas formales en el desarrollo de software consiste en:",
+        "respuesta": "B"
+    },
+    {
+        "opciones": {
+            "A": "Evitar el retrabajo y tener menos errores",
+            "B": "Gastar menos tiempo y esfuerzo de desarrollo",
+            "C": "Ahorro de recursos utilizados y menor\nmantenimiento posterior",
+            "D": "Todas las anteriores"
+        },
+        "pregunta": "La mejora de la sostenibilidad ambiental en organizaciones TIC se puede reflejar en:",
+        "respuesta": "D"
+    },
+    {
+        "opciones": {
+            "A": "Puede facilitar la reutilizaci\u00f3n de los componentes\ndel producto mediante la identificaci\u00f3n de paquetes\nde requisitos, dise\u00f1os, c\u00f3digos, pruebas y otros\nartefactos relacionados",
+            "B": "Puede facilitar la reutilizaci\u00f3n de los componentes\ndel producto al identificar solo los paquetes de\ndise\u00f1os y c\u00f3digos relacionados.",
+            "C": "Puede facilitar la reutilizaci\u00f3n de los componentes\ndel producto al identificar solo los paquetes de\nidentificaci\u00f3n del c\u00f3digo y las pruebas relacionadas.",
+            "D": "Ninguna de las anteriores"
+        },
+        "pregunta": "Con respecto a la informaci\u00f3n de trazabilidad\u00bfCu\u00e1l de las siguientes afirmaciones es verdadera?",
+        "respuesta": "A"
+    },
+    {
+        "opciones": {
+            "A": "Recomendar\u00eda usar un m\u00e9todo iterativo e\nincremental, como RUP o el llamado proceso de\nLarman",
+            "B": "Recomendar\u00eda usar un m\u00e9todo \u00e1gil, como\nMAGERIT o SCRUM",
+            "C": "Recomendar\u00eda usar un m\u00e9todo \u00e1gil, como\nSCRUM o KANBAN",
+            "D": "Recomendar\u00eda usar un m\u00e9todo iterativo e\nincremental como MAGERIT o ITIL"
+        },
+        "pregunta": "En un proyecto de desarrollo de software para gestionar el inventario completo de una gran empresa de distribuci\u00f3n, con almacenes en 7 comunidades aut\u00f3nomas, y donde el cliente exige que todos los procesos queden muy bien documentados:",
+        "respuesta": "A"
+    },
+    {
+        "opciones": {
+            "A": "Si hay tiempo suficiente, formar a nuestro\npersonal actual en las tecnolog\u00edas necesarias para\nese proyecto",
+            "B": "Renunciar al proyecto, para no deteriorar la\nimagen de la empresa, y optar a proyectos m\u00e1s\nmanejables",
+            "C": "Contratar m\u00e1s personal con talento suficiente\npara el proyecto",
+            "D": "A y C son correctas"
+        },
+        "pregunta": "Como empresa de desarrollo hemos obtenido un contrato para realizar un proyecto importante, por 700.000\u20ac, a realizar en el plazo de 1 a\u00f1o. Identificamos el riesgo de no tener personal suficientemente preparado. Indica posibles medidas de salvaguarda:",
+        "respuesta": "D"
+    },
+    {
+        "opciones": {
+            "A": "Entrevistas, An\u00e1lisis de Debilidades, Amenazas,\nFortalezas y Oportunidades (DAFO)",
+            "B": "Tormenta de Ideas, T\u00e9cnica Delphi (entrevistas a\nparticipantes experimentados, interesados y\nexpertos)",
+            "C": "Cualquiera de las anteriores",
+            "D": "Ninguna de las anteriores"
+        },
+        "pregunta": "Como responsable de la identificaci\u00f3n de riesgos en un proyecto complejo, qu\u00e9 t\u00e9cnicas de recopilaci\u00f3n de informaci\u00f3n utilizar\u00edas para esta identificaci\u00f3n :",
+        "respuesta": "C"
+    },
+    {
+        "opciones": {
+            "A": "Ning\u00fan valor para TT. En el recorrido de derecha\na izquierda se trabaja con la fecha de Inicio m\u00e1s\nTard\u00eda (IT), no con TT",
+            "B": "Se asigna el valor de TT que haya resultado de la\nestimaci\u00f3n previa realizada externamente por uno o\nvarios expertos, usando un m\u00e9todo tipo DELPHI, sin\ntener en cuenta las fechas IP, TP, IT",
+            "C": "Se copia la \u00faltima fecha de terminaci\u00f3n m\u00e1s\ntemprano (TP) fecha calculada para ese nodo, TT\n(nodo)= TP (nodo)",
+            "D": "Se copia la \u00faltima fecha de inicio m\u00e1s temprano\n(IP), en el recorrido de izquierda a derecha;  fecha\ncalculada para ese nodo, TT (nodo)= IP (nodo)"
+        },
+        "pregunta": "En el m\u00e9todo del camino cr\u00edtico (CPM) indica qu\u00e9 valor asignamos como fecha de Terminaci\u00f3n m\u00e1s Tard\u00eda (TT) en el recorrido de derecha a izquierda, para el nodo de terminaci\u00f3n del proyecto",
+        "respuesta": "D"
+    },
+    {
+        "opciones": {
+            "A": "Entradas Externas, procesos en los que se\nintroducen datos y que suponen la actualizaci\u00f3n de\nficheros internos",
+            "B": "Ficheros Externos, o grupos l\u00f3gicos de datos de\ninterfaz",
+            "C": "Salidas Externas, procesos en los que se env\u00edan\ndatos al exterior de la aplicaci\u00f3n con alg\u00fan\ntratamiento previo (derivados)",
+            "D": "Todos los anteriores forman parte de la\ninformaci\u00f3n de entrada necesaria"
+        },
+        "pregunta": "Indica qu\u00e9 elemento o componente de los siguientes NO forma parte de la informaci\u00f3n de entrada necesaria para aplicar la t\u00e9cnica de puntos de funci\u00f3n de Albrecht",
+        "respuesta": "D"
+    },
+    {
+        "opciones": {
+            "A": "Objetivos de alto nivel de la organizaci\u00f3n o del\ncliente del sistema o producto",
+            "B": "Conjunto de requisitos identificados y acordados\nen un instante de tiempo determinado",
+            "C": "El acto de aprobaci\u00f3n de los requisitos por parte\ndel cliente",
+            "D": "Ninguna de las anteriores"
+        },
+        "pregunta": "En Ingenier\u00eda de Requisitos, \u00bfqu\u00e9 se entiende por \u201cbaseline\u201d?",
+        "respuesta": "B"
+    },
+    {
+        "opciones": {
+            "A": "Estimar costes, Identificar y Analizar\nCualitativamente  los Riesgos, Medir los resultados e\nIniciar acciones correctivas",
+            "B": "Estimar costes, Identificar y Analizar\nCuantitativamente  los Riesgos e Iniciar acciones\ncorrectivas",
+            "C": "Establecer sistemas de monitorizaci\u00f3n e\ninformes,  Medir los resultados e Iniciar acciones\ncorrectivas",
+            "D": "Cualquiera de las anteriores"
+        },
+        "pregunta": "Indicar la respuesta que incluye s\u00f3lo actividades pertenecientes a los procesos de control de un proyecto, de las siguientes:",
+        "respuesta": "C"
+    },
+    {
+        "opciones": {
+            "A": "Los programadores del equipo de trabajo son\ndirecta y solidariamente los \u00fanicos responsables del\nPB, y de la priorizaci\u00f3n de las historias de usuario\nque contiene",
+            "B": "El Scrum Master define las prioridades de las\nhistorias de usuario en el PB",
+            "C": "El Product Owner es el principal responsable del\nPB",
+            "D": "Ninguna de las anteriores es correcta"
+        },
+        "pregunta": "En relaci\u00f3n con la Lista de Producto (PB, Product Backlog) en SCRUM, indica la respuesta CORRECTA:",
+        "respuesta": "C"
+    },
+    {
+        "opciones": {
+            "A": "El proceso de estudiar las necesidades de los\nusuarios para conseguir una definici\u00f3n de requisitos\nde software, hardware o de sistemas",
+            "B": "El proceso de estudiar y refinar requisitos de\nsoftware, hardware o de sistemas",
+            "C": "A y B  son correctas",
+            "D": "Ninguna de las anteriores"
+        },
+        "pregunta": "De acuerdo con el Vocabulario est\u00e1ndar de la I.S. y de sistemas de ISO/IEC/IEEE, \u201cAn\u00e1lisis de Requisitos\u201d es:",
+        "respuesta": "C"
+    },
+    {
+        "opciones": {
+            "A": "Debe incluir todas las denominadas \u00e1reas de\npr\u00e1ctica core hasta alcanzar en cada una de ellas el\nnivel 2 de evoluci\u00f3n",
+            "B": "Debe incluir todas las denominadas \u00e1reas de\npr\u00e1ctica core m\u00e1s Technical Solution y Product\nIntegration",
+            "C": "Debe incluir un subconjunto de las denominadas\n\u00e1reas de pr\u00e1ctica core m\u00e1s Technical Solution y\nProduct Integration",
+            "D": "Debe incluir solamente un subconjunto de las\ndenominadas \u00e1reas de pr\u00e1ctica core hasta alcanzar\nen cada una de ellas el nivel 2 de evoluci\u00f3n"
+        },
+        "pregunta": "La empresa que desarrolla el caso de estudio Cruceristas desea conseguir el nivel 2 de madurez en CMMi-DEV, V3.0. Para ello,",
+        "respuesta": "B"
+    },
+    {
+        "opciones": {
+            "A": "Crear un contrato sin ambig\u00fcedades entre\nproveedores y clientes",
+            "B": "Comprensi\u00f3n de propiedades intr\u00ednsecas del\nsoftware a construir",
+            "C": "Reducci\u00f3n significativa de tiempos y costes de\ndesarrollo en las etapas tempranas",
+            "D": "A y B son verdaderas"
+        },
+        "pregunta": "\u00bfQu\u00e9 caracter\u00edsticas introduce las especificaciones formales en ingenier\u00eda de software?",
+        "respuesta": "D"
+    },
+    {
+        "opciones": {
+            "A": "Basta con conseguir el mayor nivel de capacidad\n(CL3) en las \u00e1reas de pr\u00e1ctica que disponen de nivel\n5 de evoluci\u00f3n",
+            "B": "Es necesario conseguir el mayor nivel de\ncapacidad (CL3) en TODAS las \u00e1reas de pr\u00e1ctica del\nmodelo para esta vista",
+            "C": "Basta con conseguir el mayor nivel de capacidad\n(CL3) en las \u00e1reas de pr\u00e1ctica que disponen de nivel\n4 y 5 de evoluci\u00f3n, para permitir el paso sencillo\ndesde el nivel 3 al 5 de madurez",
+            "D": "Como en B, pero extendido adem\u00e1s a todas las\n\u00e1reas de la vista de CMMi v3.0 para Servicios, con la\nque est\u00e1 muy ligada"
+        },
+        "pregunta": "Para alcanzar el nivel 5 de madurez en CMMi, v3.0, en la vista de desarrollo:",
+        "respuesta": "B"
+    },
+    {
+        "opciones": {
+            "A": "Con valores como la responsabilidad, honestidad,\nimparcialidad y respeto",
+            "B": "Con valores como competitividad, liderazgo y\ncapacidad de innovaci\u00f3n",
+            "C": "Con valores ligados a las denominadas soft skills,\no habilidades blandas, como motivaci\u00f3n y capacidad\nde comunicaci\u00f3n",
+            "D": "Los principios de PMBOK no mencionan\nalineamientos con valores, es un est\u00e1ndar de tipo\nt\u00e9cnico"
+        },
+        "pregunta": "En PMBOK, los 12 principios de la direcci\u00f3n de proyectos est\u00e1n alineados...",
+        "respuesta": "A"
+    },
+    {
+        "opciones": {
+            "A": "Alta probabilidad, alto impacto",
+            "B": "Alta probabilidad, bajo impacto",
+            "C": "Baja probabilidad, bajo impacto",
+            "D": "Baja probabilidad, alto impacto"
+        },
+        "pregunta": "Ante un conjunto de riesgos con impacto positivo en el proyecto (oportunidades), se deben intentar aprovechar con mayor \u00e9nfasis los que tienen",
+        "respuesta": "A"
+    },
+    {
+        "opciones": {
+            "A": "Los casos de uso normalmente representan\nrequisitos no funcionales",
+            "B": "Los casos de uso son f\u00e1ciles de comprender y\nvalidar por parte de los usuarios",
+            "C": "Los casos de uso se emplean como t\u00e9cnica para\nla especificaci\u00f3n de requisitos pero no son de utilidad\ncomo t\u00e9cnica de recogida de requisitos",
+            "D": "Los casos de uso, a diferencia de otras t\u00e9cnicas\nde especificaci\u00f3n de requisitos, gu\u00edan todo el proceso\nde desarrollo"
+        },
+        "pregunta": "Indique, con respecto a los casos de uso, qu\u00e9 afirmaci\u00f3n es VERDADERA:",
+        "respuesta": "B"
+    },
+    {
+        "opciones": {
+            "A": "Basadas tanto en el producto como en el proceso",
+            "B": "Basadas solo en el producto",
+            "C": "Basadas solo en el proceso",
+            "D": "No existen t\u00e9cnicas de estimaci\u00f3n de sistemas\nsoftware basadas en el producto ni en el proceso"
+        },
+        "pregunta": "Para estimar los costes de sistemas software podemos utilizar t\u00e9cnicas de estimaci\u00f3n...",
+        "respuesta": "A"
+    },
+    {
+        "opciones": {
+            "A": "El coste efectivo del trabajo realizado hasta ese\nd\u00eda, seg\u00fan su valor econ\u00f3mico",
+            "B": "Mediante tarjetas o \"post it\", el estado en que se\nencuentra cada Historia de Usuario o Tarea\n(pendiente, en proceso, terminada,...)",
+            "C": "Una estimaci\u00f3n de cu\u00e1nto trabajo queda, hasta\nque el equipo haya terminado",
+            "D": "El nivel de desgaste o cansancio f\u00edsico, de cada\nmiembro del equipo de desarrollo, de forma\nindividualizada"
+        },
+        "pregunta": "Un diagrama de BurnDown del Sprint muestra, cada d\u00eda:",
+        "respuesta": "C"
+    },
+    {
+        "opciones": {
+            "A": "Coincide con la noci\u00f3n de output (salida),\nindicando cualquier artefacto producido a lo largo del\nproyecto",
+            "B": "Coincide con la noci\u00f3n de impacto, indicando los\nbeneficios directos producidos en la organizaci\u00f3n que\nrealiza el proyecto",
+            "C": "Se refiere a aquellos outputs (salidas) que\nofrecen alg\u00fan tipo de valor al cliente",
+            "D": "Se refiere a aquellos artefactos producidos con el\nobjetivo de facilitar el seguimiento del proyecto a su\ndirector"
+        },
+        "pregunta": "En Gesti\u00f3n de Proyectos, la noci\u00f3n de outcome (resultado):",
+        "respuesta": "C"
+    },
+    {
+        "opciones": {
+            "A": "Mejoras en la calidad",
+            "B": "Mejoras en la productividad",
+            "C": "Mejoras en la sostenibilidad",
+            "D": "Todas las anteriores"
+        },
+        "pregunta": "Con las debidas precauciones, la reutilizaci\u00f3n de requisitos puede tener el(los) siguiente(s) beneficio(s):",
+        "respuesta": "D"
+    },
+    {
+        "opciones": {
+            "A": "Forman parte tanto del presupuesto del proyecto\ncomo de su L\u00ednea Base de Coste",
+            "B": "Est\u00e1n incluidas en el presupuesto del proyecto,\npero no de su L\u00ednea Base de Coste",
+            "C": "Forman parte de la L\u00ednea Base de Coste del\nproyecto, pero no del presupuesto del proyecto",
+            "D": "No se incluyen ni en el presupuesto ni en la L\u00ednea\nBase de Coste del proyecto, se asignan solo a la\nGesti\u00f3n de Riesgos"
+        },
+        "pregunta": "Las reservas de gesti\u00f3n de un proyecto",
+        "respuesta": "B"
+    },
+    {
+        "opciones": {
+            "A": "Requisitos del cliente, de producto y de\ncomponentes de producto",
+            "B": "Requisitos del cliente, de empresa y de producto",
+            "C": "Requisitos funcionales, no funcionales y\nespec\u00edficos de producto",
+            "D": "Ninguna de las  anteriores"
+        },
+        "pregunta": "Los principales tipos de requisitos considerados por CMMi son:",
+        "respuesta": "A"
+    },
+    {
+        "opciones": {
+            "A": "Requisitos de restricciones de dise\u00f1o",
+            "B": "Requisitos de proyecto",
+            "C": "Requisitos de rendimiento",
+            "D": "Todas las anteriores"
+        },
+        "pregunta": "De acuerdo al est\u00e1ndar IEEE Std. 830-1998, un documento de especificaci\u00f3n de requisitos software NO debe incluir:",
+        "respuesta": "B"
+    },
+    {
+        "opciones": {
+            "A": "Entrevistas/reuniones con participantes\nseleccionados",
+            "B": "Evaluaci\u00f3n de probabilidad e impacto de los\nriesgos",
+            "C": "Categorizaci\u00f3n de los riesgos",
+            "D": "Todas las anteriores"
+        },
+        "pregunta": "Indica cu\u00e1l(es) de las siguientes t\u00e9cnicas y/o herramientas podemos usar para realizar el An\u00e1lisis Cualitativo de los riesgos de un proyecto:",
+        "respuesta": "D"
+    },
+    {
+        "opciones": {
+            "A": "Persona que sujeta una estaca (por ejemplo, para\ncontrolar al equipo de desarrollo)",
+            "B": "Persona, grupo u organizaci\u00f3n con un inter\u00e9s\ndirecto o indirecto en un producto o proyecto",
+            "C": "Persona que apuesta en un casino por el \u00e9xito de\nun proyecto, frente a otros que apuestan por lo\ncontrario",
+            "D": "Persona, no grupo ni organizaci\u00f3n,  con un\ninter\u00e9s directo o indirecto en un producto o proyecto"
+        },
+        "pregunta": "En Ingenier\u00eda de Requisitos, \u00bfqu\u00e9 se entiende por \u201cstakeholder\u201d?",
+        "respuesta": "B"
+    },
+    {
+        "opciones": {
+            "A": "Limita, o concreta, la ocurrencia de la funci\u00f3n\n\u201cmostrar men\u00fa emergente\u201d",
+            "B": "Es un requisito de empresa y como tal no puede\nfigurar en el SRS",
+            "C": "S\u00f3lo define un objeto de interfaz, no funcional",
+            "D": "Ninguna de las anteriores"
+        },
+        "pregunta": "El requisito de un SRS \u201cla aplicaci\u00f3n mostrar\u00e1 un men\u00fa emergente con publicidad de la empresa, en los dos segundos siguientes a la selecci\u00f3n del producto para su detalle informativo\u201d:",
+        "respuesta": "A"
+    },
+    {
+        "opciones": {
+            "A": "TP= IP + Duraci\u00f3n de la tarea o actividad",
+            "B": "IT= TT+Duraci\u00f3n de la tarea o actividad",
+            "C": "TP= IP - Duraci\u00f3n de la tarea o actividad",
+            "D": "Las dos primeras son correctas"
+        },
+        "pregunta": "En relaci\u00f3n con las fechas de inicio/terminaci\u00f3n de una determinada actividad en un proyecto, Indica la ecuaci\u00f3n correcta, siendo IP: Inicio Pronto; TP: Terminaci\u00f3n m\u00e1s pronta; IT: Inicio m\u00e1s tard\u00edo; TT: Terminaci\u00f3n m\u00e1s tard\u00eda",
+        "respuesta": "A"
+    },
+    {
+        "opciones": {
+            "A": "CMMi no indica nada sobre los requisitos",
+            "B": "Puede definir un nivel de capacidad de 0 a 5",
+            "C": "Puede definir una vista para la evaluaci\u00f3n",
+            "D": "Ninguna de las anteriores"
+        },
+        "pregunta": "Una empresa TIC que desarrolla el caso de estudio \"Cruceristas\", quiere adoptar CMMi para mejorar solamente las \u00e1reas relacionadas con la gesti\u00f3n y el desarrollo de requisitos. En ese caso:",
+        "respuesta": "C"
+    },
+    {
+        "opciones": {
+            "A": "Contiene un dominio de desempe\u00f1o de gesti\u00f3n\nde los interesados  que trata la gesti\u00f3n de todos los\nstakeholders del proyecto",
+            "B": "Contiene un dominio de desempe\u00f1o de gesti\u00f3n\nde la sostenibilidad",
+            "C": "Contiene un dominio de desempe\u00f1o de medici\u00f3n,\norientado a la estimaci\u00f3n de los proyectos y a facilitar\nsu seguimiento",
+            "D": "Contiene un dominio de desempe\u00f1o de enfoque\nde desarrollo y ciclo de vida"
+        },
+        "pregunta": "En relaci\u00f3n con los dominios de desempe\u00f1o de PMBOK, indica la respuesta FALSA:",
+        "respuesta": "B"
+    },
+    {
+        "opciones": {
+            "A": "Usamos la Estructura de Desglose del Riesgo,\ndonde se establecen directamente los valores\nnum\u00e9ricos obtenidos de las tablas de MAGERIT",
+            "B": "Usamos la denominada matriz de probabilidad e\nimpacto, donde cada objetivo del proyecto es\nclasificado de acuerdo con su probabilidad de\nocurrencia y el impacto sobre un riesgo, en caso de\nque ocurra",
+            "C": "Usamos la Estructura de Desglose de Trabajo,\nestableciendo para cada actividad la probabilidad del\nimpacto de que ocurra el riesgo sobre esa actividad",
+            "D": "Usamos la denominada matriz de probabilidad e\nimpacto, donde cada riesgo es clasificado de\nacuerdo con su probabilidad de ocurrencia y el\nimpacto sobre un objetivo, en caso de que ocurra"
+        },
+        "pregunta": "Para poder clasificar y priorizar num\u00e9ricamente los riesgos sobre un determinado objetivo del proyecto inform\u00e1tico:",
+        "respuesta": "D"
+    },
+    {
+        "opciones": {
+            "A": "Replanificar el proyecto",
+            "B": "Cancelar el proyecto, antes de que las p\u00e9rdidas\nsean importantes",
+            "C": "Renegociar el plan del proyecto con los clientes",
+            "D": "A y C ser\u00edan opciones v\u00e1lidas"
+        },
+        "pregunta": "Cuando se observan desviaciones significativas del proyecto con respecto a lo programado habr\u00e1 que...",
+        "respuesta": "D"
+    },
+    {
+        "opciones": {
+            "A": "Que podemos retrasarnos en esa tarea, sin\nperjudicar la fecha de finalizaci\u00f3n del proyecto",
+            "B": "Que la holgura de esa tarea es mayor que cero,\npor lo que cualquier retraso en su realizaci\u00f3n\nimplicar\u00eda un retraso en el proyecto",
+            "C": "Que la holgura de esa tarea es cero, por lo que\ncualquier retraso en su realizaci\u00f3n implicar\u00eda un\nretraso en el proyecto",
+            "D": "Ninguna de las anteriores"
+        },
+        "pregunta": "Que una tarea forme parte de un camino cr\u00edtico en una planificaci\u00f3n de un proyecto indica:",
+        "respuesta": "C"
+    },
+    {
+        "opciones": {
+            "A": "Se estructura en categor\u00edas > \u00e1reas de pr\u00e1cticas\n> \u00e1reas de capacidad",
+            "B": "La versi\u00f3n 3.0 del modelo CMMi es gratuita",
+            "C": "A d\u00eda de hoy se siguen realizando evaluaciones\noficiales CMMi v1.3",
+            "D": "Ninguna de las anteriores"
+        },
+        "pregunta": "Marca la opci\u00f3n CORRECTA sobre CMMi:",
+        "respuesta": "D"
+    },
+    {
+        "opciones": {
+            "A": "En las reuniones de planificaci\u00f3n del Sprint",
+            "B": "En las reuniones diarias de Scrum",
+            "C": "En las reuniones de revisi\u00f3n del Sprint",
+            "D": "En las reuniones de retrospectiva del Sprint"
+        },
+        "pregunta": "\u00bfEn qu\u00e9 reuniones de Scrum se presenta el incremento del producto y se orientan las discusiones hacia el producto y el cliente?",
+        "respuesta": "C"
+    },
+    {
+        "opciones": {
+            "A": "Nos referimos exclusivamente  a trazabilidad\nentre requisitos del mismo o de distintos documentos\nde requisitos",
+            "B": "Nos referimos a las relaciones entre requisitos en\ngeneral,  y entre estos y cualquier otro artefacto  del\ndesarrollo que sea posterior a la especificacion de\nrequisitos",
+            "C": "Nos referimos exclusivamente a trazabilidad entre\nrequisitos del mismo documento",
+            "D": "Como en B, y adem\u00e1s a la trazabilidad de los\nrequisitos con cualquier otro elemento relacionado,\nexistente de forma previa a la especificaci\u00f3n de\nrequisitos"
+        },
+        "pregunta": "Cuando tratamos de trazabilidad en relaci\u00f3n con los requisitos (como por ejemplo, en CMMi):",
+        "respuesta": "D"
+    },
+    {
+        "opciones": {
+            "A": "Persigue desarrollar opciones y determinar\nacciones para mejorar las oportunidades a los\nobjetivos del proyecto, exclusivamente",
+            "B": "Persigue desarrollar opciones y determinar\nacciones para reducir las amenazas a los objetivos\ndel proyecto, exclusivamente",
+            "C": "Persigue desarrollar opciones y determinar\nacciones tanto para para mejorar las oportunidades \ncomo para reducir las amenazas a los objetivos del\nproyecto",
+            "D": "La Planificaci\u00f3n de la Respuesta a los Riesgos no\nes un proceso de PMBOK, sino del m\u00e9todo de\nAn\u00e1lisis y Gesti\u00f3n de Riesgos MAGERIT,\nexclusivamente"
+        },
+        "pregunta": "La Planificaci\u00f3n de la Respuesta a los Riesgos en proyectos, seg\u00fan PMBOK:",
+        "respuesta": "C"
+    },
+    {
+        "opciones": {
+            "A": "PMBOK es una gu\u00eda para la gesti\u00f3n y direcci\u00f3n\nde proyectos en cualquier \u00e1mbito (ingenier\u00eda,\nsoftware, construcci\u00f3n,...)",
+            "B": "En PMBOK se consideran enfoques adaptativos o\n\u00e1giles, adem\u00e1s de los prescriptivos y de los h\u00edbridos",
+            "C": "PMBOK organiza sus procesos tanto en dominios\nde desempe\u00f1o  como en principios de la direcci\u00f3n de\nproyectos",
+            "D": "PMBOK es una gu\u00eda para la gesti\u00f3n y direcci\u00f3n\nde proyectos TIC, pero no es aplicable en otros\nsectores como la construcci\u00f3n o la defensa"
+        },
+        "pregunta": "Indica la respuesta FALSA",
+        "respuesta": "D"
+    },
+    {
+        "opciones": {
+            "A": "Usar\u00eda MAGERIT",
+            "B": "Usar\u00eda  PMBOK, en particular las\nrecomendaciones del llamado dominio del\ndesempe\u00f1o de la incertidumbre",
+            "C": "Podr\u00eda usar tanto MAGERIT como las\nrecomendaciones del llamado dominio del\ndesempe\u00f1o de la incertidumbre de PMBOK para ese\nfin",
+            "D": "Ninguna de las otras"
+        },
+        "pregunta": "En mi empresa me piden que seleccione un m\u00e9todo o gu\u00eda para analizar y gestionar los riesgos de nuestros sistemas de informaci\u00f3n en funcionamiento, hardware, software, personal, etc\u2026Para ello:",
+        "respuesta": "A"
+    },
+    {
+        "opciones": {
+            "A": "Sintaxis, sem\u00e1ntica y teor\u00eda de prueba",
+            "B": "Representaci\u00f3n gr\u00e1fica, representaci\u00f3n textual y\nuna representaci\u00f3n mixta que una a ambas",
+            "C": "Actores, escenarios, sistema y l\u00edmites del mismo",
+            "D": "Ninguna de las anteriores"
+        },
+        "pregunta": "\u00bfQu\u00e9 componentes debe tener un lenguaje para que una especificaci\u00f3n realizada en dicho lenguaje se considere formal?",
+        "respuesta": "A"
+    },
+    {
+        "opciones": {
+            "A": "Herramientas que facilitan el trabajo mediante la\nrepresentaci\u00f3n de requisitos con m\u00e9todos formales",
+            "B": "Herramientas que facilitan el trabajo, permitiendo\nla definici\u00f3n y organizaci\u00f3n de requisitos en un\ndeterminado lenguaje formal",
+            "C": "Herramientas que facilitan el trabajo, permitiendo\nla definici\u00f3n, organizaci\u00f3n, almacenamiento y gesti\u00f3n\nde los requisitos",
+            "D": "Son exactamente lo mismo que las denominadas\nCASE, de uso por ingenieros de software"
+        },
+        "pregunta": "\u00bfQu\u00e9 son las herramientas CARE?",
+        "respuesta": "C"
+    },
+    {
+        "opciones": {
+            "A": "Un mismo modelo, con independencia del tipo o\nsector  de mercado al que pertenece el sistema\nsoftware a estimar",
+            "B": "COCOMO no considera ning\u00fan modelo en\nparticular seg\u00fan el tipo o sector de mercado al que\npertenece el sistema software a estimar",
+            "C": "Cinco modelos diferentes, que se aplican a\ndistintos sistemas software, seg\u00fan el tipo o sector de\nmercado al que estos pertenezcan",
+            "D": "Tres modelos diferentes, que se aplican a\ndistintos sistemas software, seg\u00fan el tipo o sector de\nmercado al que estos pertenezcan"
+        },
+        "pregunta": "El m\u00e9todo COCOMO de estimaci\u00f3n de costes del software, utiliza:",
+        "respuesta": "D"
+    },
+    {
+        "opciones": {
+            "A": "Realizar un estudio \"postmortem\" de la crisis,\npara examinar qu\u00e9 fue mal, identificar problemas\nsistem\u00e1ticas y documentar lo aprendido",
+            "B": "Reasignar recursos, permitiendo la utilizaci\u00f3n en\nsu caso de equipos m\u00e1s r\u00e1pidos de otros proyectos",
+            "C": "Establecer una fecha l\u00edmite de finalizaci\u00f3n de la\ncrisis, a partir de la cual, si se sobrepasa, deber\u00eda\nreplantearse la viabilidad del proyecto",
+            "D": "Todas las anteriores"
+        },
+        "pregunta": "Indica qu\u00e9 acciones se recomienda tomar en caso de un proyecto descontrolado (proyecto en crisis):",
+        "respuesta": "D"
+    },
+    {
+        "opciones": {
+            "A": "La l\u00ednea base del cronograma del proyecto es\nuna instancia del cronograma del proyecto que se\ntoma como planificaci\u00f3n concreta del proyecto",
+            "B": "El cronograma del proyecto es id\u00e9ntico al modelo\nde programaci\u00f3n",
+            "C": "El modelo de programaci\u00f3n forma parte del \ncronograma del proyecto excluyendo la informaci\u00f3n\nsobre calendario y fechas de festivos",
+            "D": "Ninguna de las anteriores es correcta"
+        },
+        "pregunta": "Indica la sentencia CORRECTA:",
+        "respuesta": "A"
+    },
+    {
+        "opciones": {
+            "A": "An\u00e1lisis de dominio",
+            "B": "Patrones de requisitos",
+            "C": "Desarrollo \u00e1gil",
+            "D": "Ninguno de los anteriores"
+        },
+        "pregunta": "\u00bfCu\u00e1l de los siguientes enfoques propone encontrar modelos comunes o gen\u00e9ricos, puntos de variabilidad y modos de instanciaci\u00f3n para generar modelos concretos?",
+        "respuesta": "A"
+    },
+    {
+        "opciones": {
+            "A": "Son medidas cuantificables utilizadas para\nevaluar el \u00e9xito de un proyecto",
+            "B": "Pueden servir para predecir cambios o tendencias\nen el proyecto",
+            "C": "Pueden servir para medir los entregables o\neventos del proyecto",
+            "D": "Todas las anteriores son ciertas"
+        },
+        "pregunta": "Los denominados KPI (Key Performance Indicator o indicadores clave de desempe\u00f1o):",
+        "respuesta": "D"
+    },
+    {
+        "opciones": {
+            "A": "CPM (Critical path method),  como viene indicado\npor su nombre",
+            "B": "PF (T\u00e9cnica de puntos funci\u00f3n)",
+            "C": "CPM o PF , indistintamente",
+            "D": "Diagramaci\u00f3n de Gantt, indicando hitos de inicio y\nterminaci\u00f3n"
+        },
+        "pregunta": "Para calcular el camino cr\u00edtico en un proyecto, se utiliza el m\u00e9todo:",
+        "respuesta": "A"
+    },
+    {
+        "opciones": {
+            "A": "Tengo que acudir al Project Management Institute\n(PMI) donde me ofrecen una \u00fanica certificaci\u00f3n\nreconocida",
+            "B": "Tengo que acudir al Project Management Institute\n(PMI) donde me ofrecen varios tipos de\ncertificaciones reconocidas",
+            "C": "S\u00f3lo las universidades pueden ofrecer\ncertificaciones reconocidas por la empresa, como\nexperto en  PMBOK",
+            "D": "Ninguna de las anteriores"
+        },
+        "pregunta": "Si quiero certificarme oficialmente como experto en PMBOK:",
+        "respuesta": "B"
+    },
+    {
+        "opciones": {
+            "A": "No podemos usar Historias de Usuario, que no\ndan cuenta de la trazabilidad, s\u00f3lo requisitos\ntextuales convencionales siguiendo est\u00e1ndares del\ntipo de IEEE 830-1998 o bien ISO/IEC/IEEE\n29148-2011",
+            "B": "Podemos usar tanto Historias de Usuario como\nrequisitos textuales convencionales siguiendo\nest\u00e1ndares del tipo de IEEE 830-1998 o bien\nISO/IEC/IEEE 29148-2011",
+            "C": "Como en B, pero a\u00f1adiendo obligatoriamente un\n\u00e1rbol o matriz de trazabilidad a la documentaci\u00f3n de\nSCRUM",
+            "D": "No podemos usar requisitos textuales\nconvencionales siguiendo est\u00e1ndares del tipo de\nIEEE 830-1998 o bien ISO/IEC/IEEE 29148-2011,\nque no dan cuenta de la trazabilidad, s\u00f3lo Historias\nde Usuario"
+        },
+        "pregunta": "En un proyecto de desarrollo de una app para seguimiento de alergias al p\u00f3len, necesitamos describir muy claramente la trazabilidad entre requisitos. Para ello:",
+        "respuesta": "B"
+    },
+    {
+        "opciones": {
+            "A": "La cantidad de evaluaciones decrementa con los\na\u00f1os",
+            "B": "En el continente americano es donde m\u00e1s\nevaluaciones se realizan",
+            "C": "Asia, con China a la cabeza, es el continente\ndonde m\u00e1s evaluaciones se est\u00e1n realizando en los\n\u00faltimos a\u00f1os",
+            "D": "Ninguna de las anteriores"
+        },
+        "pregunta": "En cuanto a las cifras sobre evaluaciones en CMMi v3.0:",
+        "respuesta": "C"
+    },
+    {
+        "opciones": {
+            "A": "Aplicar\u00eda de forma rigurosa todos sus procesos,\nincluyendo la responsabilidad de la gesti\u00f3n de los\nriesgos en una persona que se dedique\nexclusivamente a esta tarea a jornada completa",
+            "B": "Aplicar\u00eda de forma rigurosa todos sus procesos,\nincluyendo el c\u00e1lculo detallado de todos sus riesgos,\nprobabilidades e impactos sobre todos los objetivos\ndel proyecto",
+            "C": "Las dos anteriores",
+            "D": "Ninguna de las anteriores, el coste del proyecto\nno justifica la realizaci\u00f3n con tanto detalle de estas\nactividades"
+        },
+        "pregunta": "El tiempo y coste total de un proyecto est\u00e1 estimado, respectivamente,  en 1 mes y  1000 euros. En relaci\u00f3n con el An\u00e1lisis y Gesti\u00f3n de Riesgos contemplado en PMBOK, para este proyecto:",
+        "respuesta": "D"
+    },
+    {
+        "opciones": {
+            "A": "Vulnerabilidad",
+            "B": "Impacto",
+            "C": "Riesgo",
+            "D": "Nivel, o Grado, de Riesgo efectivo"
+        },
+        "pregunta": "En MAGERIT, la estimaci\u00f3n de la exposici\u00f3n efectiva de un activo a una amenaza se denomina",
+        "respuesta": "A"
+    },
+    {
+        "opciones": {
+            "A": "Una historia de usuario puede contener tareas,\npero no temas",
+            "B": "Una historia de usuario puede contener tareas y\ntambi\u00e9n temas",
+            "C": "Una historia de usuario puede contener tanto\ntareas como \u201cepics\u201d",
+            "D": "Un \u201cepic\u201d contiene tanto historias de usuario\ncomo temas"
+        },
+        "pregunta": "Indica la relaci\u00f3n de jerarqu\u00eda CORRECTA en m\u00e9todos \u00e1giles como SCRUM que usan historias de usuario:",
+        "respuesta": "A"
+    },
+    {
+        "opciones": {
+            "A": "Est\u00e1 orientada a grandes empresas",
+            "B": "Tiene una amplia presencia en Am\u00e9rica Latina",
+            "C": "Est\u00e1 dise\u00f1ada para procesos industriales en\ngeneral",
+            "D": "Ninguna de las anteriores"
+        },
+        "pregunta": "La certificaci\u00f3n ItMark:",
+        "respuesta": "B"
+    },
+    {
+        "opciones": {
+            "A": "Alto",
+            "B": "Moderado",
+            "C": "Bajo",
+            "D": "No se considera un riesgo, si pensamos adoptar\nmedidas de salvaguarda, como formaci\u00f3n intensiva\npara esos programadores en pr\u00e1cticas"
+        },
+        "pregunta": "En el proyecto en curso se detecta la amenaza, para el objetivo de calidad,  de  \"90% de los programadores contratados son alumnos en pr\u00e1cticas\", con una probabilidad de ocurrencia de 0,90 y un impacto de 0,80 (escala 0-1). El riesgo es calificado como:",
+        "respuesta": "A"
+    },
+    {
+        "opciones": {
+            "A": "El modelado mediante determinados diagramas\nest\u00e1 incluido en la disciplina de Ingenier\u00eda de\nRequisitos, como una alternativa para la\nrepresentaci\u00f3n de los requisitos",
+            "B": "Se pueden definir m\u00e9tricas sobre los requisitos",
+            "C": "Cuando la decisi\u00f3n es comprar un producto ya\nexistente en el mercado es in\u00fatil realizar una\nespecificaci\u00f3n de requisitos previa",
+            "D": "La comunicaci\u00f3n de los requisitos forma parte de\nla disciplina de Ingenier\u00eda de Requisitos y facilita la\nincorporaci\u00f3n de una cultura de requisitos en la\norganizaci\u00f3n"
+        },
+        "pregunta": "Indique qu\u00e9 afirmaci\u00f3n es FALSA:",
+        "respuesta": "C"
+    },
+    {
+        "opciones": {
+            "A": "Benchmark Appraisal, Sustainment Appraisal,\nAction Plan Reappraisal, Evaluation Appraisal",
+            "B": "Benchmark Appraisal, Sustainment Appraisal,\nAction Plan Reappraisal, SCAMPI A",
+            "C": "Benchmark Appraisal, Sustainment Appraisal,\nAction Plan Reappraisal, SCAMPI A y SCAMPI B",
+            "D": "Solo hay una: Evaluation Appraisal"
+        },
+        "pregunta": "Los tipos de evaluaciones que se definen en relaci\u00f3n con CMMI 3.0 son:",
+        "respuesta": "A"
+    },
+    {
+        "opciones": {
+            "A": "Valor Planificado (PV), Valor Ganado (EV),\nReserva para Contingencias (RC)",
+            "B": "ROI (Retorno de la inversi\u00f3n),  Valor Planificado\n(PV) y Valor Ganado (EV), para saber c\u00f3mo vamos\nen relaci\u00f3n al cronograma",
+            "C": "Valor Planificado (PV), Valor Ganado (EV), Coste\nReal (AC)",
+            "D": "Valor Ganado (EV),  Coste Real (AC), Reservas\nde gesti\u00f3n (RG)"
+        },
+        "pregunta": "Indica qu\u00e9 conjunto de datos ser\u00ed\u00e1 m\u00e1s importante, y m\u00e1s \u00fatil, en relaci\u00f3n con las actividades de Seguimiento y Control aplicado a los costes de un proyecto",
+        "respuesta": "C"
+    },
+    {
+        "opciones": {
+            "A": "PMBOK es el \u00fanico m\u00e9todo reconocido en\ngesti\u00f3n de proyectos, siguiendo un enfoque\nprescriptivo",
+            "B": "PMBOK e ITIL son  ambos m\u00e9todos reconocidos \nen gesti\u00f3n de proyectos, siguiendo un enfoque\nprescriptivo",
+            "C": "PMBOK, PRINCE2  e ISO 21500:2012 son \nm\u00e9todos reconocidos  en gesti\u00f3n de proyectos, que\npueden seguir un enfoque prescriptivo",
+            "D": "PMBOK y SCRUM son  ambos m\u00e9todos\nreconocidos  en gesti\u00f3n de proyectos, siguiendo un\nenfoque prescriptivo"
+        },
+        "pregunta": "Indica la respuesta VERDADERA:",
+        "respuesta": "C"
+    },
+    {
+        "opciones": {
+            "A": "No puede aparecer en el SRS, ya que es un\nrequisito de sistema y por tanto deber\u00eda estar\nsolamente en el SyRS",
+            "B": "No puede aparecer en el SRS, debido a que no\nes un requisito de software",
+            "C": "Puede estar incluido en el SRS, como un\nrequisito de seguridad",
+            "D": "A y B son ciertas"
+        },
+        "pregunta": "El requisito \u201cLa sala de servidores dispondr\u00e1 de extintores y armarios ign\u00edfugos\u201d y en relaci\u00f3n con lo que indica el est\u00e1ndar IEEE 830-1998:",
+        "respuesta": "C"
+    },
+    {
+        "opciones": {
+            "A": "El Director del Proyecto tiene una visi\u00f3n m\u00e1s\ndetallada de la marcha de un determinado proyecto,\nque la que tiene la PMO",
+            "B": "La PMO optimiza el uso de recursos compartidos\nde la organizaci\u00f3n en todos los proyectos en marcha",
+            "C": "La PMO puede supervisar proyectos concretos\ndirectamente",
+            "D": "La aplicaci\u00f3n de PMBOK en una organizaci\u00f3n\nexige necesariamente la creaci\u00f3n previa de una PMO"
+        },
+        "pregunta": "Indica la respuesta FALSA de las siguientes en relaci\u00f3n con la Oficina de Gesti\u00f3n de Proyectos (PMO)",
+        "respuesta": "D"
+    },
+    {
+        "opciones": {
+            "A": "Es una selecci\u00f3n predefinida de \u00e1reas de pr\u00e1ctica",
+            "B": "Permiten acometer una evaluaci\u00f3n de forma m\u00e1s\ngeneral",
+            "C": "Son 3, desarrollo, servicios y gesti\u00f3n de activos",
+            "D": "Ninguna de las anteriores"
+        },
+        "pregunta": "Una vista del modelo CMMi v3.0:",
+        "respuesta": "A"
+    },
+    {
+        "opciones": {
+            "A": "Una \u00fanica fase, compuesta por un n\u00famero de\nsprints determinados",
+            "B": "Dos fases: Planificaci\u00f3n del proyecto y conjunto\nde sprints o iteraciones",
+            "C": "Tres fases: Planificaci\u00f3n del proyecto, conjunto\nde sprints o iteraciones y fase de cierre o clausura",
+            "D": "Tres fases: Planificaci\u00f3n del proyecto, conjunto\nde sprints o iteraciones y conjunto de reuniones de\nRevisi\u00f3n de los Sprints"
+        },
+        "pregunta": "En relaci\u00f3n con las fases, eventos o \"bloques de tiempo\", un proyecto SCRUM tiene:",
+        "respuesta": "C"
+    },
+    {
+        "opciones": {
+            "A": "S\u00f3lo los usuarios registrados podr\u00e1n realizar\nreservas de un crucero",
+            "B": "La p\u00e1gina principal mostrar\u00e1 gifts y animaciones\npara conseguir atraer a usuarios visitantes a\u00fan no\nregistrados",
+            "C": "La aplicaci\u00f3n generar\u00e1 documentos impresos\npara aquellos que sean identificados como\nimprescindibles en papel, siendo el resto archivos pdf",
+            "D": "Se adoptar\u00e1n criterios de dise\u00f1o de las p\u00e1ginas\nbasado en criterios multicolor, con el fin de hacer\nmuy atractiva la aplicaci\u00f3n"
+        },
+        "pregunta": "\u00bfCu\u00e1l de los siguientes requisitos contribuir\u00eda m\u00e1s a mejorar la sostenibilidad en el caso de los cruceristas?",
+        "respuesta": "C"
+    },
+    {
+        "opciones": {
+            "A": "Estructura de Desglose del Trabajo (EDT)",
+            "B": "M\u00e9todo de diagramaci\u00f3n por precedencia (PDM),\ndonde los nodos representan actividades y las\nflechas las dependencias",
+            "C": "M\u00e9todo de diagramaci\u00f3n con flechas (ADM),\ndonde las flechas representan actividades y los\nnodos las dependencias e hitos de inicio/finalizaci\u00f3n\nde actividad",
+            "D": "Cualquiera de los dos anteriores (PDM, ADM)\nser\u00eda una alternativa adecuada"
+        },
+        "pregunta": "Indica qu\u00e9 t\u00e9cnica o m\u00e9todo ser\u00eda m\u00e1s adecuado para representar la secuencia de actividades en un plan de proyecto",
+        "respuesta": "D"
+    },
+    {
+        "opciones": {
+            "A": "Un proyecto puede contener tanto programas\ncomo portafolios",
+            "B": "Un portafolio puede contener tanto programas\ncomo proyectos individuales",
+            "C": "Un portafolio solo puede contener programas y/o\nsub portafolios",
+            "D": "Un programa puede contener varios proyectos as\u00ed\ncomo sub programas y sub portafolios"
+        },
+        "pregunta": "Indica la respuesta VERDADERA, seg\u00fan se consideran en PMBOK:",
+        "respuesta": "B"
+    },
+    {
+        "opciones": {
+            "A": "Documentar los cambios realizados sobre los\nmodelos de dise\u00f1o",
+            "B": "Servir como soporte para la verificaci\u00f3n y\nvalidaci\u00f3n de los productos obtenidos",
+            "C": "Proporcionar la base para el dise\u00f1o de software",
+            "D": "Ninguna de las anteriores constituye un objetivo\nde los requisitos"
+        },
+        "pregunta": "Entre los objetivos de los requisitos, NO se encuentra:",
+        "respuesta": "A"
+    },
+    {
+        "opciones": {
+            "A": "Dominio de desempe\u00f1o de la Entrega",
+            "B": "Dominio de desempe\u00f1o de la Incertidumbre",
+            "C": "Dominio de desempe\u00f1o de la Medici\u00f3n",
+            "D": "Ninguno de los anteriores, este tipo de riesgos en\nproyectos se aborda con otros m\u00e9todos, como\nMAGERIT"
+        },
+        "pregunta": "La Gesti\u00f3n de Riesgos en proyectos TIC, se abordan seg\u00fan PMBOK por parte del:",
+        "respuesta": "B"
+    },
+    {
+        "opciones": {
+            "A": "Patrones de requisitos",
+            "B": "M\u00e9todo MAGERIT",
+            "C": "M\u00e9todo SIREN",
+            "D": "A y C son correctas"
+        },
+        "pregunta": "\u00bfCu\u00e1l de los siguientes es un enfoque basado en la reutilizaci\u00f3n?",
+        "respuesta": "D"
+    },
+    {
+        "opciones": {
+            "A": "Integraci\u00f3n con otras herramientas",
+            "B": "Detecci\u00f3n de errores en el contenido de los\nrequisitos introducidos",
+            "C": "Generaci\u00f3n de informes de alto nivel",
+            "D": "Permitir el uso de plantillas para la\ndocumentaci\u00f3n del proyecto"
+        },
+        "pregunta": "\u00bfCu\u00e1l de los siguientes servicios NO son habituales en una herramienta CARE convencional (como Doors o ReqView)?",
+        "respuesta": "B"
+    },
+    {
+        "opciones": {
+            "A": "Dado el nivel de abstracci\u00f3n y detalle con el que\nest\u00e1 expresado, s\u00f3lo podr\u00eda ser considerado como\nuna tarea en Scrum",
+            "B": "Dado el nivel de abstracci\u00f3n y detalle con el que\nest\u00e1 expresado, s\u00f3lo podr\u00eda ser considerado como\nun \u201cepic\u201d en Scrum",
+            "C": "Tal y como est\u00e1 redactado, s\u00f3lo podr\u00eda\nconsiderarse como una historia de usuario",
+            "D": "Podr\u00eda considerarse tanto un requisito\nconvencional como una historia de usuario"
+        },
+        "pregunta": "En el desarrollo de una app de gesti\u00f3n de mascotas con Scrum, la frase: Como usuario sin autenticar quiero iniciar sesi\u00f3n en el sistema indicando mi correo electr\u00f3nico y mi contrase\u00f1a para poder actuar como usuario autenticado",
+        "respuesta": "D"
+    },
+    {
+        "opciones": {
+            "A": "Alta probabilidad, alto impacto",
+            "B": "Alta probabilidad, bajo impacto",
+            "C": "Baja probabilidad, alto impacto",
+            "D": "Todos los riesgos y amenazas deben eliminarse,\ncon independencia de su probabilidad o impacto"
+        },
+        "pregunta": "Ante un conjunto de amenazas identificadas, con impacto negativo en el proyecto, se deben intentar eliminar las que tienen",
+        "respuesta": "A"
+    },
+    {
+        "opciones": {
+            "A": "El ciclo de vida engloba desde la concepci\u00f3n del\nsoftware hasta su retirada mientras que el ciclo de\ndesarrollo va desde el an\u00e1lisis hasta la entrega al\nusuario",
+            "B": "En ambos casos, el ciclo comienza al inicio del\ndesarrollo del software, pero el ciclo de desarrollo\nengloba hasta el fin de su uso mientras que el ciclo\nde vida llega hasta la entrega al cliente",
+            "C": "En ambos casos, el ciclo finaliza con la retirada\ndel software, pero el ciclo de vida comienza en la\nconcepci\u00f3n del producto mientras que el ciclo de\ndesarrollo comienza al inicio del desarrollo",
+            "D": "No existen diferencias entre estos conceptos,\nhacen referencia a lo mismo"
+        },
+        "pregunta": "En Ingenier\u00eda del Software, \u00bfcu\u00e1l es la diferencia entre el ciclo de vida y el ciclo de desarrollo?",
+        "respuesta": "A"
+    },
+    {
+        "opciones": {
+            "A": "El importe que llevamos ganado (como Beneficio)\nhasta la fecha en la realizaci\u00f3n del proyecto",
+            "B": "El valor del trabajo presupuestado hasta la fecha,\nse haya completado o no (Presupuesto)",
+            "C": "El importe que llevamos realmente gastado\n(Coste Real) en el proyecto, por el trabajo\ncompletado hasta la fecha",
+            "D": "El valor del trabajo completado hasta la fecha\n(Trabajo Realizado), expresado en t\u00e9rminos del\npresupueso aprobado asignado a dicho trabajo"
+        },
+        "pregunta": "En relaci\u00f3n con la informaci\u00f3n sobre el rendimiento de un proyecto, el Valor Ganado (EV) es:",
+        "respuesta": "D"
+    },
+    {
+        "opciones": {
+            "A": "Los m\u00e9todos de diagramaci\u00f3n por precedencia\nrepresentan las actividades y desglose de las\nmismas, pero no sus dependencias",
+            "B": "Las flechas representan actividades, los nodos\nrepresentan dependencias entre actividades",
+            "C": "Las flechas representan dependencias entre\nactividades, los nodos representan actividades",
+            "D": "Se puede adoptar cualquiera de las\ninterpretaciones indicadas en las dos respuestas\nanteriores B o C"
+        },
+        "pregunta": "En relaci\u00f3n con los m\u00e9todos de diagramaci\u00f3n por precedencia para representar la planificaci\u00f3n y dependencias de las tareas:",
+        "respuesta": "D"
+    },
+    {
+        "opciones": {
+            "A": "Operaciones, denotando los cambios de estado,\nexclusivamente",
+            "B": "Esquemas y Operaciones, denotando\nrespectivamente estados y sus cambios",
+            "C": "Esquemas denotando los estados,\nexclusivamente",
+            "D": "No existen unidades de especificaci\u00f3n en Z, \u00e9sta\nse realiza de forma compacta, no modular, es uno de\nlos principales problemas de Z"
+        },
+        "pregunta": "Las unidades de especificaci\u00f3n de sistemas o software en Z son:",
+        "respuesta": "B"
+    },
+    {
+        "opciones": {
+            "A": "Definici\u00f3n/Requisitos",
+            "B": "Desarrollo (An\u00e1lisis, Dise\u00f1o, Programaci\u00f3n)",
+            "C": "Pruebas unitarias y de integraci\u00f3n",
+            "D": "Despu\u00e9s de la entrega"
+        },
+        "pregunta": "En cuanto al impacto (coste) de los cambios seg\u00fan la fase en que se producen, \u00bfEn qu\u00e9 fase es mayor este impacto?",
+        "respuesta": "D"
+    },
+    {
+        "opciones": {
+            "A": "La cantidad de requisitos que han sido\nrechazados por el cliente en la especificaci\u00f3n\ndenominada baseline",
+            "B": "El n\u00famero de l\u00edneas de c\u00f3digo del producto final",
+            "C": "Los llamados puntos de funci\u00f3n sin ajustar\n(PFSA)",
+            "D": "La velocidad de programaci\u00f3n, medida en l\u00edneas\nde c\u00f3digo producidas por jornada de trabajo"
+        },
+        "pregunta": "\u00bfCu\u00e1l de las siguientes ser\u00eda una m\u00e9trica basada en el proceso?",
+        "respuesta": "D"
+    },
+    {
+        "opciones": {
+            "A": "Una notaci\u00f3n o lenguaje formal, basado en una\nteor\u00eda matem\u00e1tica o l\u00f3gica",
+            "B": "Una notaci\u00f3n o lenguaje formal y un\nprocedimiento o modelo de proceso indicando los\npasos a seguir en su aplicaci\u00f3n",
+            "C": "Una notaci\u00f3n o lenguaje formal que sea\nejecutable, para poder construir prototipos\nfuncionales",
+            "D": "La utilizaci\u00f3n de especificaciones algebraicas,\nbasadas en l\u00f3gica ecuacional"
+        },
+        "pregunta": "Una t\u00e9cnica formal matem\u00e1tica, aplicada a la especificaci\u00f3n de software, incluye necesariamente:",
+        "respuesta": "A"
+    },
+    {
+        "opciones": {
+            "A": "Representaci\u00f3n de los requisitos esenciales\n(funciones, rendimiento, restricciones de dise\u00f1o y\natributos) del software y de sus interfaces externas",
+            "B": "Una representaci\u00f3n documentada de una\ncondici\u00f3n o capacidad necesitada por un usuario\npara resolver un problema o alcanzar un objetivo",
+            "C": "El proceso de estudiar y refinar requisitos de\nsoftware, hardware o de sistema",
+            "D": "Ninguna de las anteriores"
+        },
+        "pregunta": "En Ingenier\u00eda de Requisitos, \u201cespecificaci\u00f3n de requisitos software\u201d se entiende como:",
+        "respuesta": "A"
+    },
+    {
+        "opciones": {
+            "A": "El Product Owner es el principal responsable del\nPB",
+            "B": "El Scrum Master es el principal responsable del\nPB",
+            "C": "El PB puede contener tanto Historias de Usuario\ncomo Tareas, incluso podr\u00eda contener requisitos \ntextuales ordinarios o casos de uso.",
+            "D": "Los elementos del PB pueden estar priorizados\nde manera ordenada, usando t\u00e9cnicas como la\nllamada \"MoSCoW\""
+        },
+        "pregunta": "En relaci\u00f3n con la  Lista de Producto (PB, Product Backlog) en SCRUM, indica la respuesta FALSA:",
+        "respuesta": "B"
+    },
+    {
+        "opciones": {
+            "A": "Vamos retrasados con respecto a lo planificado",
+            "B": "Vamos adelantados con respecto a lo planificado",
+            "C": "Estamos gastando m\u00e1s fondos de los previstos\ninicialmente",
+            "D": "Estamos gastando menos fondos de los previstos\ninicialmente"
+        },
+        "pregunta": "Si a los tres meses de iniciado un proyecto, obtenemos un valor de 1,5 para SPI =EV / PV (\u00edndice de rendimiento del cronograma):",
+        "respuesta": "B"
+    },
+    {
+        "opciones": {
+            "A": "Es una t\u00e9cnica de recopilaci\u00f3n de informaci\u00f3n en\ngrupo, bajo el esquema FAST/JAD",
+            "B": "Se usa exclusivamente bajo un m\u00e9todo \u00e1gil como\nSCRUM",
+            "C": "Tambi\u00e9n se denomina \u201cinstancia de caso de uso\u201d\ny describe la interacci\u00f3n con el usuario",
+            "D": "Se puede usar como alternativa para escribir\nrequisitos en m\u00e9todos \u00e1giles y tambi\u00e9n en m\u00e9todos\ntradicionales"
+        },
+        "pregunta": "La t\u00e9cnica de \u201chistorias de usuario\u201d (HU):",
+        "respuesta": "D"
+    },
+    {
+        "opciones": {
+            "A": "Se consideran elementos fijos el coste y el\ntiempo, y estimado el alcance",
+            "B": "Se consideran elementos fijos el alcance, el coste\ny el tiempo",
+            "C": "Se consideran elementos estimados el alcance, el\ncoste y el tiempo",
+            "D": "Se consideran elementos fijos el alcance y el\ncoste, y estimado el tiempo"
+        },
+        "pregunta": "En un m\u00e9todo que sigue un enfoque adaptativo o \u00e1gil:",
+        "respuesta": "A"
+    },
+    {
+        "opciones": {
+            "A": "Comunicar a todos los los miembros del equipo\ndel proyecto el problema existente, para que ayuden\nsin reservas e interioricen la situaci\u00f3n",
+            "B": "Cancelar el proyecto en el momento en que se\ndetectan las primeras desviaciones, pues es un\ns\u00edntoma de que se ha planificado mal",
+            "C": "Mantener el m\u00e1ximo secreto, evitando que se\nconozca la situaci\u00f3n real por parte de los miembros\ndel equipo del proyecto, o del cliente, para evitar que\ncunda el p\u00e1nico",
+            "D": "Mantener el m\u00e1ximo secreto, evitando que se\nconozca la situaci\u00f3n real por parte de los miembros\ndel equipo del proyecto, pero informando, al\nmomento y detalladamente, al cliente sobre el\nproblema"
+        },
+        "pregunta": "Indica qu\u00e9 acciones se recomienda tomar en caso de un proyecto descontrolado (proyecto en crisis):",
+        "respuesta": "A"
+    },
+    {
+        "opciones": {
+            "A": "El m\u00e9todo MoSCoW",
+            "B": "El m\u00e9todo de \u201cPlanning Poker\u201d",
+            "C": "Buscar una historia de usuario cuyo valor\nconozcamos bien por experiencia, y al resto\nasignarle los puntos en funci\u00f3n de la de referencia",
+            "D": "Buscar una historia de usuario de referencia (por\nejemplo, la m\u00e1s sencilla, o bien una de dificultad\nintermedia), y al resto asignarle los puntos en funci\u00f3n\nde la de referencia"
+        },
+        "pregunta": "Indica cu\u00e1l de los siguientes m\u00e9todos NO es un m\u00e9todo v\u00e1lido de estimaci\u00f3n de puntos de historia en un m\u00e9todo \u00e1gil como Scrum.",
+        "respuesta": "A"
+    },
+    {
+        "opciones": {
+            "A": "Los requisitos de usuario son m\u00e1s generales que\nlos requisitos de empresa",
+            "B": "Los requisitos de empresa son m\u00e1s generales\nque los requisitos software",
+            "C": "Los requisitos de software son m\u00e1s generales\nque los requisitos de usuario",
+            "D": "Ninguna de las anteriores"
+        },
+        "pregunta": "En cuanto a la relaci\u00f3n entre distintos tipos de requisitos,",
+        "respuesta": "B"
+    },
+    {
+        "opciones": {
+            "A": "Un m\u00e9todo de ingenier\u00eda de requisitos que se\nutiliza especialmente para la definici\u00f3n de sistemas\nque proceden de la integraci\u00f3n de otros existentes\ncon anterioridad",
+            "B": "Una t\u00e9cnica de elicitaci\u00f3n (o captura) de\nrequisitos, que se puede utilizar como alternativa a\nlas entrevistas",
+            "C": "Un formato de intercambio de requisitos entre\nherramientas CARE, que es un est\u00e1ndar de facto del\nOMG",
+            "D": "Una herramienta CARE, basada en t\u00e9cnicas\nformales, que permite seleccionar de manera\nautom\u00e1tica los requisitos m\u00e1s adecuados para\nsistemas de enclavamiento ferroviario"
+        },
+        "pregunta": "\u00bfQu\u00e9 es ReqIF?",
+        "respuesta": "C"
+    },
+    {
+        "opciones": {
+            "A": "Al usar PMBOK, tanto el desarrollo de software,\ncomo el resto de actividades (sean del dominio que\nsean) deben gestionarse exclusivamente con\nPMBOK, sin poder usar  ning\u00fan otro m\u00e9todo de\nIngenier\u00eda",
+            "B": "En el mismo proyecto podr\u00eda usar PMBOK para la\ngesti\u00f3n del proyecto y SCRUM para el desarrollo de\nsoftware",
+            "C": "Usar\u00eda SCRUM para la parte general de gesti\u00f3n\ndel proyecto, y PMBOK para el desarrollo de\nsoftware",
+            "D": "No podr\u00eda usar SCRUM. Para el desarrollo de\nsoftware en ese proyecto s\u00f3lo podr\u00eda usar un m\u00e9todo\ntambi\u00e9n prescriptivo como, por ejemplo, el de\nLarman"
+        },
+        "pregunta": "Sobre la relaci\u00f3n de m\u00e9todos prescriptivos, como PMBOK, y m\u00e9todos \u00e1giles, como SCRUM, en su aplicaci\u00f3n a un proyecto que incluye, entre otras actividades, el desarrollo de software, indica la respuesta CORRECTA:",
+        "respuesta": "B"
+    },
+    {
+        "opciones": {
+            "A": "El an\u00e1lisis cuantitativo se realiza despu\u00e9s del \nan\u00e1lisis  cualitativo",
+            "B": "El an\u00e1lisis cuantitativo se realiza antes del \nan\u00e1lisis  cualitativo",
+            "C": "El an\u00e1lisis cualitativo se realiza simult\u00e1neamente\nal an\u00e1lisis cuantitativo",
+            "D": "Si el proyecto es complejo, no es necesario\nrealizar un an\u00e1lisis cuantitativo"
+        },
+        "pregunta": "Indica la respuesta VERDADERA, en relaci\u00f3n con los siguientes procesos del \u00e1rea de Gesti\u00f3n de los riesgos del proyecto",
+        "respuesta": "A"
+    },
+    {
+        "opciones": {
+            "A": "Se refiere a la informaci\u00f3n general que sobre el\nproyecto se aporta en la introducci\u00f3n y texto, por\nejemplo en el est\u00e1ndar IEEE 830-1998, secciones 1 y\n2",
+            "B": "La Metainformaci\u00f3n del requisito describe\nexclusivamente su identificaci\u00f3n (c\u00f3digo), nombre y\ndescripci\u00f3n, que puede ser textual o bien gr\u00e1fica",
+            "C": "La Metainformaci\u00f3n es lo mismo que la\ntrazabilidad, y solo se refiere a este atributo del\nrequisito, en caso de que exista",
+            "D": "Se refiere a los atributos que podemos asociar a\ncada requisito, como nombre, prioridad, fuente,\nfecha,etc."
+        },
+        "pregunta": "La Metainformaci\u00f3n asociada a los requisitos:",
+        "respuesta": "D"
+    },
+    {
+        "opciones": {
+            "A": "Teor\u00eda de Especificaciones Algebraicas",
+            "B": "Diagrama de casos de uso de UML",
+            "C": "Diagramas Entidad-Relaci\u00f3n extendidos",
+            "D": "Diagramas de clases de UML"
+        },
+        "pregunta": "De las siguientes t\u00e9cnicas para modelar requisitos, indica cu\u00e1l es m\u00e1s expresiva, en funci\u00f3n de los tipos de requisitos que se pueden representar con ellas:",
+        "respuesta": "A"
+    },
+    {
+        "opciones": {
+            "A": "Una actividad repetitiva y rutinaria, similar al\nconcepto de operaci\u00f3n",
+            "B": "Una actividad \u00fanica, con una duraci\u00f3n y objetivos\ndeterminados, fecha de inicio y final",
+            "C": "Una actividad repetitiva que supone un esfuerzo\nen el tiempo, mientras se mantenga esa actividad, y\nque por tanto no es \u00fanica",
+            "D": "A y C son verdaderas"
+        },
+        "pregunta": "Un proyecto se define como:",
+        "respuesta": "B"
+    },
+    {
+        "opciones": {
+            "A": "De los llamados costes indirectos",
+            "B": "De la reserva de gesti\u00f3n del presupuesto",
+            "C": "De los llamados costes directos",
+            "D": "De la reserva de contingencia del presupuesto"
+        },
+        "pregunta": "Los gastos de los salarios de los desarrolladores asignados a un proyecto software, forman parte...",
+        "respuesta": "C"
+    },
+    {
+        "opciones": {
+            "A": "No hay un tama\u00f1o est\u00e1ndar recomendado",
+            "B": "Lo m\u00e1s grande posible, seg\u00fan los recursos de la\norganizaci\u00f3n",
+            "C": "3 \u00f3 menos",
+            "D": "Entre 3-9"
+        },
+        "pregunta": "Seg\u00fan diversos estudios y recomendaciones de expertos, \u00bfCu\u00e1l es el tama\u00f1o ideal de un equipo SCRUM?",
+        "respuesta": "D"
+    },
+    {
+        "opciones": {
+            "A": "El teletrabajo no mejora la sostenibilidad",
+            "B": "Green by IT",
+            "C": "Green in IT",
+            "D": "En ambas: Green by IT y Green in IT"
+        },
+        "pregunta": "Aplicar una estrategia de teletrabajo en una empresa de desarrollo de software ser\u00eda una forma de mejorar la sostenibilidad en la estrategia denominada:",
+        "respuesta": "C"
+    },
+    {
+        "opciones": {
+            "A": "Tras una observaci\u00f3n y cuantificaci\u00f3n de los\ndatos que interesan, se establecen medidas y\nposteriormente m\u00e9tricas de inter\u00e9s",
+            "B": "Tras una observaci\u00f3n y cuantificaci\u00f3n de los\ndatos que interesan, se establecen m\u00e9tricas y\nposteriormente medidas de inter\u00e9s",
+            "C": "A partir de las observaciones, se establecen\ndirectamente los KPI (Key Performance Indicator)",
+            "D": "Coinciden los conceptos de m\u00e9trica, medida y\ncuantificaci\u00f3n, todas derivadas de la observaci\u00f3n de\nlos datos de inter\u00e9s"
+        },
+        "pregunta": "En el dominio de desempe\u00f1o de la medici\u00f3n de PMBOK...",
+        "respuesta": "A"
+    },
+    {
+        "opciones": {
+            "A": "Las t\u00e9cnicas formales pueden garantizar que el\nsoftware construido basado en ellas sea perfecto,\ncompletamente libre de errores, especialmente en\nsistemas de gesti\u00f3n convencionales",
+            "B": "Las t\u00e9cnicas formales s\u00f3lo pueden utilizarse en\nun equipo de desarrollo que incluya matem\u00e1ticos\nmuy entrenados en su uso",
+            "C": "Las t\u00e9cnicas formales son especialmente \u00fatiles\npara sistemas de seguridad cr\u00edtica y tambi\u00e9n para\notros sistemas, como los de alta calidad por\nrequerimientos comerciales",
+            "D": "Las t\u00e9cnicas formales no se usan en la pr\u00e1ctica\ndel desarrollo de software"
+        },
+        "pregunta": "Indica la respuesta VERDADERA:",
+        "respuesta": "C"
+    },
+    {
+        "opciones": {
+            "A": "El coste y el tiempo",
+            "B": "El tiempo y la calidad",
+            "C": "El coste, el tiempo, la calidad y el alcance",
+            "D": "El coste, el tiempo, la calidad, el proceso de\ndesarrollo software y el alcance"
+        },
+        "pregunta": "Los objetivos m\u00e1s importantes de un proyecto de los que trata PMBOK, sobre los que debemos extremar precauciones en cuanto a riesgos y oportunidades son (elige la mejor respuesta):",
+        "respuesta": "C"
+    },
+    {
+        "opciones": {
+            "A": "No forman parte de la Suite de CMMi, sino que se\nrealizan exclusivamente por examinadores externos,\nque deben estar convenientemente certificados",
+            "B": "No forman parte de la Suite de CMMi, sino que se\nrealizan exclusivamente por examinadores externos,\nque no necesitan estar certificados",
+            "C": "Forman parte de la Suite de CMMi, que aporta el\nmaterial y gu\u00edas necesarias para su realizaci\u00f3n",
+            "D": "No se aplican en la versi\u00f3n 3.0 de CMMi, en la\nque estas evaluaciones han evolucionado hacia\nm\u00e9todos propios de autoevaluaci\u00f3n de cada\norganizaci\u00f3n"
+        },
+        "pregunta": "Los m\u00e9todos de evaluaci\u00f3n y las propias evaluaciones para determinar y certificar un determinado nivel de madurez o capacidad en CMMi:",
+        "respuesta": "C"
+    },
+    {
+        "opciones": {
+            "A": "Con ese n\u00famero, s\u00f3lo es posible aplicar FAST (o\nJAD, que es un caso particular)",
+            "B": "Con ese n\u00famero, lo ideal es que los ingenieros de\nrequisitos elaboren directamente los casos de uso,\nevitando as\u00ed el tiempo necesario para cualquiera de\nlas t\u00e9cnicas anteriores (FAST,JAD,entrevistas)",
+            "C": "Las t\u00e9cnicas basadas en entrevistas exigen\nmayor dedicaci\u00f3n en tiempo a los ingenieros de\nrequisitos que las basadas en t\u00e9cnicas FAST (o JAD,\nque es un caso particular)",
+            "D": "Las t\u00e9cnicas FAST (o JAD, que es un caso\nparticular) exigen mayor dedicaci\u00f3n en tiempo a los\ningenieros de requisitos que las basadas en\nentrevistas"
+        },
+        "pregunta": "En relaci\u00f3n con las t\u00e9cnicas de recogida de informaci\u00f3n para identificar requisitos, en una empresa donde hemos identificado 15 stakeholders para que participen en el proceso de elicitaci\u00f3n:",
+        "respuesta": "C"
+    },
+    {
+        "opciones": {
+            "A": "Espec\u00edfica (Specific) , Significativa (Meaningful),\nAlcanzable (Achievable), Relevante (Relevant),\nOportuna (Timely)",
+            "B": "Espec\u00edfica (Specific), Sostenible (Sustainable),\nAlcanzable (Achievable), Relevante (Relevant),\nOportuna (Timely)",
+            "C": "Espec\u00edfica (Specific), Sostenible (Sustainable),\nAlcanzable (Achievable), Reutilizable (Reusable),\nOportuna (Timely)",
+            "D": "Todas las anteriores"
+        },
+        "pregunta": "Indica cu\u00e1les son los criterios que deben cumplir m\u00e9tricas efectivas (denominados criterios SMART):",
+        "respuesta": "A"
+    },
+    {
+        "opciones": {
+            "A": "PROVER",
+            "B": "CMMi-DEV",
+            "C": "Doors",
+            "D": "Requisite"
+        },
+        "pregunta": "Si participas en un proyecto de software para un sistema de enclavamiento ferroviario \u00bfCu\u00e1l de las siguientes herramientas CARE sugerir\u00edas utilizar?",
+        "respuesta": "A"
+    },
+    {
+        "opciones": {
+            "A": "La Planificaci\u00f3n de Respuesta a los Riesgos se\nrealiza despu\u00e9s de haber realizado el An\u00e1lisis\nCualitativo y el An\u00e1lisis Cuantitativo de Riesgos",
+            "B": "El An\u00e1lisis Cuantitativo de Riesgos se realiza\ndespu\u00e9s de la Planificaci\u00f3n de Respuesta a los\nRiesgos, s\u00f3lo sobre los riesgos m\u00e1s importantes\nidentificados en esta Planificaci\u00f3n",
+            "C": "El An\u00e1lisis Cualitativo de Riesgos se realiza\ndespu\u00e9s de la Planificaci\u00f3n de Respuesta a los\nRiesgos",
+            "D": "Ninguna de las anteriores, ya que la Planificaci\u00f3n\nde Respuesta a los Riesgos, no es un proceso de\nPMBOK"
+        },
+        "pregunta": "Indica la respuesta CORRECTA, en relaci\u00f3n con el An\u00e1lisis y Gesti\u00f3n de Riesgos, seg\u00fan PMBOK,  :",
+        "respuesta": "A"
+    },
+    {
+        "opciones": {
+            "A": "Las especificaciones formales aumentan el coste\nde la fase de especificaci\u00f3n",
+            "B": "Las especificaciones formales aseguran la\ncorrecci\u00f3n del software construido con ellas",
+            "C": "Las especificaciones formales aumentan el coste\nde la fase de validaci\u00f3n",
+            "D": "Las especificaciones formales han dejado de\nusarse en la construcci\u00f3n de sistemas de seguridad\ncr\u00edtica"
+        },
+        "pregunta": "Indique, con respecto a las especificaciones formales, qu\u00e9 afirmaci\u00f3n es VERDADERA:",
+        "respuesta": "A"
+    },
+    {
+        "opciones": {
+            "A": "Las metodolog\u00edas de desarrollo de software\ntradicionales son las que producen un porcentaje\nsuperior de proyectos que resultan exitosos",
+            "B": "Las metodolog\u00edas de desarrollo de software\n\u201cad-hoc\u201d son las que producen un porcentaje superior\nde proyectos que resultan exitosos",
+            "C": "A y B son correctas",
+            "D": "Ninguna de las anteriores"
+        },
+        "pregunta": "Seg\u00fan los datos de la encuesta de Scott W. Ambler:",
+        "respuesta": "D"
+    },
+    {
+        "opciones": {
+            "A": "\u00danicamente como habilidades del director del\nproyecto",
+            "B": "No se consideran necesarias en los miembros del\nequipo, cuando en la organizaci\u00f3n exista una Oficina\nde Direcci\u00f3n de Proyectos (PMO)",
+            "C": "Especialmente en los miembros del equipo de\ndesarrollo",
+            "D": "En todos los miembros del equipo, tanto los de\nperfil t\u00e9cnico como los pertenecientes al equipo de\ndirecci\u00f3n"
+        },
+        "pregunta": "De acuerdo con PMBOK, las habilidades de liderazgo se valoran:",
+        "respuesta": "D"
+    },
+    {
+        "opciones": {
+            "A": "Disminuir la probabilidad y el impacto de los\neventos negativos o adversos para el proyecto",
+            "B": "Aumentar la probabilidad y el impacto de los\neventos positivos para el proyecto",
+            "C": "Las dos anteriores",
+            "D": "Ninguna de las anteriores, no podemos influir\nsobre estas probabilidades e impactos"
+        },
+        "pregunta": "La Gesti\u00f3n de Riesgos del proyecto, seg\u00fan PMBOK tiene como objetivos:",
+        "respuesta": "C"
+    },
+    {
+        "opciones": {
+            "A": "Un n\u00famero elevado de certificaciones,\nencontr\u00e1ndose en posiciones muy relevantes con\nrespecto a otros pa\u00edses europeos",
+            "B": "Un n\u00famero bajo de certificaciones, encontr\u00e1ndose\nen posiciones nada relevantes con respecto a otros\npa\u00edses",
+            "C": "Espa\u00f1a est\u00e1 la primera en cuanto a n\u00famero de\ncertificaciones en el estudio citado, siendo la primera\nen el ranking mundial",
+            "D": "Un n\u00famero medio de certificaciones,\nencontr\u00e1ndose en posiciones poco relevantes con\nrespecto a otros pa\u00edses"
+        },
+        "pregunta": "De acuerdo con los resultados sobre certificaciones CMMi, publicados por el  informe del CMMi Institute  en 2023, en Espa\u00f1a se ha realizado:",
+        "respuesta": "A"
+    },
+    {
+        "opciones": {
+            "A": "Anuncio y publicidad general tanto al equipo de\ndesarrollo como al cliente.",
+            "B": "Detecci\u00f3n del desfase, Gesti\u00f3n de la Crisis,\nRecuperaci\u00f3n tras la crisis.",
+            "C": "Reasignaci\u00f3n de responsabilidades y autoridad;\nEliminar al personal que ya no es necesario;\nEstablecer la fecha de terminaci\u00f3n de la crisis",
+            "D": "Realizar estudio \"postmortem\" del proyecto."
+        },
+        "pregunta": "Indica la respuesta que mejor describe las acciones a realizar una vez terminado un proyecto que ha estado en crisis (Recuperaci\u00f3n tras la crisis):",
+        "respuesta": "D"
+    },
+    {
+        "opciones": {
+            "A": "Abordar\u00edamos nosotros mismos la solicitud del\nproyecto, sin ayuda externa, aunque no tengamos\nexperiencia, as\u00ed vamos aprendiendo",
+            "B": "Contratar\u00edamos a alguna empresa o grupo de\ninvestigaci\u00f3n universitario experto en este tipo de\nsolicitudes, aunque nos cueste lo mismo o m\u00e1s que\nla ayuda esperada",
+            "C": "Contratar\u00edamos a alguna empresa o grupo de\ninvestigaci\u00f3n universitario experto en este tipo de\nsolicitudes, siempre que nos cueste menos que la\nayuda esperada",
+            "D": "Tanto A como C ser\u00edan opciones posibles y\nv\u00e1lidas"
+        },
+        "pregunta": "En el proyecto cruceristas, como desarrolladores, se nos presenta la oportunidad de solicitar una ayuda al Instituto de Fomento de la Regi\u00f3n de Murcia, para proyectos del sector tur\u00edstico, que podr\u00eda cubrir el 80% del coste total. Para EXPLOTAR esta oportunidad:",
+        "respuesta": "D"
+    },
+    {
+        "opciones": {
+            "A": "La especificaci\u00f3n de requisitos software (SRS) y\nla especificaci\u00f3n de tests software (STS)",
+            "B": "La especificaci\u00f3n de requisitos hardware y la\nespecificaci\u00f3n de tests hardware",
+            "C": "Las necesidades del usuario y el documento de\nrequisitos del producto (PRD)",
+            "D": "Todas las anteriores"
+        },
+        "pregunta": "El llamado \u201cdocumento de visi\u00f3n\u201d est\u00e1 compuesto por:",
+        "respuesta": "C"
+    },
+    {
+        "opciones": {
+            "A": "Sign-off, cierre de cap\u00edtulo o aprobaci\u00f3n de\nrequisitos",
+            "B": "JAD, o Joint Application Development",
+            "C": "FAST, o Desarrollo r\u00e1pido a t\u00e9rmino de la\naprobaci\u00f3n de requisitos",
+            "D": "Brainstorming, o cierre de tormenta de ideas"
+        },
+        "pregunta": "La versi\u00f3n de especificaci\u00f3n de requisitos denominada \"baseline\" se acuerda y fija en el acto llamado:",
+        "respuesta": "A"
+    },
+    {
+        "opciones": {
+            "A": "Tal y como est\u00e1 en el enunciado es la \u00fanica\nmanera de expresar ese requisito",
+            "B": "No podemos decir esto, son requisitos\nincompatibles en un mismo documento para un\nproyecto concreto. Deber\u00e1n generarse dos proyectos\ndiferentes",
+            "C": "Podemos expresar el requisito como est\u00e1 en el\nenunciado, o bien como dos requisitos separados,\nuno indicando que la aplicaci\u00f3n funcionar\u00e1 en\nWINDOWS y otro indicando que lo har\u00e1 tambi\u00e9n en\nLINUX",
+            "D": "Como en C, pero marcando esos dos requisitos\nseparados como exclusivos"
+        },
+        "pregunta": "En el documento de requisitos de la aplicaci\u00f3n Cruceristas.com, queremos decir que \u201cla aplicaci\u00f3n tendr\u00e1 versiones  instalables tanto en entornos WINDOWS como en LINUX\u201d:",
+        "respuesta": "C"
+    },
+    {
+        "opciones": {
+            "A": "La Ingenier\u00eda de Requisitos abarca la gesti\u00f3n y\ndefinici\u00f3n de necesidades, restricciones y atributos\nde calidad para sistemas nuevos o actuales",
+            "B": "La Ingenier\u00eda de Requisitos se concentra en el\nestudio de aproximaciones para  operar y mantener\nsoftware de un modo sistem\u00e1tico, disciplinado y\ncuantificable",
+            "C": "La Ingenier\u00eda de Requisitos requiere de nociones\nde Ingenier\u00eda del Software",
+            "D": "Seg\u00fan se trate de forma suficiente o no, la\nIngenier\u00eda de Requisitos influye decisivamente en el\n\u00e9xito o fracaso de un proyecto software"
+        },
+        "pregunta": "Indique qu\u00e9 afirmaci\u00f3n es FALSA:",
+        "respuesta": "B"
+    },
+    {
+        "opciones": {
+            "A": "El sistema confirmar\u00e1 al cliente la reserva\nrealizada por [medio de comunicaci\u00f3n] en un plazo\nde [tiempo]",
+            "B": "El sistema confirmar\u00e1 al cliente la reserva\nrealizada por [medio de comunicaci\u00f3n] en el plazo de\n3 d\u00edas",
+            "C": "El sistema confirmar\u00e1 al cliente la reserva\nrealizada por SMS, email o llamada telef\u00f3nica en un\nplazo de 3 d\u00edas",
+            "D": "El sistema confirmar\u00e1 la reserva realizada al\ncliente"
+        },
+        "pregunta": "En la construcci\u00f3n a trav\u00e9s de SIRENp de un cat\u00e1logo de requisitos de gesti\u00f3n hotelera reutilizable, indique qu\u00e9 requisito ser\u00eda m\u00e1s adecuado incluir:",
+        "respuesta": "A"
+    },
+    {
+        "opciones": {
+            "A": "Inconsistente",
+            "B": "Correcto y no ambiguo",
+            "C": "Ambiguo",
+            "D": "Incompleto"
+        },
+        "pregunta": "El requisito \"el sistema de b\u00fasqueda de empleo proporcionar\u00e1 las siguientes respuestas en funci\u00f3n del n\u00famero de meses (N) que el trabajador lleva parado.\" no-aceptado (N mayor que 0 y menor que 3), pendiente (N mayor que 3 y menor que 6), aceptado (N mayor que 6) es:",
+        "respuesta": "D"
+    },
+    {
+        "opciones": {
+            "A": "Una estimaci\u00f3n basada en Delphi",
+            "B": "Una estimaci\u00f3n basada en Puntos Funci\u00f3n",
+            "C": "Una estimaci\u00f3n basada en COCOMO",
+            "D": "Una estimaci\u00f3n tarea a tarea"
+        },
+        "pregunta": "En un proyecto de tama\u00f1o peque\u00f1o conocemos muy bien la divisi\u00f3n del trabajo en actividades individuales, su duraci\u00f3n, valoraci\u00f3n y asignaci\u00f3n de recursos, pero no contamos con personal experimentado, ni disponemos de un modelo de an\u00e1lisis inicial suficiente. Para la estimaci\u00f3n de costes ser\u00e1 mejor usar",
+        "respuesta": "D"
+    },
+    {
+        "opciones": {
+            "A": "Es compatible exclusivamente con un modelo\ntarea a tarea",
+            "B": "Es compatible exclusivamente con el uso de\nt\u00e9cnicas basadas en la experiencia",
+            "C": "Es compatible tanto con un modelo tarea a tarea,\ncomo con el uso de t\u00e9cnicas basadas en la\nexperiencia",
+            "D": "Es incompatible tanto con un modelo tarea a\ntarea, como con el uso de t\u00e9cnicas basadas en la\nexperiencia"
+        },
+        "pregunta": "Un modelo de estimaci\u00f3n de costes de distribuci\u00f3n porcentual",
+        "respuesta": "C"
+    },
+    {
+        "opciones": {
+            "A": "Las actividades de Cierre de un proyecto",
+            "B": "Las actividades de Control de un proyecto",
+            "C": "Las actividades de Seguimiento de un proyecto",
+            "D": "Todas las anteriores"
+        },
+        "pregunta": "Iniciar acciones correctivas en un proyecto para ajustar metas, o replanificar forma parte de",
+        "respuesta": "B"
+    },
+    {
+        "opciones": {
+            "A": "2",
+            "B": "170",
+            "C": "12,75",
+            "D": "17"
+        },
+        "pregunta": "Identifico en mi proyecto los siguientes Ficheros l\u00f3gicos internos (ILF) de la complejidad que se indica: 1 baja; 1 media; 0 alta. Los pesos asignados a ILF en la tabla de ponderaciones seg\u00fan complejidad son: baja(7); media(10); alta (15). El Ajuste de Complejidad T\u00e9cnica (ACT) es 10. Los Puntos de Funci\u00f3n sin Ajustar relativos a ILF son:",
+        "respuesta": "D"
+    },
+    {
+        "opciones": {
+            "A": "Usa s\u00f3lo la teor\u00eda de especificaciones algebraicas\ncomo base formal matem\u00e1tica",
+            "B": "Est\u00e1 basado en l\u00f3gica de predicados de primer\norden y especificaciones algebraicas",
+            "C": "Usa, b\u00e1sicamente, teor\u00eda de conjuntos y l\u00f3gica de\npredicados de primer orden",
+            "D": "Se caracteriza por la existencia de numerosos\nlenguajes ejecutables que permiten la edici\u00f3n y\nrepresentaci\u00f3n de diagramas y gr\u00e1ficos expresados\nen esta notaci\u00f3n"
+        },
+        "pregunta": "El lenguaje Z es una t\u00e9cnica formal que:",
+        "respuesta": "C"
+    },
+    {
+        "opciones": {
+            "A": "Naciones Unidas, a trav\u00e9s de su Agenda 2030\npara conseguir los 17 ODS (Objetivos de Desarrollo\nSostenible)",
+            "B": "El CNI (Centro Nacional de Inteligencia), Espa\u00f1a,\na trav\u00e9s del Centro Criptol\u00f3gico Nacional",
+            "C": "No existe ninguna herramienta llamada PILAR\npara dar soporte al m\u00e9todo MAGERIT",
+            "D": "La Direcci\u00f3n General de Inform\u00e1tica, de la\nComunidad Aut\u00f3noma de la Regi\u00f3n de Murcia\n(CARM)"
+        },
+        "pregunta": "Indica cu\u00e1l de las siguientes entidades da soporte a la herramienta PILAR para el m\u00e9todo MAGERIT:",
+        "respuesta": "B"
+    },
+    {
+        "opciones": {
+            "A": "El diagrama de Caso de Uso que describe la\nsecuencia de interacciones con el usuario, ya que\n\u00e9sta es otra t\u00e9cnica diferente a los HUs",
+            "B": "Las pruebas de aceptaci\u00f3n. \u00c9stas se describen\nen otro documento separado de las HUs",
+            "C": "Atributos como las dependencias (trazabilidad),\nque no deben incluirse en la HU",
+            "D": "Atributos como la estimaci\u00f3n de esfuerzo o la\nprioridad, que corresponden m\u00e1s a la descripci\u00f3n del\nproyecto que al requisito que describe la HU"
+        },
+        "pregunta": "Indica de los siguientes elementos, cu\u00e1les NO formar\u00edan parte de una Historia de Usuario (HU) t\u00edpica de los m\u00e9todos \u00e1giles",
+        "respuesta": "A"
+    },
+    {
+        "opciones": {
+            "A": "Se calcula primero el coste estimado del\nproyecto, y a partir de ah\u00ed el esfuerzo requerido (en\nl\u00edneas de c\u00f3digo) y finalmente los puntos funci\u00f3n",
+            "B": "Se calcula primero los puntos funci\u00f3n ajustados, a\ncontinuaci\u00f3n los puntos funci\u00f3n sin ajustar y\nfinalmente el esfuerzo en l\u00edneas de c\u00f3digo",
+            "C": "Se calcula primero los puntos de funci\u00f3n sin\najustar, a continuaci\u00f3n los puntos de funci\u00f3n\najustados, el esfuerzo, la duraci\u00f3n y finalmente el\npresupuesto total",
+            "D": "Es independiente el orden en que calculemos\ntodos los elementos citados anteriormente, al final el\nresultado es el mismo"
+        },
+        "pregunta": "En la t\u00e9cnica de puntos de funci\u00f3n de Albrecht",
+        "respuesta": "C"
+    },
+    {
+        "opciones": {
+            "A": "A usuarios potenciales o clientes, que requieren\nuna descripci\u00f3n muy espec\u00edfica y detallada",
+            "B": "A programadores de software, que requieren una\ndescripci\u00f3n muy general que les permita adoptar\ndistintas soluciones",
+            "C": "A y B son falsas",
+            "D": "A y B son verdaderas"
+        },
+        "pregunta": "\u00bfA qui\u00e9n se dirigen los requisitos y con qu\u00e9 finalidad?",
+        "respuesta": "C"
+    },
+    {
+        "opciones": {
+            "A": "Estamos gastando m\u00e1s de lo que ten\u00edamos\nplanificado en el proyecto",
+            "B": "Estamos cumpliendo exactamente con la\nplanificaci\u00f3n econ\u00f3mica del proyecto",
+            "C": "Estamos gastando menos de lo que ten\u00edamos\nplanificado en el proyecto",
+            "D": "Estamos adelantados con respecto a la\nplanificaci\u00f3n temporal del proyecto"
+        },
+        "pregunta": "En relaci\u00f3n con la informaci\u00f3n sobre el rendimiento del proyecto, un valor de CPI (\u00cdndice del desempe\u00f1o del coste) = 0,75 indica",
+        "respuesta": "A"
+    },
+    {
+        "opciones": {
+            "A": "Se incluyen en el documento TST, donde se\nespecifica adem\u00e1s c\u00f3mo verificar los requisitos una\nvez implementado el sistema",
+            "B": "Se incluyen en el documento SRS de acuerdo\ncon el est\u00e1ndar IEEE 830-98",
+            "C": "No se incluyen en el documento SRS de acuerdo\ncon el est\u00e1ndar IEEE 830-98, sino en el plan del\nproyecto, en documento aparte",
+            "D": "No se incluyen en el documento SRS de acuerdo\ncon el est\u00e1ndar IEEE 830-98, sino en los\ncorrespondientes modelos de dise\u00f1o"
+        },
+        "pregunta": "Las restricciones de dise\u00f1o impuestas en una implementaci\u00f3n (pol\u00edticas sobre est\u00e1ndares, lenguajes de programaci\u00f3n, entornos operativos,...):",
+        "respuesta": "B"
+    },
+    {
+        "opciones": {
+            "A": "Ofrece 7 plantillas posibles para organizar los\nrequisitos espec\u00edficos de un proyecto, que no pueden\ncombinarse en ning\u00fan caso, hay que elegir y\ndecidirse por una de ellas",
+            "B": "Ofrece 8 plantillas posibles para organizar los\nrequisitos espec\u00edficos de un proyecto, siendo la\noctava la que permite combinar dos o m\u00e1s de las\nanteriores",
+            "C": "Ofrece 8 plantillas posibles para organizar los\nrequisitos espec\u00edficos de un proyecto, de las que\ndeben combinarse al menos 2 de forma obligatoria",
+            "D": "Ninguna de las anteriores es cierta"
+        },
+        "pregunta": "En relaci\u00f3n con el  est\u00e1ndar de requisitos de IEEE 830-98 indica la sentencia VERDADERA:",
+        "respuesta": "B"
+    },
+    {
+        "opciones": {
+            "A": "Disminuyendo la probabilidad de que esto ocurra,\nasignando m\u00e1s ingenieros a la tarea de testing",
+            "B": "Aceptar la amenaza sin tomar medidas\nproactivas, ya que se trata de una amenaza de alta\nprioridad",
+            "C": "Aumentando el impacto, procurando que la tarea\nde testing est\u00e9 dentro de la ruta cr\u00edtica del proyecto",
+            "D": "Aplicando A y C simult\u00e1neamente"
+        },
+        "pregunta": "Se identifica un  riesgo de alta prioridad en el proyecto cruceristas, relativo al bajo n\u00famero  de ingenieros asignados a la actividad de testing, que puede ocasionar retrasos en el proyecto. Esta amenaza se puede MITIGAR:",
+        "respuesta": "A"
+    },
+    {
+        "opciones": {
+            "A": "A mayor esfuerzo y tiempo dedicado a los\nrequisitos, mayor rapidez en la terminaci\u00f3n de los\nproyectos",
+            "B": "A menor esfuerzo y tiempo dedicado a los\nrequisitos, mayor rapidez en la terminaci\u00f3n de los\nproyectos",
+            "C": "No existe ning\u00fan tipo de correlaci\u00f3n entre el\nesfuerzo y tiempo dedicado a los requisitos y el\ntiempo empleado en un proyecto de desarrollo\nsoftware",
+            "D": "Ninguna de las anteriores"
+        },
+        "pregunta": "Seg\u00fan varios estudios llevados a cabo por expertos en Ingenier\u00eda de Requisitos, en relaci\u00f3n con un conjunto de proyectos analizados:",
+        "respuesta": "A"
+    },
+    {
+        "opciones": {
+            "A": "Una estructura uni-dimensional basada en el ciclo\nde vida t\u00edpico: \u201crequisitos\u201d, \u201cespecificaci\u00f3n\u201d, \u201cdise\u00f1o\u201d,\n\u201cimplementaci\u00f3n\u201d, \u201ctesting\u201d y \u201cmantenimiento\u201d",
+            "B": "Una estructura bi-dimensional basada en las\nvisiones \u201cproceso\u201d y \u201cproducto\u201d",
+            "C": "Una estructura din\u00e1mica, que se adapta en\nfunci\u00f3n del tipo de software a desarrollar",
+            "D": "Ninguna de las anteriores"
+        },
+        "pregunta": "Seg\u00fan el \u201cSoftware Engineering Institute\u201d, \u00bfqu\u00e9 estructura tiene la Ingenier\u00eda del Software?",
+        "respuesta": "B"
+    },
+    {
+        "opciones": {
+            "A": "La relaci\u00f3n de trazabilidad de Exclusi\u00f3n es la\ninversa a la relaci\u00f3n de trazabilidad inclusiva\n(tambi\u00e9n llamada de refinamiento)",
+            "B": "La relaci\u00f3n de trazabilidad de Exclusi\u00f3n NO debe\naparecer en los llamados documentos de requisitos\nque son cat\u00e1logos reutilizables",
+            "C": "La relacion de trazabilidad de Exclusi\u00f3n NO debe\naparecer en el documento de requisitos de un\nproyecto concreto, pues generar\u00eda conflictos",
+            "D": "La relacion de trazabilidad de Exclusi\u00f3n puede\naparecer en cualquier tipo de documento de\nrequisitos"
+        },
+        "pregunta": "Indica la sentencia VERDADERA entre las siguientes:",
+        "respuesta": "C"
+    },
+    {
+        "opciones": {
+            "A": "Las \u00e1reas de pr\u00e1ctica de Desarrollo, Gesti\u00f3n de\nSuministros y Servicios",
+            "B": "Las categor\u00edas de Desarrollo, Gesti\u00f3n de\nSuministros y Servicios",
+            "C": "Las categor\u00edas Hacer, Mejorar, Gestionar y\nHabilitar",
+            "D": "Las \u00e1reas de capacidad de Hacer, Mejorar,\nGestionar y Habilitar"
+        },
+        "pregunta": "Las \u00e1reas de capacidad en CMMi 3.0 se pueden agrupar en",
+        "respuesta": "C"
+    },
+    {
+        "opciones": {
+            "A": "SRS (Software requirements specification), SyRS\n(System requirements specification) y StRS\n(Stakeholder requirements specification)",
+            "B": "SRS (Software requirements specification), SyRS\n(System requirements specification), StRS\n(Stakeholder requirements specification) y StS\n(Software test specification)",
+            "C": "S\u00f3lo SRS (Software requirements specification)",
+            "D": "S\u00f3lo SRS (Software requirements specification) y\nSyRS (System requirements specification)"
+        },
+        "pregunta": "El est\u00e1ndar IEEE 29148-2011 sobre ingenier\u00eda de requisitos ofrece gu\u00edas para los siguientes tipos de documentos de requisitos:",
+        "respuesta": "A"
+    },
+    {
+        "opciones": {
+            "A": "Gastos de licencias de software necesarias para\nla realizaci\u00f3n y/o despliegue del proyecto",
+            "B": "Los salarios de los desarrolladores",
+            "C": "Porcentaje de gastos generales de electricidad,\ntel\u00e9fono o de personal administrativo de la\norganizaci\u00f3n estimados para el proyecto",
+            "D": "Gastos de equipamiento f\u00edsico (ordenadores,\ntablets, etc...) adquiridos para la realizaci\u00f3n del\nproyecto, aunque puedan usarse m\u00e1s adelante para\notros proyectos"
+        },
+        "pregunta": "Indica cu\u00e1l de los siguientes conceptos estar\u00edan dentro de los denominados costes indirectos de un proyecto software",
+        "respuesta": "C"
+    },
+    {
+        "opciones": {
+            "A": "No es un requisito v\u00e1lido, al no ser posible su\ncomprobaci\u00f3n de forma medible",
+            "B": "Un requisito no funcional",
+            "C": "Un requisito que limita las acciones asociadas\ncon un objeto, funci\u00f3n o estado",
+            "D": "Un requisito que define relaciones entre objetos,\nfunciones o estados"
+        },
+        "pregunta": "La sentencia \u201cLa aplicaci\u00f3n mostrar\u00e1 la informaci\u00f3n actualizada sobre los alumnos que hayan adquirido en pr\u00e9stamo un determinado libro\u201d DESCRIBE:",
+        "respuesta": "D"
+    },
+    {
+        "opciones": {
+            "A": "Fue elaborado por el organismo de\nestandarizaci\u00f3n AENOR",
+            "B": "Es una adaptaci\u00f3n de la familia de normas ISO\n33000",
+            "C": "Sirve de referencia para mejorar los procesos\nindustriales en general",
+            "D": "Ninguna de las anteriores"
+        },
+        "pregunta": "Marca la respuesta FALSA sobre el modelo de madurez MMIS v2.0:",
+        "respuesta": "C"
+    },
+    {
+        "opciones": {
+            "A": "Se basa en est\u00e1ndares internacionales de\ningenier\u00eda de requisitos.",
+            "B": "Se basa en el uso de cat\u00e1logos de requisitos\nreutilizables, almacenados en un repositorio de\nrequisitos",
+            "C": "Es un enfoque incompatible con otros m\u00e9todos de\nIngenier\u00eda de Requisitos.",
+            "D": "Est\u00e1 dirigido principalmente a la reutilizaci\u00f3n de\nrequisitos, tanto funcionales como no funcionales."
+        },
+        "pregunta": "En el enfoque SIREN, \u00bfcu\u00e1l de las siguientes afirmaciones es FALSA?",
+        "respuesta": "C"
+    },
+    {
+        "opciones": {
+            "A": "WIP",
+            "B": "Muro Kanban",
+            "C": "\u201cLead time\u201d",
+            "D": "Ninguna de las anteriores. En KANBAN no se\nrecomienda limitar el trabajo en progreso"
+        },
+        "pregunta": "Para limitar el trabajo en progreso en Kanban, \u00bfqu\u00e9 indicador usamos para referirnos al n\u00famero m\u00e1ximo de tareas que se puede realizar simult\u00e1neamente en cada fase?:",
+        "respuesta": "A"
+    },
+    {
+        "opciones": {
+            "A": "Planificaci\u00f3n del proyecto, Fase iterativa, Cierre",
+            "B": "Planificaci\u00f3n del Sprint, Iteraciones del Sprint,\nEntrega de Incremento de Producto",
+            "C": "Planificaci\u00f3n del proyecto, Reuni\u00f3n de revisi\u00f3n,\nReuni\u00f3n de Retrospectiva, Cierre",
+            "D": "Planificaci\u00f3n del Sprint, Reuni\u00f3n diaria, Reuni\u00f3n\nde revisi\u00f3n, Reuni\u00f3n de Retrospectiva"
+        },
+        "pregunta": "Los bloques de tiempo, o fases, principales de Scrum son:",
+        "respuesta": "A"
+    },
+    {
+        "opciones": {
+            "A": "Solo proyectos que  est\u00e1n relacionados\ntem\u00e1ticamente",
+            "B": "Proyectos que pueden estar relacionados\ntem\u00e1ticamente o bien cualquier otra relaci\u00f3n definida\npor la PMO (por ejemplo, que se realicen al mismo\ntiempo)",
+            "C": "Solo proyectos que se realizan al mismo tiempo,\npero no con relaci\u00f3n tem\u00e1tica (esto est\u00e1 impl\u00edcito en\nla noci\u00f3n de programa)",
+            "D": "Ninguna de las anteriores"
+        },
+        "pregunta": "\u00bfQu\u00e9 relaci\u00f3n debe existir entre los proyectos gestionados por La Oficina de Gesti\u00f3n de Proyectos (PMO)?",
+        "respuesta": "B"
+    },
+    {
+        "opciones": {
+            "A": "Requisitos frecuentes que expresan restricciones\nsobre el sistema o sobre el funcionamiento del\nsistema",
+            "B": "Requisitos relacionados con el estilo de\npresentaci\u00f3n de la informaci\u00f3n",
+            "C": "Requisitos relacionados con ciertas pol\u00edticas de la\nempresa o normas legales",
+            "D": "Todas las anteriores"
+        },
+        "pregunta": "Cu\u00e1l de las siguientes es una situaci\u00f3n favorable para la reutilizaci\u00f3n de requisitos:",
+        "respuesta": "D"
+    },
+    {
+        "opciones": {
+            "A": "Al pasar de los requisitos del problema a los\nrequisitos de la soluci\u00f3n, se produce una reducci\u00f3n\nde \u201crequisitos derivados\u201d",
+            "B": "Una de las causas m\u00e1s comunes de proyectos\ndescontrolados es la inestabilidad de los requisitos",
+            "C": "Los errores relacionados con los requisitos son\nlos m\u00e1s caros de corregir durante la construcci\u00f3n del\nsoftware",
+            "D": "El problema m\u00e1s dif\u00edcil de corregir, relacionado\ncon los requisitos, es que no sean descubiertos a\ntiempo requisitos que son relevantes para el proyecto"
+        },
+        "pregunta": "Indique, con respecto a diversos estudios publicados, qu\u00e9 afirmaci\u00f3n es FALSA:",
+        "respuesta": "A"
+    },
+    {
+        "opciones": {
+            "A": "Identificar por primera vez  las principales\ncategor\u00edas de riesgos y elaborar la correspondiente\nmatriz de probabilidades e impactos",
+            "B": "Revisar ejecuci\u00f3n de respuestas a riesgos y\nevaluar su efectividad",
+            "C": "A y B ser\u00edan respuestas v\u00e1lidas",
+            "D": "Las acciones indicadas en A y B a\u00f1adiendo\nadem\u00e1s la aplicaci\u00f3n de un plan de contingencias o\nde reserva"
+        },
+        "pregunta": "El control de los riesgos de un proyecto es un proceso que puede implicar :",
+        "respuesta": "B"
+    },
+    {
+        "opciones": {
+            "A": "Una condici\u00f3n o capacidad necesitada por un\nusuario para resolver un problema o alcanzar un\nobjetivo",
+            "B": "Una condici\u00f3n o capacidad que debe ser\ncumplida, o pose\u00edda, por un sistema o componente\nde sistema, para satisfacer un contrato, est\u00e1ndar,\nespecificaci\u00f3n u otros documentos impuestos\nformalmente",
+            "C": "Una representaci\u00f3n documentada de una\ncondici\u00f3n o capacidad relativa a una necesidad de un\nusuario o las caracter\u00edsticas de un sistema o\ncomponente de sistema",
+            "D": "Todas las anteriores"
+        },
+        "pregunta": "De acuerdo con el Vocabulario est\u00e1ndar de la I.S. y de sistemas de ISO/IEC/IEEE, \u201cRequisito\u201d es:",
+        "respuesta": "D"
+    },
+    {
+        "opciones": {
+            "A": "La reserva de contingencia coincide con la\nreserva de gesti\u00f3n, que sumada a la l\u00ednea base de\ncoste nos da el presupuesto total",
+            "B": "El presupuesto est\u00e1 formado por la suma de la\nl\u00ednea base de coste m\u00e1s la reserva de contingencia",
+            "C": "El presupuesto de costes y la l\u00ednea base de coste\ncoinciden, son el mismo concepto",
+            "D": "El presupuesto est\u00e1 formado por la suma de la\nl\u00ednea base de coste m\u00e1s la reserva de gesti\u00f3n"
+        },
+        "pregunta": "En relaci\u00f3n con los componentes que forman parte del presupuesto de costes, indica la respuesta CORRECTA:",
+        "respuesta": "D"
+    },
+    {
+        "opciones": {
+            "A": "Inconsistente",
+            "B": "Correcto",
+            "C": "Completo y no ambiguo",
+            "D": "Incompleto y ambiguo"
+        },
+        "pregunta": "El requisito \u201cEl editor resaltar\u00e1 en un color llamativo las palabras no reconocidas\u201d es:",
+        "respuesta": "D"
+    },
+    {
+        "opciones": {
+            "A": "Porque los objetivos definidos inicialmente\npueden cambiar",
+            "B": "Porque las planificaciones realizadas est\u00e1n\nbasadas en estimaciones, no en datos definitivos",
+            "C": "Cualquiera de las anteriores",
+            "D": "No son necesarias si hemos realizado\nadecuadamente la planificaci\u00f3n y estimaci\u00f3n de\ncostes, especialmente en proyectos grandes y\ncomplejos"
+        },
+        "pregunta": "\u00bfPor qu\u00e9 son necesarias las actividades de seguimiento y control de proyectos?",
+        "respuesta": "C"
+    },
+    {
+        "opciones": {
+            "A": "La aplicaci\u00f3n contar\u00e1 con funcionalidades que\nfacilitar\u00e1n su uso por parte de personas con baja\nvisi\u00f3n",
+            "B": "La aplicaci\u00f3n mostrar\u00e1 a trav\u00e9s de animaciones\ny/o videos con colores llamativos c\u00f3mo gestionar un\npr\u00e9stamo bancario",
+            "C": "Al finalizar la jornada laboral y el usuario se\ndesconecta, la aplicaci\u00f3n recomendar\u00e1 apagar el\nequipo",
+            "D": "La informaci\u00f3n sobre cambio de moneda\nextranjera se presentar\u00e1 en espa\u00f1ol, ingl\u00e9s y \u00e1rabe,\na elecci\u00f3n del cliente que lo requiera"
+        },
+        "pregunta": "Indica cu\u00e1l de los siguientes requisitos tiene mayor impacto ambiental negativo en una aplicaci\u00f3n de escritorio en una sucursal bancaria:",
+        "respuesta": "B"
+    },
+    {
+        "opciones": {
+            "A": "Atender todas las \u00e1reas de pr\u00e1ctica que forman\nparte del \u00e1rea de capacidad en la que se encuentra\nla de Planificaci\u00f3n",
+            "B": "Definir una vista personalizada y el nivel de\ncapacidad que desea alcanzar para ese \u00e1rea de\npr\u00e1ctica",
+            "C": "Atender todas las \u00e1reas de pr\u00e1ctica que forman\nparte de la categor\u00eda a la que pertenece la de\nPlanificaci\u00f3n",
+            "D": "Cumplir con lo que CMMi requiere para alcanzar\nel nivel 2 de madurez en la organizaci\u00f3n"
+        },
+        "pregunta": "Una organizaci\u00f3n que adopta CMMI y que desea mejorar \u00fanicamente el \u00e1rea de pr\u00e1ctica de Planificaci\u00f3n (Planning), debe:",
+        "respuesta": "B"
+    },
+    {
+        "opciones": {
+            "A": "CMMI-DEV (Desarrollo),   CMMI-SVC (Servicios)\ny  CMMI-SM (Proveedores)",
+            "B": "CMMI-DEV (Desarrollo) y CMMI-SVC (Servicios) \ny CMMI-ACQ (Adquisiciones)",
+            "C": "CMMI-DEV (Desarrollo) y CMMI-SCAMPI\n(Evaluaciones de CMMI-DEV)",
+            "D": "CMMI-DEV (Desarrollo),   CMMI-SVC (Servicios),\n  CMMI-SM (Gesti\u00f3n de proveedores) y\nCMMI-SCAMPI (Evaluaciones)"
+        },
+        "pregunta": "Indica, de las siguientes, cu\u00e1les son dominios o vistas predefinidas en la Suite de CMMi v 3.0:",
+        "respuesta": "A"
+    },
+    {
+        "opciones": {
+            "A": "En Ingenier\u00eda de Requisitos es general (cualquier\ninteresado, usuario, desarrollador, directivo,...) pero\nen Gesti\u00f3n de Proyectos se refiere solo al Equipo de\nde direcci\u00f3n del proyecto",
+            "B": "Es exclusiva de la actividad de Gest\u00ed\u00f3n de\nProyectos, en particular realizada con PMBOK",
+            "C": "Es general y v\u00e1lida tanto para Ingenier\u00eda de\nRequisitos como para Gesti\u00f3n de Proyectos",
+            "D": "Es exclusiva de la actividad de Ingenier\u00eda de\nRequisitos, no se aplica en Gesti\u00f3n de Proyectos"
+        },
+        "pregunta": "La noci\u00f3n de \"stakeholder\" o interesado en el proyecto",
+        "respuesta": "C"
+    },
+    {
+        "opciones": {
+            "A": "Puede existir en cualquier estructura organizativa,\nexcepto aquellas con una organizaci\u00f3n funcional",
+            "B": "S\u00f3lo puede existir en estructuras organizativas\norientadas a la gesti\u00f3n de proyectos (como\ndespachos de arquitectos, por ejemplo)",
+            "C": "Puede existir en cualquier estructura organizativa,\nincluidas aquellas con una organizaci\u00f3n funcional",
+            "D": "S\u00f3lo puede existir en estructuras con una\norganizaci\u00f3n funcional (como bufetes de abogados,\npor ejemplo)"
+        },
+        "pregunta": "Una oficina de direcci\u00f3n de proyectos (PMO):",
+        "respuesta": "C"
+    },
+    {
+        "opciones": {
+            "A": "Al no influir directamente en la mejora de la\ncalidad del aire, sino \u00fanicamente proporcionar\ninformaci\u00f3n, no pertenecer\u00eda ni a Green in IT ni a\nGreen by IT",
+            "B": "Una aportaci\u00f3n al llamado Green in IT",
+            "C": "Una aportaci\u00f3n al llamado Green by IT",
+            "D": "Una aportaci\u00f3n a las dos categor\u00edas: Green in IT\ny Green by IT"
+        },
+        "pregunta": "Una aplicaci\u00f3n m\u00f3vil que brinde informaci\u00f3n en tiempo real sobre los niveles de contaminaci\u00f3n del aire en las ciudades visitadas por los clientes de un crucero tur\u00edstico, ser\u00eda:",
+        "respuesta": "C"
+    },
+    {
+        "opciones": {
+            "A": "Puede influir  en el c\u00e1lculo del camino cr\u00edtico,\naunque su duraci\u00f3n sea de tiempo cero",
+            "B": "Puede influir  en el c\u00e1lculo del camino cr\u00edtico, ya\nque su duraci\u00f3n es distinta de cero",
+            "C": "No puede influir  en el c\u00e1lculo del camino cr\u00edtico,\nya que su duraci\u00f3n es mayor de cero",
+            "D": "No puede influir  en el c\u00e1lculo del camino cr\u00edtico,\nya que su duraci\u00f3n es de tiempo cero"
+        },
+        "pregunta": "En el m\u00e9todo CPM, la inclusi\u00f3n de tareas ficticias o \"dummy\"",
+        "respuesta": "A"
+    },
+    {
+        "opciones": {
+            "A": "Basado en las cinco dimensiones de Karlskrona,\nal ser un m\u00e9todo propio de Naciones Unidas",
+            "B": "Propio de la reutilizaci\u00f3n basada en requisitos",
+            "C": "Basado en el enfoque orientado a objetivos",
+            "D": "Basado en la t\u00e9cnica FAST, o en una de sus\nvariantes, JAD de IBM"
+        },
+        "pregunta": "El m\u00e9todo de \u201cpatrones de requisitos\u201d es un m\u00e9todo:",
+        "respuesta": "B"
+    },
+    {
+        "opciones": {
+            "A": "La probabilidad efectiva de que ocurra este\nriesgo, 20%",
+            "B": "El impacto real, solo valorado en caso de que\nocurra, 4 semanas",
+            "C": "El producto de la probabilidad por el impacto, 0,8\nsemanas",
+            "D": "Ninguna de las anteriores"
+        },
+        "pregunta": "En un proyecto identificamos el riesgo \"El personal contratado se retrasa en la entrega del sistema de notificaciones autom\u00e1ticas SMS\", con probabilidad de ocurrencia 20%, e impacto de 4 semanas de retraso sobre el proyecto. La exposici\u00f3n a riesgo es:",
+        "respuesta": "C"
+    },
+    {
+        "opciones": {
+            "A": "Las pruebas de aceptaci\u00f3n",
+            "B": "La meta informaci\u00f3n o atributos de la historia",
+            "C": "Las relaciones de trazabilidad con otras historias",
+            "D": "Todos los elementos anteriores podr\u00edan formar\nparte de una historia de usuario"
+        },
+        "pregunta": "Indica cu\u00e1l de los siguientes elementos NO podr\u00eda formar parte de una historia de usuario:",
+        "respuesta": "D"
+    },
+    {
+        "opciones": {
+            "A": "El software se puede construir con criterios de\nsostenibilidad, para ayudar a alcanzar los Objetivos\nde Desarrollo Sostenible de las Naciones Unidas",
+            "B": "El software no puede ayudar a mejorar el medio\nambiente, ya que no es algo f\u00edsico, ni genera\nresiduos",
+            "C": "La dimensi\u00f3n social y la dimensi\u00f3n ambiental son\nposibles categor\u00edas de requisitos de software a\nconsiderar para mejorar la sostenibilidad.",
+            "D": "Adem\u00e1s de la dimensi\u00f3n t\u00e9cnica, existen otras\ndimensiones que podemos tener en cuenta como\nfuente de requerimientos de sostenibilidad, como la\necon\u00f3mica, entre otras."
+        },
+        "pregunta": "Indique la respuesta FALSA de las siguientes:",
+        "respuesta": "B"
+    },
+    {
+        "opciones": {
+            "A": "Definir La Estructura de Desglose de Tareas\n(EDT, o WBS)",
+            "B": "Definir la Estructura de Desglose Riesgos (EDR,\no RBS)",
+            "C": "Definir la Escala de Impactos para los tres\nobjetivos m\u00e1s importantes del proyecto",
+            "D": "Seguir las gu\u00edas MAGERIT estrictamente, donde\nencontramos el procedimiento para  poder identificar\ny organizar directamente  las diversas fuentes de\nriesgos en el proyecto de desarrollo de software"
+        },
+        "pregunta": "Se nos ha encargado liderar el An\u00e1lisis y Gesti\u00f3n de Riesgos del proyecto. Con el fin de poder identificar y organizar directamente  las diversas fuentes de donde pueden surgir riesgos necesitamos:",
+        "respuesta": "B"
+    },
+    {
+        "opciones": {
+            "A": "PMBOK es un m\u00e9todo de gesti\u00f3n de proyectos\nmientras que ITIL es un m\u00e9todo orientado a la\ngesti\u00f3n de trabajos operativos",
+            "B": "ITIL es un m\u00e9todo de gesti\u00f3n de proyectos\nmientras que PMBOK es un m\u00e9todo orientado a la\ngesti\u00f3n de trabajos operativos",
+            "C": "Tanto ITIL como PMBOK son m\u00e9todos de gesti\u00f3n\nde proyectos",
+            "D": "Tanto ITIL como PMBOK son m\u00e9todos de gesti\u00f3n\nde operaciones"
+        },
+        "pregunta": "Indica la respuesta VERDADERA:",
+        "respuesta": "A"
+    },
+    {
+        "opciones": {
+            "A": "Es un est\u00e1ndar de facto",
+            "B": "El n\u00famero de evaluaciones es mayor que en\nCMMi",
+            "C": "Ha sido reemplazado por la familia de est\u00e1ndares\n ISO/IEC 33000, que describe procesos en las\norganizaciones en general",
+            "D": "Ninguna de las anteriores"
+        },
+        "pregunta": "Sobre SPICE indique la respuesta CORRECTA:",
+        "respuesta": "C"
+    },
+    {
+        "opciones": {
+            "A": "Ayudan en la actividad de inspecci\u00f3n de\nrequisitos a detectar posibles problemas en los\ndocumentos de requisitos",
+            "B": "Ayudan en la actividad de inspecci\u00f3n de\nrequisitos a detectar posibles problemas en los\nrequisitos",
+            "C": "Estas listas no se usan en Ingenier\u00eda de\nRequisitos, sino s\u00f3lo en la fase de pruebas del\nsoftware ya implementado, por ello se denominan\nchecklists",
+            "D": "A y B son ciertas"
+        },
+        "pregunta": "Las listas de comprobaci\u00f3n (checklists) en Ingenier\u00eda de Requisitos:",
+        "respuesta": "D"
+    },
+    {
+        "opciones": {
+            "A": "Los requisitos existentes no est\u00e1n actualizados",
+            "B": "Los requisitos existentes est\u00e1n incompletos",
+            "C": "Los requisitos existentes est\u00e1n pobremente\nestructurados",
+            "D": "Todas las anteriores"
+        },
+        "pregunta": "\u00bfQu\u00e9 obst\u00e1culos podemos encontrar en la reutilizaci\u00f3n de requisitos?",
+        "respuesta": "D"
+    },
+    {
+        "opciones": {
+            "A": "La reuni\u00f3n de retrospectiva del Sprint",
+            "B": "La reuni\u00f3n diaria de cada Sprint",
+            "C": "La reuni\u00f3n de planificaci\u00f3n del Sprint",
+            "D": "La reuni\u00f3n de revisi\u00f3n del Sprint"
+        },
+        "pregunta": "La presentaci\u00f3n del incremento del producto al cliente y el an\u00e1lisis de posibles cambios en el mercado que puedan afectar al producto, se realiza en:",
+        "respuesta": "D"
+    },
+    {
+        "opciones": {
+            "A": "Se realiza una estimaci\u00f3n de los costes del\nproyecto",
+            "B": "Se realiza una planificaci\u00f3n tanto temporal como\necon\u00f3mica del proyecto",
+            "C": "Se compara el trabajo realizado con las metas y\nplanes establecidos",
+            "D": "Cualquiera de las anteriores"
+        },
+        "pregunta": "En el seguimiento y control del proyecto...",
+        "respuesta": "C"
+    },
+    {
+        "opciones": {
+            "A": "Todas las de Planificaci\u00f3n de Proyectos y Gesti\u00f3n\nde Requisitos, que son las m\u00e1s cruciales en relaci\u00f3n\ncon el \u00e9xito de los proyectos software",
+            "B": "Infraestructura de Implementaci\u00f3n y Gobernanza",
+            "C": "Solo las de Planificaci\u00f3n de Proyectos,  Gesti\u00f3n\nde Requisitos, Infraestructura de Implementaci\u00f3n y\nGobernanza",
+            "D": "Ninguna de las dem\u00e1s respuestas son ciertas"
+        },
+        "pregunta": "\u00bfCu\u00e1les son las \u00e1reas de pr\u00e1ctica que expresan m\u00e1s directamente el nivel de institucionalizaci\u00f3n en una organizaci\u00f3n que adopta CMMi 3.0?",
+        "respuesta": "B"
+    },
+    {
+        "opciones": {
+            "A": "Cuando el software ignore, controle o fuerce la\nregla de negocio, esta debe aparecer\nobligatoriamente como requisito software en el\ndocumento de especificaci\u00f3n",
+            "B": "En caso de inconsistencia, puede ser conveniente\nreformular la regla de negocio para que los posibles\nrequisitos derivados sean consistentes",
+            "C": "A y B son correctas",
+            "D": "Ninguna de las anteriores"
+        },
+        "pregunta": "En el contexto de la relaci\u00f3n que existe entre las reglas de negocio y los requisitos de software:",
+        "respuesta": "B"
+    },
+    {
+        "opciones": {
+            "A": "Diagramas causa-efecto, o de Espina de Pescado",
+            "B": "Diagramas de casos de uso o diagramas de\nactividades",
+            "C": "Diagramas de flujo o de sistemas",
+            "D": "Diagramas  de influencia, indicando solamente \nlos bucles de realimentaci\u00f3n negativa"
+        },
+        "pregunta": "Como responsable de la identificaci\u00f3n de riesgos en un proyecto complejo, qu\u00e9 t\u00e9cnicas de diagramaci\u00f3n utilizar\u00edas para representar las causas principales y secundarias de un riesgo:",
+        "respuesta": "A"
+    },
+    {
+        "opciones": {
+            "A": "Se realiza aparte de las actividades de la Gesti\u00f3n\nde Proyectos, ya que no est\u00e1 incluido en PMBOK",
+            "B": "Se trata sobre todo en el dominio de desempe\u00f1o\ndel equipo",
+            "C": "Se trata especialmente en el dominio de\ndesempe\u00f1o de gesti\u00f3n de interesados",
+            "D": "Se trata especialmente en el dominio de\ndesempe\u00f1o de trabajo del proyecto"
+        },
+        "pregunta": "Indica la respuesta CORRECTA. La Gesti\u00f3n de recursos f\u00edsicos y de las adquisiciones del proyecto en PMBOK:",
+        "respuesta": "D"
+    },
+    {
+        "opciones": {
+            "A": "Scrum master",
+            "B": "Jefe de proyecto",
+            "C": "Programador del equipo de desarrollo",
+            "D": "Due\u00f1o del producto (Product owner)"
+        },
+        "pregunta": "Indica cu\u00e1l de los siguientes roles NO se considera como tal en SCRUM",
+        "respuesta": "B"
+    },
+    {
+        "opciones": {
+            "A": "Mayor al principio del proyecto, menor seg\u00fan\nvamos avanzando en el mismo",
+            "B": "Menor al principio del proyecto, mayor seg\u00fan\nvamos avanzando en el mismo",
+            "C": "Se mantiene constante a lo largo de todo el\nproyecto, cuando la estimaci\u00f3n est\u00e1 hecha con\nt\u00e9cnicas matem\u00e1ticas",
+            "D": "Puede ocurrir cualquiera de las situaciones\nanteriores en la mayor\u00eda de los proyectos, no hay\npautas"
+        },
+        "pregunta": "Las estimaciones econ\u00f3micas en los proyectos software tienen un nivel de incertidumbre",
+        "respuesta": "A"
+    },
+    {
+        "opciones": {
+            "A": "12 dominios de desempe\u00f1o y 8 principios de la\ndirecci\u00f3n de proyectos",
+            "B": "10 dominios de desempe\u00f1o y 8 principios de la\ndirecci\u00f3n de proyectos",
+            "C": "8 dominios de desempe\u00f1o y 10 principios de la\ndirecci\u00f3n de proyectos",
+            "D": "8 dominios de desempe\u00f1o y 12 principios de la\ndirecci\u00f3n de proyectos"
+        },
+        "pregunta": "La versi\u00f3n actual de PMBOK est\u00e1 basada en:",
+        "respuesta": "D"
+    },
+    {
+        "opciones": {
+            "A": "Realizar tanto el control de costes como el control\ndel cronograma, pero no la identificaci\u00f3n de\nstakeholders",
+            "B": "Realizar tanto el control de costes como el control\ndel cronograma y tambi\u00e9n la identificaci\u00f3n de\nstakeholders",
+            "C": "Realizar el control de costes, pero no el control\ndel cronograma",
+            "D": "Realizar el control del cronograma, pero no el\ncontrol de costes"
+        },
+        "pregunta": "Los procesos de control del proyecto seg\u00fan PMBOK  incluyen directamente:",
+        "respuesta": "A"
+    },
+    {
+        "opciones": {
+            "A": "En Scrum no se realiza este control, ya que el\nequipo de trabajo es suficientemente responsable\npara auto gestionar sus tareas",
+            "B": "El llamado diagrama de \u201cBurnDown\u201d del Sprint",
+            "C": "El llamado tablero de Scrum",
+            "D": "En cada historia de usuario, indicando el tiempo\nrestante como valor de la metainformaci\u00f3n"
+        },
+        "pregunta": "En Scrum, para representar, cada d\u00eda, la estimaci\u00f3n (en horas o puntos de historia) de trabajo restante hasta completar un Sprint, se utiliza:",
+        "respuesta": "B"
+    },
+    {
+        "opciones": {
+            "A": "Dominio de desempe\u00f1o de la Entrega",
+            "B": "Dominio de desempe\u00f1o del Enfoque",
+            "C": "Dominio de desempe\u00f1o de Trabajo del proyecto",
+            "D": "Dominio de desempe\u00f1o del Equipo"
+        },
+        "pregunta": "La determinaci\u00f3n de la cadencia de los entregables (\u00fanica, m\u00faltiple, peri\u00f3dica, continua) en un proyecto se determina en el",
+        "respuesta": "B"
+    },
+    {
+        "opciones": {
+            "A": "Tableros de tareas, para visualizar los estados del\nproceso de desarrollo, mediante tarjetas",
+            "B": "El llamado WIP (Work in Progress), que se usa\npara describir el n\u00famero m\u00e1ximo de tareas que se\npuede realizar en cada fase de Kanban",
+            "C": "La medici\u00f3n de los flujos de trabajo, con\nindicadores como el denominado \"lead time\"",
+            "D": "Ciclo de desarrollo, o modelo de proceso,\nestrictamente secuencial (sin iteraciones)"
+        },
+        "pregunta": "Indica cu\u00e1l de los siguientes elementos NO forma parte expresa de los conceptos manejados en KANBAN",
+        "respuesta": "D"
+    },
+    {
+        "opciones": {
+            "A": "Para este tipo de desarrollo de aplicaciones\ntur\u00edsticas, no es interesante aplicar la estrategia de\nreutilizaci\u00f3n de requisitos, dada la naturaleza\ncambiante del sector",
+            "B": "Te interesar\u00e1 utilizar los posibles cat\u00e1logos\nSIREN disponibles de requisitos no funcionales\n(seguridad, privacidad, i18n, ...)",
+            "C": "Te interesar\u00e1 construir un cat\u00e1logo SIREN de\nrequisitos funcionales reutilizables para este tipo de\naplicaciones tur\u00edsticas",
+            "D": "B y C son ciertas"
+        },
+        "pregunta": "La empresa que desarrolla el caso de estudio Cruceristas se ha especializado en aplicaciones de software para tour operadores, por este motivo:",
+        "respuesta": "D"
+    },
+    {
+        "opciones": {
+            "A": "La aplicaci\u00f3n sistem\u00e1tica de conocimiento\ncient\u00edfico y tecnol\u00f3gico, m\u00e9todos y experiencia al\ndise\u00f1o, implementaci\u00f3n, pruebas y documentaci\u00f3n\ndel software",
+            "B": "Programas de computador, procedimientos, y,\nposiblemente, la documentaci\u00f3n asociada y los datos\npertenecientes a las operaciones de un sistema de\ncomputaci\u00f3n",
+            "C": "A y B  son correctas",
+            "D": "Ninguna de las anteriores"
+        },
+        "pregunta": "De acuerdo con el Vocabulario est\u00e1ndar de la I.S. y de sistemas de ISO/IEC/IEEE, \u00bfqu\u00e9 es la Ingenier\u00eda del Software?",
+        "respuesta": "A"
+    }
+]
