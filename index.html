@@ -57,6 +57,7 @@
 
     function App() {
       const [testData, setTestData] = useState({});
+      const [test2025, setTest2025] = useState([]);
       const [loading, setLoading] = useState(true);
       const [currentUser, setCurrentUser] = useState(() => localStorage.getItem('gpds_currentUser') || sessionStorage.getItem('gpds_currentUser') || null);
       
@@ -113,6 +114,22 @@
           .then(r => r.json())
           .then(d => { setTestData(d); setLoading(false); })
           .catch(() => setLoading(false));
+      }, []);
+
+      useEffect(() => {
+        fetch('data/test_2025.json')
+          .then(r => r.json())
+          .then(raw => {
+            const normalized = raw.map(q => {
+              const letters = Object.keys(q.opciones).sort();
+              const options = letters.map(l => `${l}: ${q.opciones[l].replace(/\s+/g, ' ').trim()}`);
+              const correctLetter = q.respuesta.trim().toUpperCase();
+              const correct = letters.indexOf(correctLetter);
+              return { q: q.pregunta.trim(), options, correct: correct >= 0 ? correct : 0 };
+            });
+            setTest2025(normalized);
+          })
+          .catch(console.error);
       }, []);
 
       useEffect(() => {
@@ -262,6 +279,7 @@
         Object.values(testData).forEach(t => {
           t.questions.forEach(q => allQ.push(JSON.parse(JSON.stringify(q))));
         });
+        test2025.forEach(q => allQ.push(JSON.parse(JSON.stringify(q))));
         if (!allQ.length) return;
         const count = Math.min(60, allQ.length);
         const selected = shuffle(allQ).slice(0, count).map(shuffleOptions);
@@ -269,6 +287,23 @@
         sessionStorage.setItem('gpds_activeTestId', 'exam');
         sessionStorage.setItem('gpds_frozenTest', JSON.stringify(testSnapshot));
         setActiveTestId('exam');
+        frozenTestRef.current = testSnapshot;
+        testInProgressRef.current = true;
+        isExamRef.current = true;
+        setIsExam(true);
+        setQIndex(0);
+        setAnswers({});
+        setTestVersion(v => v + 1);
+        navigate('test');
+      };
+
+      const startExam2025 = () => {
+        if (!test2025.length) return;
+        const allQ = shuffle(JSON.parse(JSON.stringify(test2025))).map(shuffleOptions);
+        const testSnapshot = { id: 'exam2025', name: `Examen 2025 (${allQ.length} preguntas)`, questions: allQ, isExam: true };
+        sessionStorage.setItem('gpds_activeTestId', 'exam2025');
+        sessionStorage.setItem('gpds_frozenTest', JSON.stringify(testSnapshot));
+        setActiveTestId('exam2025');
         frozenTestRef.current = testSnapshot;
         testInProgressRef.current = true;
         isExamRef.current = true;
@@ -343,7 +378,7 @@
           isBlank: answers[i] === undefined
         }));
         saveStats({
-          history: [{ testName: test.name, score: notaFinal, total: 60, correctas, incorrectas, blancos, notaFinal, date: new Date().toLocaleString(), details, isExam: true }, ...stats.history].slice(0, 50),
+          history: [{ testName: test.name, score: notaFinal, total: test.questions.length, correctas, incorrectas, blancos, notaFinal, date: new Date().toLocaleString(), details, isExam: true }, ...stats.history].slice(0, 50),
           failedQuestions: failed,
           passedQuestions: passed
         });
@@ -504,6 +539,31 @@
                 </div>
               </div>
             </div>
+            {test2025.length > 0 && (
+              <div className="mb-10">
+                <div className="bg-gradient-to-br from-purple-600 to-indigo-700 rounded-2xl p-6 text-white shadow-lg">
+                  <div className="flex flex-col md:flex-row md:items-center gap-5">
+                    <div className="flex-1">
+                      <div className="flex items-center gap-3 mb-2">
+                        <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center text-xl">🎓</div>
+                        <h3 className="text-xl font-bold">Examen Completo 2025</h3>
+                      </div>
+                      <p className="text-white/80 text-sm mb-3">200 preguntas del banco oficial 2025 — todas en modo examen</p>
+                      <div className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-white/70">
+                        <span>• 200 preguntas</span>
+                        <span>• Navegación libre entre preguntas</span>
+                        <span>• Penalización: −1 por cada 3 fallos</span>
+                        <span>• Repaso de fallos y blancos al finalizar</span>
+                      </div>
+                    </div>
+                    <button onClick={startExam2025}
+                      className="py-3 px-8 bg-white text-purple-700 rounded-xl font-bold hover:bg-purple-50 transition-colors shadow-md whitespace-nowrap self-start md:self-center">
+                      Comenzar Examen 2025 →
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
             {Object.entries(grouped).map(([block, tests]) => (
               <div key={block} className="mb-10">
                 <h3 className="text-lg font-bold text-gray-700 mb-4 pb-2 border-b-2 border-blue-100">📚 {block}</h3>
@@ -815,10 +875,11 @@
             if (!answered) blancos++; else if (ok) correctas++; else incorrectas++;
             return { ...q, userAnswer: answers[i], isCorrect: ok, isBlank: !answered };
           });
+          const totalQ = test.questions.length;
           const notaBruta = correctas - incorrectas / 3;
           const notaFinal = Math.max(0, Math.round(notaBruta * 100) / 100);
-          const nota10 = Math.round(notaFinal / 60 * 10 * 100) / 100;
-          const passed = notaFinal >= 30;
+          const nota10 = Math.round(notaFinal / totalQ * 10 * 100) / 100;
+          const passed = notaFinal >= totalQ / 2;
           const questionsToReview = test.questions.filter((q, i) => answers[i] === undefined || answers[i] !== q.correct);
           return (
             <div className="min-h-screen bg-gray-50">
@@ -829,7 +890,7 @@
                 <div className={`p-8 rounded-3xl text-white text-center mb-8 shadow-lg ${passed ? 'bg-gradient-to-br from-indigo-500 to-purple-600' : 'bg-gradient-to-br from-red-500 to-rose-600'}`}>
                   <div className="w-28 h-28 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4 flex-col">
                     <span className="text-3xl font-black leading-none">{notaFinal}</span>
-                    <span className="text-sm font-bold text-white/70">de 60</span>
+                    <span className="text-sm font-bold text-white/70">de {totalQ}</span>
                   </div>
                   <h2 className="text-2xl font-bold mb-1">{passed ? `¡Aprobado, ${currentUser}!` : `Suspenso, ${currentUser}`}</h2>
                   <p className="text-white/80 mb-5">Nota equivalente: <span className="font-bold text-white">{nota10} / 10</span></p>
