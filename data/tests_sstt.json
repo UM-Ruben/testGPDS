@@ -1,0 +1,926 @@
+{
+  "cgrrna": {
+    "id": "cgrrna",
+    "name": "SSTT 2526 Tema 7 Parte I",
+    "block": "Tema 7",
+    "source": "CGRRNA_SSTT-_2526_-_Tema_7_-_Parte_I-questions.xlsx",
+    "questions": [
+      {
+        "q": "¿A qué nos referimos con confidencialidad de una comunicación?",
+        "options": [
+          "A: Solamente el emisor y el receptor designado deberían poder leer el contenido del mensaje.",
+          "B: El emisor cifra el mensaje y el receptor lo descifra.",
+          "C: Ambas son correctas"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "¿A qué nos referimos con autenticación de una comunicación?",
+        "options": [
+          "A: Se trata de una propiedad de seguridad que permite verificar la identidad del emisor y del receptor.",
+          "B: Se trata de una propiedad que permite cifrar las comunicaciones en curso",
+          "C: Se trata de una propiedad que permite tener disponible y accesible la información"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "¿A qué nos referimos con integridad de los mensajes intercambiados en una comunicación?",
+        "options": [
+          "A: Se trata de una propiedad de seguridad que evita que un atacante conozca la información intercambiada entre dos entidades.",
+          "B: Se trata de una propiedad de seguridad que permite al receptor de un mensaje saber si éste ha sido modificado y, por tanto es diferente, al mensaje que envió el emisor.",
+          "C: Se trata de una propiedad que asegura la identidad de emisor y receptor"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "En la criptografía simétrica Alice tiene una clave Ka y Bob tiene una clave Kb , ¿qué opción es cierta?",
+        "options": [
+          "A: El valor de la clave Ka es igual al valor de la clave Kb",
+          "B: El valor de la clave Ka es diferente al valor de la clave Kb",
+          "C: Alice le envía Ka a Bob y Bob le envía Kb a Alice"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "En el cifrado de sustitución monoalfabético, cada letra del mensaje en claro se reemplaza por...",
+        "options": [
+          "A: Otra letra fija determinada por una clave.",
+          "B: Un número aleatorio generado en el momento.",
+          "C: Un símbolo basado en una función hash."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "En un cifrador de flujo es CIERTO que:",
+        "options": [
+          "A: Utiliza una clave compartida tan grande como el texto a cifrar",
+          "B: Utiliza una secuencia cifrante tan larga como el texto a cifrar, que obtiene de un generador determinista que tiene como entrada una clave compartida",
+          "C: La secuencia cifrante es distinta para emisor y receptor"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Sobre el cifrado de bloques aplicado a un mensaje M, indica la sentencia VERDADERA:",
+        "options": [
+          "A: Es necesaria una clave de cifrado de la misma longitud que el mensaje M,",
+          "B: La longitud de los bloques de datos que forman M (M1, M2, etc..), y que se pasan al cifrador de bloque, pueden variar en cada iteración.",
+          "C: Un bloque Mi ya cifrado, esto es Ci, puede usarse como parte de la información para proteger el siguiente bloque (Mi+1), por ejemplo, aplicando un XOR."
+        ],
+        "correct": 2
+      },
+      {
+        "q": "¿Cómo se mejora la seguridad del DES mediante 3DES?",
+        "options": [
+          "A: Usando tres claves diferentes y aplicando DES tres veces.",
+          "B: Incrementando el tamaño de la clave a 512 bits.",
+          "C: Cifrando solo la mitad del mensaje y dejando la otra sin cifrar."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "¿Cómo se deriva cada subclave en las rondas de DES?",
+        "options": [
+          "A: A partir de una clave maestra de 56 bits, mediante permutaciones y desplazamientos circulares.",
+          "B: Generando una nueva clave aleatoria en cada ronda.",
+          "C: Dividiendo la clave original en bloques de 8 bits y usándolos secuencialmente."
+        ],
+        "correct": 0
+      }
+    ]
+  },
+  "daobko": {
+    "id": "daobko",
+    "name": "Tema 8 SSL Parte II 2025 2026",
+    "block": "Tema 8",
+    "source": "DAOBKO_Tema_8_SSL_-_Parte_II__2025_-_2026-questions.xlsx",
+    "questions": [
+      {
+        "q": "Cuando el servidor envía un fragmento de datos protegido con SSL/TLS al cliente , ¿Cuál de estas operaciones se realiza en el cliente antes en la recepción del fragmento?",
+        "options": [
+          "A: Descomprimir los datos",
+          "B: Descifrar los datos",
+          "C: Autenticar los datos"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "En el Record Protocol, al proteger un bloque de datos, en que paso se utiliza el IV?",
+        "options": [
+          "A: Al comprimir el bloque",
+          "B: Al generar el código MAC para autenticar el bloque",
+          "C: Al cifrar el bloque"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "¿Cómo se autentica un bloque de datos protegido con SSL Record Protocol?",
+        "options": [
+          "A: Va firmado por la clave privada del emisor (cliente o servidor SSL)",
+          "B: Mediante una función Hash que utiliza como entrada los datos en claro (comprimidos o no)",
+          "C: Mediante un MAC de los datos en claro y una clave compartida entre cliente y servidor"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Si dos partes han acordado usar TLS con la siguiente suite criptográfica TLS_ECDHE_RSA_AES_128_CBC_SHA_1, indica la sentencia VERDADERA",
+        "options": [
+          "A: La autenticación de las identidades de las partes se realiza mediante un código MAC basado en SHA-1",
+          "B: La generación de la pre_master_secret se realiza mediante DH",
+          "C: El cifrado de los datos se realiza mediante RSA"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Respecto a la autenticación de cliente en TLS",
+        "options": [
+          "A: El cliente se autentica del mismo modo en los modos RSA y DH",
+          "B: Para demostrar que el cliente posee la clave privada asociada a su certificado, en el modo RSA el cliente envía un mensaje client_verify, en el modo DH envía un mensaje client_key_exchange",
+          "C: En ambos casos el mensaje certificate enviado por el cliente va firmado por la clave privada del cliente para demostrar que la posee."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "En relación al Handshake Protocol de SSL, indica qué función tiene el mensaje CLIENT_VERIFY. Indica la sentencia VERDADERA",
+        "options": [
+          "A: Contiene una prueba (una firma digitial) de que el cliente SSL posee la clave privada asociada a su certificado X.509",
+          "B: Contiene el certificado X.509 del cliente SSL para su autenticación.",
+          "C: Da por terminado el intercambio de mensajes de certificados entre cliente y servidor."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "En SSL/TLS, los mensajes en los que se produce el intercambio del material criptográfico de Diffie Hellman son:",
+        "options": [
+          "A: Server_key_exchange y Client_verify",
+          "B: Client_auth y Server_key_exchange",
+          "C: Server_key_exchange y Client_key_exchange"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "En el modelo DH de TLS, ¿Cómo negocian cliente y servidor los valores públicos DH (módulo y generador) para poder obtener luego la clave compartida?",
+        "options": [
+          "A: El cliente envía estos valores al servidor en el client_key_exchange y el servidor los acepta",
+          "B: El servidor envía estos valores en el server_key_exchange y el cliente los acepta",
+          "C: No se envían, están estandarizados y se utilizan siempre los mismos"
+        ],
+        "correct": 1
+      }
+    ]
+  },
+  "ggnblm": {
+    "id": "ggnblm",
+    "name": "Tema 8 SSL Parte I 2025 2026",
+    "block": "Tema 8",
+    "source": "GGNBLM_Tema_8_SSL_-_Parte_I_-_2025_-2026-questions.xlsx",
+    "questions": [
+      {
+        "q": "En relación a SSL, indica la sentencia VERDADERA:",
+        "options": [
+          "A: No requiere la modificación de los protocolos de la capa de aplicación (e.g. HTTP) para poder hacer uso de SSL.",
+          "B: Ofrece seguridad para los protocolos de la capa de red, por lo que protege la información del nivel IP y los protocolos de capa de aplicación (i.e. HTTP) no son alterados por SSL.",
+          "C: Permite que un cliente y un servidor, que previamente han tenido que intercambiar material criptográfico por medio de algún otro protocolo, establecer un secreto compartido y establecer un canal seguro."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "El conjunto de protocolos que forman parte de SSL/TLS son:",
+        "options": [
+          "A: SSL Handshake protocol, SSL CCSP, SSL Client Verify, y SSL Record protocol.",
+          "B: SSL Record protocol, SSL Alert protocol, SSL Verify certificates, y SSL Handshake protocol.",
+          "C: SSL Record protocol, SSL Handshake protocol, SSL CCSP y SSL Alert protocol."
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Cuando en SSL/TLS realizamos el handshake utilizando como algoritmo de intercambio de clave RSA, la pre-master-secret se envía en el mensaje (indica la respuesta VERDADERA):",
+        "options": [
+          "A: Client_key_exchange",
+          "B: Client_verify",
+          "C: Finish"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Cuando Bob recibe un certificado de servidor durante un acceso HTTPS, y debe comprobar la validez del certificado del servidor web. ¿Cómo sabe Bob qué función de Resumen Digital (Hash) y de cifrado debe usar para validar la firma del certificado? Indica la sentencia VERDADERA",
+        "options": [
+          "A: Usará las funciones de resumen y cifrado que estén aprobadas como estándar en ese momento.",
+          "B: Esa información va contenida en el propio certificado de modo que todo el mundo pueda validarlo.",
+          "C: Las funciones que se negocien durante el handshake de SSL (clienthello y serverhello)"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "El mensaje Finish del handshake del SSL consiste en:",
+        "options": [
+          "A: Es un hash de toda la conversación SSL firmada por la clave privada del servidor",
+          "B: En un hash de toda la conversación SSL firmada por la clave privada del cliente",
+          "C: En un hash de toda la conversación SSL usando la master secret negociada entre cliente y servidor. Esto es un HMAC."
+        ],
+        "correct": 2
+      },
+      {
+        "q": "¿Cuántas claves se generan para luego proteger las comunicaciones tras un handshake SSL? Indica la sentencia VERDADERA",
+        "options": [
+          "A: 4 claves: server/client_write_MAC_secret, server/client_write_key",
+          "B: 2 claves: write_MAC_secret, write_key",
+          "C: 6 claves: pre_master_secret, master_secret, server/client_write_MAC_secret, server/client_write_key"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "¿En qué punto de la conversación se autentica al servidor en una negociación SSL con distribución de claves basada en RSA?",
+        "options": [
+          "A: En el intercambio client_hello , server_hello",
+          "B: En el mensaje Finish recibido por el cliente y generado por el servidor usando la master_secret",
+          "C: Cuando el servidor descifra el mensaje client_key_exchange enviado por el cliente"
+        ],
+        "correct": 1
+      }
+    ]
+  },
+  "jncdib": {
+    "id": "jncdib",
+    "name": "Tema 5 DHCP 2025 2026",
+    "block": "Tema 5",
+    "source": "JNCDIB_Tema_5_DHCP_-_2025-_2026-questions.xlsx",
+    "questions": [
+      {
+        "q": "¿Qué información no ofrece un servidor DHCP?",
+        "options": [
+          "A: La máscara de red.",
+          "B: La puerta de enlace.",
+          "C: La dirección IP del DHCP Relay presente en su misma red."
+        ],
+        "correct": 2
+      },
+      {
+        "q": "¿Qué mensaje DHCP no se envía por broadcast?",
+        "options": [
+          "A: Discover",
+          "B: Offer",
+          "C: Request"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Una transacción de solicitud de IP por DHCP está compuesto de 4 mensajes cuando...(MARCA LA VERDADERA)",
+        "options": [
+          "A: Un cliente accede por primera vez a la red.",
+          "B: Después de que un cliente intente renovar su IP y se le deniegue con un NAK.",
+          "C: Ambas son correctas."
+        ],
+        "correct": 2
+      },
+      {
+        "q": "¿Cuál es el cometido del mensaje DHCP Inform?",
+        "options": [
+          "A: Es enviado por el servidor DHCP para enviar información extra al cliente.",
+          "B: Es enviado por el cliente DHCP para solicitar información extra a la enviada inicialmente por el servidor.",
+          "C: Es enviado por el servidor DHCP para informar al cliente de que la dirección IP asignada ha caducado."
+        ],
+        "correct": 1
+      },
+      {
+        "q": "¿Cómo puede un servidor DHCP ofrecer siempre que sea posible la misma IP a un mismo cliente?",
+        "options": [
+          "A: Lo hace en base a la MAC del cliente, y es posible incluso cuando DHCP Server y cliente no están en la misma LAN",
+          "B: Lo hace en base a la MAC del cliente, por lo que solo es posible cuando el DHCP Server y el cliente están en la misma LAN",
+          "C: Lo hace en base al puerto origen del cliente"
+        ],
+        "correct": 0
+      }
+    ]
+  },
+  "jyxtte": {
+    "id": "jyxtte",
+    "name": "Tema 4 DNS Parte I 2025 2026",
+    "block": "Tema 4",
+    "source": "JYXTTE_Tema_4_-_DNS_-_Parte_I_-_2025-2026-questions.xlsx",
+    "questions": [
+      {
+        "q": "¿Cuál es el protocolo del nivel de transporte se utiliza en DNS en las consultas ?",
+        "options": [
+          "A: El DNS utiliza el protocolo UDP en el puerto 53.",
+          "B: El DNS utiliza el protocolo HTTP en el puerto 80.",
+          "C: El DNS utiliza el protocolo TCP en el puerto 53."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "El servidor DNS que recibe consultas para aquellos nombres de dominio bajo el \".org\" es un DNS de tipo:",
+        "options": [
+          "A: Servidor DNS raíz",
+          "B: Servidor Top-Level Domain (TLD)",
+          "C: Servidor Authoritative/Autoritario"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Supongamos que el servidor DNS de la Universidad de Murcia atiende las resoluciones de nombres bajo el dominio \"um.es\". Indica la sentencia VERDADERA:",
+        "options": [
+          "A: Es el servidor DNS Autoritario (authoritative) para el dominio \"um.es\"",
+          "B: Es el servidor DNS Local para los usuarios del dominio \"um.es\"",
+          "C: Ambas son ciertas"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Respecto a los tipos de resolución DNS, indica la sentencia FALSA:",
+        "options": [
+          "A: El cliente DNS (resolver) actúa de la misma forma sea la consulta iterativa o recursiva.",
+          "B: Tanto si la consulta es iterativa como recursiva, el servidor DNS autoritativo/autorizado para esa resolución siempre recibe el mismo número de solicitudes.",
+          "C: Las consultas de tipo recursivo producen menos sobrecarga en los niveles superiores de la jerarquía DNS."
+        ],
+        "correct": 2
+      },
+      {
+        "q": "En una consulta DNS de tipo iterativo ¿Cuántos mensajes (suponiendo que no hay caché) se intercambian en total para que un cliente pueda resolver un nombre de máquina de otro dominio, por ejemplo, a www.um.es.?",
+        "options": [
+          "A: 8",
+          "B: 2",
+          "C: 10"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "En una consulta DNS de tipo recursivo ¿Cuántos mensajes (suponiendo que no hay caché) se intercambian en total para que un cliente pueda resolver un nombre de máquina de otro dominio, por ejemplo, a www.um.es.?",
+        "options": [
+          "A: 8",
+          "B: 2",
+          "C: 10"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Si analizando trazas de Wireshark vieras que un DNS local del dominio domain.org realiza solamente una consulta DNS para resolver con éxito el nombre www.um.es a una IP, ¿de qué tipo de consulta se puede tratar?",
+        "options": [
+          "A: Puede ser una consulta iterativa al servidor DNS autorizado de um.es, donde la IP del DNS del TLD .es y la del um.es están cacheadas ambas en el DNS local.",
+          "B: Puede ser una consulta recursiva desde el DNS local a los servidores raíces",
+          "C: Ambas son correctas"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "¿Qué sucede si cambia la IP de un host en el DNS?",
+        "options": [
+          "A: Si cambia la IP de un host en el DNS, el nuevo mapeo se actualiza automáticamente en todos los servidores DNS.",
+          "B: Si cambia la IP de un host en el DNS, el nuevo mapeo podría no actualizarse en Internet hasta que expire el tiempo de vida (TTL) de la entrada en la caché.",
+          "C: Si cambia la IP de un host en el DNS, es necesario reiniciar todos los servidores DNS para que se actualice el mapeo."
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Desde el punto de vista de las cachés DNS, en qué escenario el DNS Local hará un mejor uso de la caché.",
+        "options": [
+          "A: Consulta iterativa",
+          "B: Consulta recursiva",
+          "C: En ambos casos el uso de caché es igual de efectivo"
+        ],
+        "correct": 0
+      }
+    ]
+  },
+  "nmqenu": {
+    "id": "nmqenu",
+    "name": "Tema 2 Web parte I 2025 2026",
+    "block": "Tema 2",
+    "source": "NMQENU_Tema_2_-_Web_-_parte_I_2025-2026-questions.xlsx",
+    "questions": [
+      {
+        "q": "En el servicio Web",
+        "options": [
+          "A: Una página web está compuesta por ficheros que se incrustan en binario en la página",
+          "B: Una página web está compuesta por un fichero HTML base que incluye varias referencias a objetos",
+          "C: Una página web está formada por un objeto"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Una URL (Uniform Resource Locator) es",
+        "options": [
+          "A: Un \"puntero\" a un objeto dentro de un servidor: contiene el nombre del servidor y la ruta al fichero dentro del servidor",
+          "B: Es un objeto dentro de un servidor",
+          "C: Ambas son verdaderas"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "El protocolo HTTP (Hypertext Transfer Protocol)",
+        "options": [
+          "A: Sigue un modelo peer-to-peer",
+          "B: Es el protocolo para transferir objetos en la aplicación Web",
+          "C: Utiliza UDP como protocolo de transporte"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "El protocolo HTTP",
+        "options": [
+          "A: Es un protocolo con estado, gracias al uso de cookies",
+          "B: Es un protocolo sin estado",
+          "C: Es un protocolo con estado gracias a las conexiones persistentes"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "¿Qué tipo de conexión HTTP es aquella en la que se puede enviar varias solicitudes sobre la misma conexión TCP?",
+        "options": [
+          "A: HTTP persistente",
+          "B: HTTP no persistente",
+          "C: HTTP pipeline"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Respecto a HTTP, la estructura de una solicitud es (indica la sentencia VERDADERA):",
+        "options": [
+          "A: Línea de petición, cuerpo, y líneas de cabeceras",
+          "B: Línea de estado, cuerpo, y líneas de cabeceras",
+          "C: Línea de petición, líneas de cabeceras y cuerpo"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Supongamos que hacemos una petición a un sitio Web y en la respuesta el servidor nos envía: Set-Cookie: count=1; Domain=foo.com; Path=/; Secure A continuación, el usuario cierra el navegador y, una semana después, vuelve a acceder de nuevo al sitio Web. En la petición GET que envía el navegador (Indica la respuesta VERDADERA):",
+        "options": [
+          "A: Se envía la cabecera Cookie: count=2",
+          "B: No se envía la cabecera Cookie",
+          "C: Se envía la cabecera Cookie: count=1"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "¿Cuál de las siguientes líneas de estado sería válida como respuesta a una petición HTTP? Indica la sentencia VERDADERA:",
+        "options": [
+          "A: HTTP/1.1 200 OK\\r\\n",
+          "B: HTTP/1.1 OK 200\\r\\n",
+          "C: 200 OK HTTP/1.1\\r\\n"
+        ],
+        "correct": 0
+      }
+    ]
+  },
+  "rbcsnm": {
+    "id": "rbcsnm",
+    "name": "Tema 3 Correo 2025 2026",
+    "block": "Tema 3",
+    "source": "RBCSNM_Tema_3_-_Correo_2025-2026-questions.xlsx",
+    "questions": [
+      {
+        "q": "El protocolo SMTP (marca la respuesta VERDADERA):",
+        "options": [
+          "A: Se emplea entre servidores de correo",
+          "B: Lo puede emplear un cliente de correo (UA) para enviar un e-mail hacia su servidor de correo",
+          "C: Ambas respuestas son correctas"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "La secuencia típica de comandos SMTP que un cliente de correo manda al servidor de correo para el envío de un mensaje sería:",
+        "options": [
+          "A: HELO-DATA-RCPT TO-MAIL FROM-QUIT",
+          "B: HELO-MAIL FROM-RCPT TO-DATA-QUIT",
+          "C: HELO-MAIL FROM-DATA-RCPT TO"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "En SMTP, ¿cómo se indica el final de un mensaje?. Indica la sentencia VERDADERA:",
+        "options": [
+          "A: Mediante la secuencia “CRLF.CRLF”",
+          "B: Con el comando “250 Message accepted for delivery”",
+          "C: Con el comando “DATA”"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "¿Qué protocolo (o protocolos) a nivel de aplicación es necesario que participen en el proceso para que un mensaje que envía un usuario de la organización A llegue al servidor de correo del destinatario en la organización B?:",
+        "options": [
+          "A: SMTP y DNS.",
+          "B: Sólo SMTP.",
+          "C: SMTP y POP/IMAP."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Si comparamos POP3 en el modo “descargar y mantener” con respecto a IMAP, indica la afirmación FALSA:",
+        "options": [
+          "A: En ambos podemos re-leer el correo si cambiamos de equipo.",
+          "B: En ambos tenemos almacenado nuestro correo en el servidor.",
+          "C: En ambos casos, si se borra un correo en el cliente de correo de un dispositivo desaparece de todos los dispositivos desde donde el usuario lee el correo."
+        ],
+        "correct": 2
+      },
+      {
+        "q": "El protocolo IMAP (marca la respuesta VERDADERA):",
+        "options": [
+          "A: Al igual que POP3, permite gestionar el correo con carpetas",
+          "B: Por simplicidad, no requiere de autenticación",
+          "C: Permite que múltiples dispositivos accedan al servidor de correo"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Con respecto a MIME, indica la respuesta VERDADERA:",
+        "options": [
+          "A: Surge porque es necesario guardar el estado de los mensajes en el servidor de correo.",
+          "B: Cuando queremos enviar un mensaje de correo con elementos multimedia, el cliente de correo genera dos mensajes SMTP, uno para el envío del mensaje de texto y otro para los elementos multimedia.",
+          "C: El formato MIME no sólo permite el envío de elementos multimedia si no que, además, permite adjuntar mensajes de correo electrónico o archivos de otro tipo."
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Con respecto a MIME, indica la respuesta VERDADERA:",
+        "options": [
+          "A: El formato Base64 nos permite codificar mensajes binarios como mensajes de texto.",
+          "B: La etiqueta boundary que se incluye en el Content-type solo se utiliza con los tipos multipart/mixed y multipart/alternative.",
+          "C: Para el envío de la información MIME en los mensajes de correo se han definido nuevos tipos de mensaje SMTP."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Considerando el correo que se muestra en la figura (indique la respuesta VERDADERA)",
+        "options": [
+          "A: Al abrir el correo, se muestra todo el texto que hay en el cuerpo del mensaje",
+          "B: Ofrece varias versiones del mismo contenido y el UA elegirá la de mayor prioridad (la última que pueda ser representada)",
+          "C: Ofrece varias versiones del mismo contenido y el UA elegirá la de mayor prioridad (la primera que pueda ser representada)"
+        ],
+        "correct": 1
+      }
+    ]
+  },
+  "tugasc": {
+    "id": "tugasc",
+    "name": "Tema 4 DNS Parte II 2025 2026",
+    "block": "Tema 4",
+    "source": "TUGASC_Tema_4_-_DNS_-_Parte_II_-_2025_-2026-questions.xlsx",
+    "questions": [
+      {
+        "q": "En DNS, siguiendo el formato de RR (name, type, value, ttl), ¿cuál es el formato correcto para un registro que indica cuál es el servidor de correo del dominio example.com? (Indica la sentencia VERDADERA):",
+        "options": [
+          "A: (.example.com., MX , 192.168.56.102, 64)",
+          "B: (.example.com., MX , smtp.example.com., 64)",
+          "C: (smtp.example.com. MX, pop.example.com, 64)"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Sobre el registro MX en DNS para el dominio \"um.es\". Indica la sentencia VERDADERA",
+        "options": [
+          "A: Debe indicar el nombre de máquina donde se alojan el servicio SMTP de la organización \"um.es\"",
+          "B: Durante un intercambio de correo, sólo los servidores SMTP externos que quieren enviar correos destinados al dominio \"um.es\" consultan este registro",
+          "C: Ambas son ciertas"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Ante un intercambio DNS, ¿cuál de las siguientes sentencias es VERDADERA?",
+        "options": [
+          "A: La solicitud (DNS query) contiene registros en la sección questions de la consulta.",
+          "B: La solicitud (DNS query) contiene registros en la sección questions y answers de la consulta.",
+          "C: La respuesta (DNS reply) contiene registros en la sección answers pero no en la sección questions"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Ante un intercambio DNS, ¿qué mensaje contiene MÁS información durante un intercambio?",
+        "options": [
+          "A: El DNS query",
+          "B: El DNS reply",
+          "C: Ambos mensajes, DNS query y reply, tienen el mismo tamaño, ya que tienen el mismo formato"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Sobre el transporte de mensajes DNS, indica la sentencia VERDADERA",
+        "options": [
+          "A: Todos los mensajes DNS se transportan sobre UDP/53.",
+          "B: Todos los mensajes DNS se transportan sobre UDP/53, salvo aquellos entre DNS Primario y Secundario, que se transportan sobre TCP/53.",
+          "C: Los mensajes DNS pueden ser transportados sobre UDP/53 o TCP/53, en función de lo que dedica el cliente DNS."
+        ],
+        "correct": 1
+      },
+      {
+        "q": "En relación a los servidores DNS primario y secundario. Indica la sentencia VERDADERA",
+        "options": [
+          "A: Solo el primario está activo recibiendo peticiones DNS, el secundario solo se activa cuando cae el primario.",
+          "B: El primero escucha peticiones externas en el puerto UDP/53, el secundario en el TCP/53.",
+          "C: El administrador sólo configurar el fichero de zona en el servidor DNS primario. El secundario lo copia del primario de modo automático"
+        ],
+        "correct": 2
+      }
+    ]
+  },
+  "xkjknz": {
+    "id": "xkjknz",
+    "name": "Tema 9 IPsec Parte I 2025 2026",
+    "block": "Tema 9",
+    "source": "XKJKNZ_Tema_9_-_IPsec_-_Parte_I_2025-2026-questions.xlsx",
+    "questions": [
+      {
+        "q": "La arquitectura general de IPsec incluye:",
+        "options": [
+          "A: Un protocolo IKE para intercambio de claves y autenticación de las partes. La implementación de IPsec se encuentra en el kernel del sistema operativo junto con dos bases de datos: SPD y SAD. La SPD almacena las políticas y la SAD material criptográfico y algoritmos para proteger los paquetes IP.",
+          "B: Un protocolo IKE para intercambio de claves y autenticación de las partes. La implementación de IPsec se encuentra en el kernel del sistema operativo junto con dos bases de datos: SPD y SAD. La SPD almacena el material criptográfico y algoritmos para proteger los paquetes IPy la SAD las políticas.",
+          "C: La implementación de IKE e IPsec se encuentran en el kernel del sistema operativo junto con dos bases de datos: SPD y SAD. La SPD almacena el material criptográfico y algoritmos para proteger los paquetes IP y la SAD las políticas."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "¿Cuál de estos servicios no implementa IPsec y por ello necesita la asistencia de IKE?",
+        "options": [
+          "A: Confidencialidad e integridad de los paquetes",
+          "B: Negociación de claves simétricas",
+          "C: Rechazo de paquetes reenviados debido a un número de secuencia fuera de orden"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "¿Qué elementos de IPsec se encuentran en el kernel del Sistema Operativos? Indica la sentencia VERDADERA",
+        "options": [
+          "A: El servicio IKE, la SPD y la SAD",
+          "B: La SPD y la SAD",
+          "C: Ninguna de las anteriores"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Si encuentras estás entradas en la SPD: Protocol: UDP Local IP: 1.2.3.4 Port: * Remote IP: 2.1.3.5 Port: 25 Action: PROTECT, transport, ESP Protocol: TCP Local IP: * Port: * Remote IP: 2.1.3.5 Port: 500 Action: BYPASS Protocol: * Local IP: * Port: * Remote IP: * Port: * Action: DISCARD ¿Qué pasaría con este paquete IPsrc: 1.2.3.4, IPdst: 2.1.3.5 al puerto destino 443 que contiene un segmento TCP?",
+        "options": [
+          "A: El paquete se deja pasar pero no se protege",
+          "B: El paquete se protege con ESP en modo transporte.",
+          "C: El paquete se descarta"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "¿Qué información no se incluye en la SAD?",
+        "options": [
+          "A: Claves de autenticación (RSA o PSK) usados por IKE",
+          "B: Modo IPsec Tunel o Transporte",
+          "C: Contador de número de secuencia de la SA"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Un router A tiene configurado IPsec para el tráfico que intercambia con los routers B y C. ¿Cuántas SAs hay en la SAD del router A?",
+        "options": [
+          "A: 2",
+          "B: 4",
+          "C: 6"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Si un paquete inbound va protegido por IPsec y no hay entrada en la SAD para ese paquete en el receptor, ¿qué ocurrirá con él?",
+        "options": [
+          "A: Se deja pasar a nivel superiores",
+          "B: Se descarta",
+          "C: Se lanza IKE para negociar una IPsec y añadir una entrada en la SAD que permita proteger este mensaje"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Si a un paquete outbound se le aplica una política PROTECT, según la SPD, pero no hay información sobre las claves que se deben usar para protegerlo (en la SAD). ¿Qué ocurre con el paquete?",
+        "options": [
+          "A: Se bloquea y se invoca a IKE para establecer las SAs correspondientes, una vez generadas se desbloquea y se protege",
+          "B: Se descarta",
+          "C: Se deja pasar sin proteger, ya que el destinatario lo descartará si tiene que ir protegido"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "En relación a los modos Túnel y Transporte en IPsec. Indica la sentencia VERDADERA",
+        "options": [
+          "A: El modo transporte se utiliza entre dos gateways para dar acceso a las redes internas",
+          "B: En el modo túnel la información de la cabecera IP del paquete original no va encriptada",
+          "C: En el modo transporte no se puede ocultar la cabecera IP original"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Cuando dos equipos tienen configurado IPsec de modo correcto ¿Cuántas claves simétricas tienen en la SAD cada equipo? Indica la sentencia VERDADERA",
+        "options": [
+          "A: 1",
+          "B: 2",
+          "C: 4"
+        ],
+        "correct": 2
+      }
+    ]
+  },
+  "ybyahg": {
+    "id": "ybyahg",
+    "name": "Tema 9 IPsec Parte II 2025 2026",
+    "block": "Tema 9",
+    "source": "YBYAHG_Tema_9_-_IPsec_-_Parte_II_2025-2026-questions.xlsx",
+    "questions": [
+      {
+        "q": "En un escenario IPSec gateway-to-gateway, indica la sentencia VERDADERA",
+        "options": [
+          "A: Los hosts finales no aplican IPsec, pero pueden ver el contenido protegido que ocurre entre los gateways",
+          "B: IKEv2 se ejecuta solo entre los gateways, pero las IPSec SAs se aplican entre los hosts finales.",
+          "C: Las SPDs y las SADs se rellenan sólo en los gateways"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Considera un nuevo flujo de paquetes de un host A a un host B usando IPsec. Entonces ocurre:",
+        "options": [
+          "A: IKEv2 negocia una asociación de seguridad por cada paquete IPsec del flujo",
+          "B: IKEv2 negocia una asociación de seguridad para el primer paquete del flujo únicamente.",
+          "C: No es necesaria la intervención de IKE para ningún paquete del flujo."
+        ],
+        "correct": 1
+      },
+      {
+        "q": "En relación con IKEv2, indicar cuáles de las opciones es CIERTA:",
+        "options": [
+          "A: Utiliza certificados RSA para poder compartir una clave simétrica",
+          "B: Utiliza Diffie-Hellman para compartir una clave simétrica entre Initiator y Responder para derivar claves y construir una IPsec SA.",
+          "C: Utiliza Diffie-Hellman para compartir una clave simétrica entre Initiator y Responder para derivar claves y construir una IKE SA primero y luego una IPsec SA."
+        ],
+        "correct": 2
+      },
+      {
+        "q": "En IKEv2, durante el intercambio IKE_SA_INIT, se negocia una suite criptográfica entre Initiator y Responder. Esta suite criptográfica indica ....",
+        "options": [
+          "A: Los algoritmos para proteger el intercambio IKE_AUTH",
+          "B: Los algoritmos para proteger las IPsec SAs a nivel de red",
+          "C: Los algoritmos para proteger el intercambio IKE_AUTH y las IPsec SAs a nivel de red"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "En qué mensaje se produce la autenticación del Responder en IKEv2",
+        "options": [
+          "A: En el segundo mensaje que corresponde a la fase de IKE_SA_INIT",
+          "B: En el cuarto mensaje gracias al campo AUTH que va en el segundo mensaje del IKE_AUTH",
+          "C: En el tercer mensaje gracias al campo AUTH, que va en el primer mensaje de la fase IKE_AUTH"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "En el campo AUTH de IKE es cierto que:",
+        "options": [
+          "A: Para la autenticación del Initiator, éste incluye una firma digital en AUTH utilizando su clave privada",
+          "B: Para la autenticación del Responder, éste incluye una firma digital en AUTH utilizando la clave pública del initiator",
+          "C: Para la autenticación del Initiator y el Responder se utiliza Diffie-Hellman"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Cuando se usa ESP en modo túnel",
+        "options": [
+          "A: Se cifra solo la cabecera TCP/UDP, y el campo de Datos del mensaje original",
+          "B: Se cifra la cabecera IP, la cabecera TCP/UDP, y el campo de Datos del mensaje original",
+          "C: Se cifra la nueva cabecera IP y la cabecera IP, la cabecera TCP/UDP, y el campo de Datos del mensaje original"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "¿Qué información NO va contenida en un mensaje ESP?",
+        "options": [
+          "A: El SPI (Security Parameter Index) que indica la IPsec SA que debe tratar el paquete",
+          "B: Algoritmo de cifrado usado para cifrar el paquete",
+          "C: Un número de secuencia"
+        ],
+        "correct": 1
+      }
+    ]
+  },
+  "ydfjrq": {
+    "id": "ydfjrq",
+    "name": "SSTT 2526 Tema 7 Parte II",
+    "block": "Tema 7",
+    "source": "YDFJRQ_SSTT-_2526_-_Tema_7_-_Parte_II-questions.xlsx",
+    "questions": [
+      {
+        "q": "Sea Ka+ la clave pública de Alice, Ka- la clave privada asociada y Kx() una función de cifrado asimétrico con la clave Kx. Indica la sentencia FALSA.",
+        "options": [
+          "A: Ka-(Ka+(m)) = c, donde c es un criptograma",
+          "B: Ka-(Ka+(m)) = m, donde m es un plaintext",
+          "C: Ka-(Ka+(m)) = Ka+(Ka-(m))"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Si Bob recibe un mensaje m cifrado con la clave privada de Alice (Kpriv-A), Bob puede asegurar:",
+        "options": [
+          "A: Que el mensaje realmente lo ha enviado Alice.",
+          "B: Que sólo él podrá ver el mensaje que le ha enviado Alice.",
+          "C: Que sólo él podrá ver el mensaje que le ha enviado Alice y que realmente viene de Alice."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "El uso práctico de cifrado de un mensaje m con RSA se limita a ... (indica la sentencia VERDADERA)",
+        "options": [
+          "A: Alice cifra el mensaje m para Bob usando su clave pública, solo Bob puede descifrarlo con la privada",
+          "B: Alice genera una clave de sesión simétrica (Ks), Alice cifra el m con Ks y Ks con la clave pública de Bob. Solo Bob puede descifrar Ks y por tanto, obtener m",
+          "C: Alice cifra el mensaje m para Bob usando una clave simétrica Ks que Bob le envía previamente protegida con la clave privada de Bob."
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Con respecto a Diffie-Hellman es CIERTO que:",
+        "options": [
+          "A: Se trata de un algoritmo de distribución de claves simétricas basado en criptografía asimétrica que autentica al emisor y el receptor.",
+          "B: Se trata de un algoritmo de distribución de claves simétricas basado en criptografía asimétrica que no autentica al emisor y el receptor, y por tanto es vulnerable al ataque man-in-the-middle",
+          "C: Se trata de un algoritmo de distribución de claves basado en criptografía simétrica que autentica al emisor y el receptor."
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Supongamos que Alice y Bob quiere intercambiar un mensaje M protegido con una clave k derivada con DH. Alice elige el número primo q y g como raíz primitiva de q. Es CIERTO que....",
+        "options": [
+          "A: Bob tiene que generar sus propios valores q' y g' para poder comunicarse con Alice",
+          "B: Bob debe recibir la clave pública de Alice Ya = g^Xa mod q para derivar k (g y q se pueden enviar en claro)",
+          "C: Alice envía M cifrado calculando c=M^Xb mod q"
+        ],
+        "correct": 1
+      }
+    ]
+  },
+  "ylsdxk": {
+    "id": "ylsdxk",
+    "name": "Tema 2 Web Parte II 2025 2026",
+    "block": "Tema 2",
+    "source": "YLSDXK_Tema_2_-_Web_-_Parte_II__2025-2026-questions.xlsx",
+    "questions": [
+      {
+        "q": "Una caché web actúa como (Indica la sentencia VERDADERA):",
+        "options": [
+          "A: Sólo como servidor para el cliente HTTP original",
+          "B: Sólo como cliente para el servidor HTTP original",
+          "C: Actúa como servidor para el cliente HTTP original y como cliente para el servidor HTTP original"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Respecto a los sistemas de Caché Web. Indica la sentencia VERDADERA",
+        "options": [
+          "A: Una caché Web reduce el número de peticiones HTTP que un servidor recibe.",
+          "B: Una caché Web no cachea contenido dinámico (p.ej. CGIs).",
+          "C: Ambas son verdaderas."
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Por lo general, una caché web está más próxima a:",
+        "options": [
+          "A: Los clientes web",
+          "B: Los servidores web",
+          "C: Se encuentra en un punto intermedio de la red"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "En HTTP, cuando se aplica un GET condicional. ¿Qué cabecera utiliza el servidor para indicar al cliente la fecha en la que se modificó el objeto devuelto?",
+        "options": [
+          "A: If-modified-since",
+          "B: Date",
+          "C: Last-modified"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Un cliente HTTP tiene un objeto almacenado con fecha 31/12/2019 15:30:00, y vuelve a pedir al servicio web ese objeto el día 1/1/2020, incluyendo la cabecera: if-modified-since: 31/12/2019 15:30:00 El servidor web tiene ese mismo objeto, pero con fecha: 31/12/2019 17:30:00. ¿Qué mensaje le devolverá el servidor HTTP al cliente?",
+        "options": [
+          "A: HTTP/1.1 200 OK y el objeto en el cuerpo",
+          "B: HTTP/1.1 403 Forbidden",
+          "C: HTTP/1.1 304 Not Modified"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Common Gateway Interface (CGI) es una interfaz que se aplica entre (indica la sentencia VERDADERA)",
+        "options": [
+          "A: Un servicio web (e.g. Apache) y una aplicación web (e.g. Facebook) ejecutándose en el servicio web.",
+          "B: Una servicio web (i.e. Apache) y una caché web.",
+          "C: Un navegador web (i.e. Firefox) y un servicio web (i.e. Apache)"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Según la imagen que se muestra. ¿Cómo obtiene una aplicación web los datos de una solicitud HTTP desde el servidor HTTP mediante CGI?",
+        "options": [
+          "A: Mediante la entrada estándar",
+          "B: Mediante la variable de entorno QUERY_STRING",
+          "C: A través de una base de datos compartida"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "En relación a HTTP/2 indica cuál de estas sentencias es VERDADERA",
+        "options": [
+          "A: HTTP/2 y HTTP/1.1 definen diferentes códigos de estado y métodos.",
+          "B: HTTP/2 permite mejorar las peticiones multi-objetos evitando que objetos grandes puedan bloquear a pequeños.",
+          "C: HTTP/1.1 es igual de eficiente que HTTP/2 gracias a las conexiones persistentes con pipeline."
+        ],
+        "correct": 1
+      }
+    ]
+  }
+}
