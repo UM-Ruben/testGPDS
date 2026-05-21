@@ -310,7 +310,7 @@
         // Congelamos las preguntas en un useRef que es INMUNE a re-renders
         let rawQuestions;
         if (id === 'errores') {
-          rawQuestions = JSON.parse(JSON.stringify(stats.failedQuestions || []));
+          rawQuestions = JSON.parse(JSON.stringify((stats.failedQuestions || []).filter(q => (q.subject || 'GPDS') === activeSubject)));
         } else {
           const t = allActiveTestData[id];
           rawQuestions = t ? JSON.parse(JSON.stringify(t.questions)) : null;
@@ -384,13 +384,14 @@
           const ok = answers[i] === q.correct;
           if (ok) score++;
           const wasFailed = failed.some(f => f.q === q.q);
+          const taggedQ = { ...q, subject: test.subject || activeSubject };
           if (ok) {
             if (wasFailed) {
               failed = failed.filter(f => f.q !== q.q);
-              if (!passed.some(p => p.q === q.q)) passed.push(q);
+              if (!passed.some(p => p.q === q.q)) passed.push(taggedQ);
             }
           } else {
-            if (!wasFailed) failed.push(q);
+            if (!wasFailed) failed.push(taggedQ);
             passed = passed.filter(p => p.q !== q.q);
           }
         });
@@ -402,7 +403,7 @@
           isCorrect: answers[i] === q.correct
         }));
         saveStats({
-          history: [{ testName: test.name, score, total: test.questions.length, date: new Date().toLocaleString(), details }, ...stats.history].slice(0, 50),
+          history: [{ testName: test.name, score, total: test.questions.length, subject: activeSubject, date: new Date().toLocaleString(), details }, ...stats.history].slice(0, 50),
           failedQuestions: failed,
           passedQuestions: passed
         });
@@ -422,10 +423,14 @@
           if (!answered) { blancos++; return; }
           if (ok) { correctas++; } else { incorrectas++; }
           const wasFailed = failed.some(f => f.q === q.q);
+          const taggedQ = { ...q, subject: test.subject || activeSubject };
           if (ok) {
-            if (wasFailed) { failed = failed.filter(f => f.q !== q.q); if (!passed.some(p => p.q === q.q)) passed.push(q); }
+            if (wasFailed) {
+              failed = failed.filter(f => f.q !== q.q);
+              if (!passed.some(p => p.q === q.q)) passed.push(taggedQ);
+            }
           } else {
-            if (!wasFailed) failed.push(q);
+            if (!wasFailed) failed.push(taggedQ);
             passed = passed.filter(p => p.q !== q.q);
           }
         });
@@ -467,30 +472,32 @@
         navigate('test');
       };
 
-      const deleteHistoryItem = (e, idx) => {
+      const deleteHistoryItem = (e, itemToDelete) => {
         e.stopPropagation();
         if (!confirm('¿Seguro que quieres eliminar este intento del historial?')) return;
-        const newHistory = [...stats.history];
-        newHistory.splice(idx, 1);
+        const newHistory = (stats.history || []).filter(h => h !== itemToDelete);
         saveStats({ ...stats, history: newHistory });
       };
 
       const clearFailed = (e) => {
         e.stopPropagation();
-        if (!confirm('¿Seguro que quieres vaciar todas las preguntas falladas?')) return;
-        saveStats({ ...stats, failedQuestions: [] });
+        const subjText = activeSubject === 'SSTT' ? 'SSTT' : 'GPDS';
+        if (!confirm(`¿Seguro que quieres vaciar todas las preguntas falladas de ${subjText}?`)) return;
+        const remaining = (stats.failedQuestions || []).filter(q => (q.subject || 'GPDS') !== activeSubject);
+        saveStats({ ...stats, failedQuestions: remaining });
       };
 
       const clearPassed = (e) => {
         e.stopPropagation();
-        if (!confirm('¿Seguro que quieres vaciar la carpeta de superadas?')) return;
-        saveStats({ ...stats, passedQuestions: [] });
+        const subjText = activeSubject === 'SSTT' ? 'SSTT' : 'GPDS';
+        if (!confirm(`¿Seguro que quieres vaciar la carpeta de superadas de ${subjText}?`)) return;
+        const remaining = (stats.passedQuestions || []).filter(q => (q.subject || 'GPDS') !== activeSubject);
+        saveStats({ ...stats, passedQuestions: remaining });
       };
 
-      const removePassedQuestion = (idx) => {
+      const removePassedQuestion = (qObj) => {
         if (!confirm('¿Eliminar esta pregunta de la carpeta?')) return;
-        const newPassed = [...stats.passedQuestions];
-        newPassed.splice(idx, 1);
+        const newPassed = (stats.passedQuestions || []).filter(p => p.q !== qObj.q);
         saveStats({ ...stats, passedQuestions: newPassed });
       };
 
@@ -510,6 +517,10 @@
 
       const sortedBlocks = buildSortedBlocks(activeTestData);
       const sortedBlocks2425 = buildSortedBlocks(activeSSTT2425);
+
+      const activeFailed = (stats.failedQuestions || []).filter(q => (q.subject || 'GPDS') === activeSubject);
+      const activePassed = (stats.passedQuestions || []).filter(q => (q.subject || 'GPDS') === activeSubject);
+      const activeHistory = (stats.history || []).filter(h => (h.subject || 'GPDS') === activeSubject);
 
       if (loading) return (
         <div className="flex items-center justify-center min-h-screen">
@@ -584,27 +595,27 @@
             </div>
           </header>
           <main className="max-w-5xl mx-auto py-8 px-4">
-            {(stats.failedQuestions.length > 0 || stats.passedQuestions.length > 0) && (
+            {(activeFailed.length > 0 || activePassed.length > 0) && (
               <div className="mb-10">
                 <h3 className="text-lg font-bold text-gray-800 mb-4">🎯 Repaso Inteligente</h3>
                 <div className="grid md:grid-cols-2 gap-4">
-                  {stats.failedQuestions.length > 0 && (
+                  {activeFailed.length > 0 && (
                     <div className="bg-red-50 border border-red-200 p-5 rounded-2xl relative">
                       <button onClick={clearFailed} className="absolute top-4 right-4 text-red-400 hover:text-red-600 transition-colors" title="Vaciar falladas">
                         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
                       </button>
                       <h4 className="font-bold text-red-800 mb-1 pr-8">⚠️ Preguntas Falladas</h4>
-                      <p className="text-sm text-red-600 mb-4">{stats.failedQuestions.length} pendientes por dominar</p>
+                      <p className="text-sm text-red-600 mb-4">{activeFailed.length} pendientes por dominar</p>
                       <button onClick={() => startTest('errores')} className="w-full py-2.5 bg-red-500 hover:bg-red-600 text-white rounded-xl font-bold transition-colors">Hacer Test de Errores</button>
                     </div>
                   )}
-                  {stats.passedQuestions.length > 0 && (
+                  {activePassed.length > 0 && (
                     <div className="bg-green-50 border border-green-200 p-5 rounded-2xl relative">
                       <button onClick={clearPassed} className="absolute top-4 right-4 text-green-500 hover:text-green-700 transition-colors" title="Vaciar superadas">
                         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
                       </button>
                       <h4 className="font-bold text-green-800 mb-1 pr-8">✅ Preguntas Superadas</h4>
-                      <p className="text-sm text-green-700 mb-4">{stats.passedQuestions.length} preguntas dominadas</p>
+                      <p className="text-sm text-green-700 mb-4">{activePassed.length} preguntas dominadas</p>
                       <button onClick={() => navigate('folder')} className="w-full py-2.5 bg-green-600 hover:bg-green-700 text-white rounded-xl font-bold transition-colors">Ver Carpeta</button>
                     </div>
                   )}
@@ -787,25 +798,25 @@
                 </>
               );
             })()}
-            {stats.history.length > 0 && (
+            {activeHistory.length > 0 && (
               <div className="mb-8">
                 <div className="flex justify-between items-center mb-4">
                   <h3 className="text-lg font-bold text-gray-800">📋 Tu Historial</h3>
                   <button onClick={() => navigate('history')} className="text-sm text-blue-600 font-semibold hover:underline">Ver todo →</button>
                 </div>
                 <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-                  {stats.history.slice(0, 5).map((item, idx) => {
+                  {activeHistory.slice(0, 5).map((item, idx) => {
                     const ok = item.score >= item.total / 2;
                     return (
                       <div key={idx} className="w-full flex items-center border-b border-gray-50 last:border-0 hover:bg-blue-50 transition-colors">
-                        <button onClick={() => { setSelectedHistoryItem(idx); navigate('history'); }} className="flex-1 flex justify-between items-center p-4 text-left">
+                        <button onClick={() => { setSelectedHistoryItem(item); navigate('history'); }} className="flex-1 flex justify-between items-center p-4 text-left">
                           <div><p className="font-semibold text-gray-800 text-sm">{item.testName}</p><p className="text-xs text-gray-400 mt-0.5">{item.date}</p></div>
                           <div className="flex items-center gap-3">
                             <span className={`px-3 py-1 rounded-full font-bold text-sm ${ok ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>{item.score}/{item.total}</span>
                             <span className="text-gray-400 text-xs">›</span>
                           </div>
                         </button>
-                        <button onClick={(e) => deleteHistoryItem(e, idx)} className="p-3 ml-2 mr-2 text-red-500 bg-red-50 rounded-xl hover:text-white hover:bg-red-600 transition-colors" title="Eliminar del historial">
+                        <button onClick={(e) => deleteHistoryItem(e, item)} className="p-3 ml-2 mr-2 text-red-500 bg-red-50 rounded-xl hover:text-white hover:bg-red-600 transition-colors" title="Eliminar del historial">
                           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
                         </button>
                       </div>
@@ -831,9 +842,9 @@
             <h2 className="text-2xl font-bold mb-2">✅ Carpeta de Superados</h2>
             <p className="text-gray-500 mb-6 text-sm">Preguntas que fallaste pero luego superaste en el test de errores.</p>
             <div className="space-y-4">
-              {stats.passedQuestions.map((q, i) => (
+              {activePassed.map((q, i) => (
                 <div key={i} className="bg-white p-5 rounded-xl border border-gray-200 shadow-sm relative">
-                  <button onClick={() => removePassedQuestion(i)} className="absolute top-4 right-4 text-gray-300 hover:text-red-500 transition-colors" title="Eliminar pregunta">
+                  <button onClick={() => removePassedQuestion(q)} className="absolute top-4 right-4 text-gray-300 hover:text-red-500 transition-colors" title="Eliminar pregunta">
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
                   </button>
                   <h4 className="font-semibold text-gray-800 mb-3 pr-8">{i + 1}. {q.q}</h4>
@@ -852,7 +863,7 @@
       if (currentView === 'history') {
         // Si hay un item seleccionado, mostrar su detalle
         if (selectedHistoryItem !== null) {
-          const item = stats.history[selectedHistoryItem];
+          const item = selectedHistoryItem;
           return (
             <div className="min-h-screen bg-gray-50">
               <header className="bg-white border-b py-4 px-6 sticky top-0 z-10 shadow-sm">
@@ -908,16 +919,16 @@
             <main className="max-w-4xl mx-auto py-8 px-4">
               <h2 className="text-2xl font-bold mb-2">📋 Historial Completo</h2>
               <p className="text-gray-500 mb-6 text-sm">Pulsa en cualquier intento para ver el detalle de preguntas.</p>
-              {stats.history.length === 0 ? (
-                <p className="text-gray-400 text-center py-16">Aún no has realizado ningún test.</p>
+              {activeHistory.length === 0 ? (
+                <p className="text-gray-400 text-center py-16">Aún no has realizado ningún test de esta asignatura.</p>
               ) : (
                 <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-                  {stats.history.map((item, idx) => {
+                  {activeHistory.map((item, idx) => {
                     const pct = Math.round(item.score / item.total * 100);
                     const ok = pct >= 50;
                     return (
                       <div key={idx} className="w-full flex items-center border-b border-gray-50 last:border-0 hover:bg-blue-50 transition-colors">
-                        <button onClick={() => setSelectedHistoryItem(idx)} className="flex-1 flex justify-between items-center p-4 text-left">
+                        <button onClick={() => setSelectedHistoryItem(item)} className="flex-1 flex justify-between items-center p-4 text-left">
                           <div>
                             <p className="font-semibold text-gray-800 text-sm">{item.testName}</p>
                             <p className="text-xs text-gray-400 mt-0.5">{item.date}</p>
@@ -930,7 +941,7 @@
                             <span className="text-gray-400 text-xs">›</span>
                           </div>
                         </button>
-                        <button onClick={(e) => deleteHistoryItem(e, idx)} className="p-3 ml-2 mr-2 text-red-500 bg-red-50 rounded-xl hover:text-white hover:bg-red-600 transition-colors" title="Eliminar del historial">
+                        <button onClick={(e) => deleteHistoryItem(e, item)} className="p-3 ml-2 mr-2 text-red-500 bg-red-50 rounded-xl hover:text-white hover:bg-red-600 transition-colors" title="Eliminar del historial">
                           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
                         </button>
                       </div>
