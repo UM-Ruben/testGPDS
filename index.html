@@ -1,11 +1,27 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="transition-colors duration-300">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1.0" />
   <title>TestApp GPDS &amp; SSTT</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            display: ['Outfit', 'sans-serif'],
+          },
+          animation: {
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          }
+        }
+      }
+    }
+  </script>
   <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
   <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
@@ -18,9 +34,22 @@
   <style>
     body {
       font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    body.light {
+      background-color: #f8fafc;
       background-image: 
-        radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.04) 0px, transparent 50%),
+        radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.04) 0px, transparent 50%),
         radial-gradient(at 100% 0%, rgba(16, 185, 129, 0.04) 0px, transparent 50%);
+      background-attachment: fixed;
+    }
+
+    body.dark {
+      background-color: #0b0f19;
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.08) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(16, 185, 129, 0.08) 0px, transparent 50%);
       background-attachment: fixed;
     }
 
@@ -29,39 +58,46 @@
       letter-spacing: -0.02em;
     }
 
-    @keyframes spin {
-      to {
-        transform: rotate(360deg);
-      }
+    @keyframes rotateOrb1 {
+      0% { transform: translate(0px, 0px) scale(1); }
+      33% { transform: translate(30px, -50px) scale(1.1); }
+      66% { transform: translate(-20px, 20px) scale(0.95); }
+      100% { transform: translate(0px, 0px) scale(1); }
+    }
+    @keyframes rotateOrb2 {
+      0% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(-40px, 40px) scale(1.05); }
+      100% { transform: translate(0px, 0px) scale(1); }
+    }
+    .orb-indigo {
+      animation: rotateOrb1 18s infinite ease-in-out;
+    }
+    .orb-emerald {
+      animation: rotateOrb2 15s infinite ease-in-out;
     }
 
-    .animate-spin {
-      animation: spin 1s linear infinite;
-    }
-
-    /* Modern high-end effects */
     .premium-card {
       transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
     
     .premium-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.05), 0 8px 10px -6px rgb(0 0 0 / 0.05);
+      transform: translateY(-5px);
     }
 
-    .glassmorphism {
-      background: rgba(255, 255, 255, 0.7);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+    .glassmorphism-light {
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.4);
     }
 
     .glassmorphism-dark {
-      background: rgba(15, 23, 42, 0.3);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    /* Subtle entry slide animation */
     @keyframes slideUp {
       from {
         opacity: 0;
@@ -76,16 +112,35 @@
     .animate-slide-up {
       animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
+
+    /* Custom elegant scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .light ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.3);
+      border-radius: 99px;
+    }
+    .dark ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.15);
+      border-radius: 99px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.5);
+    }
   </style>
 </head>
 
-<body class="bg-gray-50">
+<body class="light text-slate-800 antialiased min-h-screen">
   <div id="root"></div>
+
   <script type="text/babel">
     const { useState, useEffect, useRef } = React;
 
-    // ⚠️ REEMPLAZA ESTO con tu configuración real de Firebase
-    // Ve a https://console.firebase.google.com → tu proyecto → Configuración → Web app
     const firebaseConfig = {
       apiKey: "AIzaSyCgigWbQxX5vkxxgffXBPsYeHuaXFp1qUo",
       authDomain: "testgpds.firebaseapp.com",
@@ -101,7 +156,6 @@
       const fbApp = firebase.initializeApp(firebaseConfig);
       auth = firebase.auth();
       db = firebase.firestore();
-      // Habilitar caché offline de Firestore para mayor robustez
       db.enablePersistence({ synchronizeTabs: true }).catch(e => console.warn('Persistence:', e.code));
     } catch (e) { console.warn('Firebase no disponible, usando almacenamiento local', e); }
 
@@ -113,6 +167,23 @@
       const [test2025, setTest2025] = useState([]);
       const [loading, setLoading] = useState(true);
       const [currentUser, setCurrentUser] = useState(() => localStorage.getItem('gpds_currentUser') || sessionStorage.getItem('gpds_currentUser') || null);
+
+      // Light/Dark mode state
+      const [isDarkMode, setIsDarkMode] = useState(() => {
+        const stored = localStorage.getItem('gpds_darkMode');
+        if (stored !== null) return stored === 'true';
+        return window.matchMedia('(prefers-color-scheme: dark)').matches;
+      });
+
+      // Filter & Search states for dashboard
+      const [searchQuery, setSearchQuery] = useState('');
+      const [selectedBlock, setSelectedBlock] = useState('Todos');
+
+      // Results view detailed filter state (All, Correct, Incorrect, Blank)
+      const [resultFilter, setResultFilter] = useState('All');
+
+      // Collapsed index tracker for history items
+      const [expandedHistoryIdx, setExpandedHistoryIdx] = useState(null);
 
       const [currentView, setCurrentView] = useState(() => {
         const hash = window.location.hash.replace('#/', '');
@@ -129,17 +200,26 @@
       const [stats, setStats] = useState({ history: [], failedQuestions: [], passedQuestions: [] });
       const [statsLoaded, setStatsLoaded] = useState(false);
       const [selectedHistoryItem, setSelectedHistoryItem] = useState(null);
-      // useRef para el test congelado: inmune a re-renders, no se pierde NUNCA
+      
       const frozenTestRef = useRef(null);
-      // Flag para saber si hay un test en curso y pausar actualizaciones de Firebase
       const testInProgressRef = useRef(false);
-      // Trigger para forzar re-render cuando se congela el test (useRef no causa re-render solo)
       const [testVersion, setTestVersion] = useState(0);
       const isExamRef = useRef(false);
       const [isExam, setIsExam] = useState(false);
 
-      // Efecto para sincronizar la URL con la vista actual
-      // NOTA: no depende de currentUser para evitar bucles al hacer logout
+      // Handle Theme side effect
+      useEffect(() => {
+        localStorage.setItem('gpds_darkMode', isDarkMode);
+        if (isDarkMode) {
+          document.documentElement.classList.add('dark');
+          document.body.className = 'dark text-slate-100';
+        } else {
+          document.documentElement.classList.remove('dark');
+          document.body.className = 'light text-slate-800';
+        }
+      }, [isDarkMode]);
+
+      // Sincronizar URL hash
       useEffect(() => {
         const handleHashChange = () => {
           const hash = window.location.hash.replace('#/', '');
@@ -154,40 +234,40 @@
           window.location.hash = stored ? '/dashboard' : '/login';
         }
         return () => window.removeEventListener('hashchange', handleHashChange);
-      }, []); // Solo se ejecuta una vez al montar
+      }, []);
 
-      // Función para navegar y actualizar URL
       const navigate = (view) => {
         window.location.hash = `/${view}`;
         setCurrentView(view);
       };
 
       useEffect(() => {
-        // Cargamos los tres JSON en paralelo
+        // Cargamos los cuatro JSON en paralelo para solucionar el bug del Banco 2025 de GPDS
         Promise.all([
           fetch('data/tests.json').then(r => r.json()).catch(() => ({})),
           fetch('data/tests_sstt.json').then(r => r.json()).catch(() => ({})),
-          fetch('data/test_sstt_2024-25.json').then(r => r.json()).catch(() => ({}))
-        ]).then(([gpds, sstt, sstt2425]) => {
+          fetch('data/test_sstt_2024-25.json').then(r => r.json()).catch(() => ({})),
+          fetch('data/test_2025.json').then(r => r.json()).catch(() => ([]))
+        ]).then(([gpds, sstt, sstt2425, gpds2025]) => {
           setTestData(gpds);
           setTestDataSSTT(sstt);
           setTestDataSSTT2425(sstt2425);
+          setTest2025(gpds2025);
           setLoading(false);
         });
       }, []);
 
-      // Dataset activo segun asignatura (año actual para lookup simple)
       const activeTestData = activeSubject === 'SSTT' ? testDataSSTT : testData;
-      // Para SSTT: datos del año anterior
       const activeSSTT2425 = activeSubject === 'SSTT' ? testDataSSTT2425 : {};
-      // Lookup combinado: busca en ambos años de SSTT (necesario para startTest y startExam)
+      
       const allActiveTestData = activeSubject === 'SSTT'
         ? { ...testDataSSTT, ...testDataSSTT2425 }
         : testData;
 
-      // Cambia de asignatura y persiste la elección
       const switchSubject = (subj) => {
         setActiveSubject(subj);
+        setSelectedBlock('Todos'); // Reset filter
+        setSearchQuery('');
         localStorage.setItem('gpds_subject', subj);
       };
 
@@ -206,24 +286,20 @@
             const data = snap.data();
             setStats(data);
             if (currentUser !== 'Invitado') {
-              try { localStorage.setItem('gpds_stats_' + currentUser, JSON.stringify(data)); } catch (e) { }
+              try { localStorage.setItem('gpds_stats_' + currentUser, JSON.stringify(data)); } catch (e) {}
             }
           } else {
-            // El doc NO existe en Firebase. En lugar de borrar datos locales,
-            // intentamos subir lo que tengamos en localStorage para crear el doc.
             if (currentUser !== 'Invitado') {
               try {
                 const local = localStorage.getItem('gpds_stats_' + currentUser);
                 if (local) {
                   const parsed = JSON.parse(local);
-                  // Tenemos datos locales: restaurarlos y subirlos a Firebase
                   setStats(parsed);
                   ref.set(parsed).catch(console.error);
-                  return; // No borrar nada
+                  return;
                 }
-              } catch (e) { }
+              } catch (e) {}
             }
-            // Solo si realmente no hay datos en ningún sitio, inicializar vacío
             setStats({ history: [], failedQuestions: [], passedQuestions: [] });
           }
           setStatsLoaded(true);
@@ -233,18 +309,16 @@
             try {
               const local = localStorage.getItem('gpds_stats_' + currentUser);
               if (local) setStats(JSON.parse(local));
-            } catch (e) { }
+            } catch (e) {}
           }
         });
       }, [fbUser, currentUser]);
 
       const saveStats = (updated) => {
         setStats(updated);
-        // Backup local por usuario: siempre disponible, incluso si Firebase falla
         if (currentUser && currentUser !== 'Invitado') {
-          try { localStorage.setItem('gpds_stats_' + currentUser, JSON.stringify(updated)); } catch (e) { }
+          try { localStorage.setItem('gpds_stats_' + currentUser, JSON.stringify(updated)); } catch (e) {}
         }
-        // Escritura a Firebase (async)
         if (db && fbUser && currentUser && currentUser !== 'Invitado') {
           db.collection('app_profiles').doc(currentUser).set(updated).catch(console.error);
         }
@@ -259,11 +333,10 @@
         } else {
           localStorage.setItem('gpds_currentUser', u);
           sessionStorage.removeItem('gpds_currentUser');
-          // Restaurar stats del backup local INMEDIATAMENTE (Firebase es async y puede tardar)
           try {
             const local = localStorage.getItem('gpds_stats_' + u);
             if (local) setStats(JSON.parse(local));
-          } catch (e) { }
+          } catch (e) {}
         }
         setCurrentUser(u);
         navigate('dashboard');
@@ -273,8 +346,6 @@
         localStorage.removeItem('gpds_currentUser');
         sessionStorage.removeItem('gpds_currentUser');
         sessionStorage.removeItem('gpds_activeTestId');
-        // NO borramos localStorage de stats del usuario: gpds_stats_Rubén etc.
-        // Así cuando vuelvan a loguearse, sus datos siguen ahí
         testInProgressRef.current = false;
         isExamRef.current = false;
         setIsExam(false);
@@ -284,12 +355,13 @@
         setStatsLoaded(false);
         setActiveTestId(null);
         setSelectedHistoryItem(null);
+        setSearchQuery('');
+        setSelectedBlock('Todos');
         setCurrentView('login');
         window.location.hash = '/login';
         setCurrentUser(null);
       };
 
-      // Fisher-Yates shuffle: devuelve una copia aleatoria del array
       const shuffle = (arr) => {
         const a = [...arr];
         for (let i = a.length - 1; i > 0; i--) {
@@ -299,7 +371,6 @@
         return a;
       };
 
-      // Randomiza las opciones de una pregunta y actualiza el índice `correct`
       const shuffleOptions = (q) => {
         const correctText = q.options[q.correct];
         const shuffledOptions = shuffle(q.options);
@@ -307,7 +378,6 @@
       };
 
       const startTest = (id) => {
-        // Congelamos las preguntas en un useRef que es INMUNE a re-renders
         let rawQuestions;
         if (id === 'errores') {
           rawQuestions = JSON.parse(JSON.stringify((stats.failedQuestions || []).filter(q => (q.subject || 'GPDS') === activeSubject)));
@@ -316,7 +386,6 @@
           rawQuestions = t ? JSON.parse(JSON.stringify(t.questions)) : null;
         }
         if (!rawQuestions || !rawQuestions.length) return;
-        // Randomizar: orden de preguntas + orden de opciones
         const randomizedQuestions = shuffle(rawQuestions).map(shuffleOptions);
         const testName = id === 'errores' ? 'Test de Errores' : (allActiveTestData[id]?.name || id);
         const testSnapshot = { id: id === 'errores' ? 'err' : (allActiveTestData[id]?.id || id), name: testName, questions: randomizedQuestions };
@@ -342,7 +411,6 @@
           test2025.forEach(q => allQ.push(JSON.parse(JSON.stringify(q))));
         }
         if (!allQ.length) return;
-        // Sin límite: todas las preguntas del conjunto seleccionado
         const selected = shuffle(allQ).map(shuffleOptions);
         const testSnapshot = { id: 'exam', name: `${label} (${selected.length} preguntas)`, questions: selected, isExam: true, subject: activeSubject };
         sessionStorage.setItem('gpds_activeTestId', 'exam');
@@ -361,7 +429,7 @@
       const startExam2025 = () => {
         if (!test2025.length) return;
         const allQ = shuffle(JSON.parse(JSON.stringify(test2025))).map(shuffleOptions);
-        const testSnapshot = { id: 'exam2025', name: `Examen 2025 (${allQ.length} preguntas)`, questions: allQ, isExam: true };
+        const testSnapshot = { id: 'exam2025', name: `Examen Oficial 2025 (${allQ.length} preguntas)`, questions: allQ, isExam: true, subject: 'GPDS' };
         sessionStorage.setItem('gpds_activeTestId', 'exam2025');
         sessionStorage.setItem('gpds_frozenTest', JSON.stringify(testSnapshot));
         setActiveTestId('exam2025');
@@ -395,7 +463,6 @@
             passed = passed.filter(p => p.q !== q.q);
           }
         });
-        // Guardamos el detalle de cada pregunta para poder verlo en el historial
         const details = test.questions.map((q, i) => ({
           q: q.q,
           userAnswer: answers[i] !== undefined ? q.options[answers[i]] : null,
@@ -407,8 +474,8 @@
           failedQuestions: failed,
           passedQuestions: passed
         });
-        // Test terminó: permitir actualizaciones de Firebase de nuevo
         testInProgressRef.current = false;
+        setResultFilter('All'); // Reset filter
         navigate('results');
       };
 
@@ -452,6 +519,7 @@
         testInProgressRef.current = false;
         isExamRef.current = false;
         setIsExam(false);
+        setResultFilter('All'); // Reset filter
         navigate('results');
       };
 
@@ -460,7 +528,7 @@
         const toReview = test.questions.filter((q, i) => answers[i] === undefined || answers[i] !== q.correct);
         if (!toReview.length) { alert('¡No hay preguntas para repasar, lo has hecho perfecto!'); return; }
         const reviewQ = shuffle(toReview.map(shuffleOptions));
-        const testSnapshot = { id: 'exam_review', name: `Repaso del Examen (${reviewQ.length} preguntas)`, questions: reviewQ };
+        const testSnapshot = { id: 'exam_review', name: `Repaso de Errores - ${test.name}`, questions: reviewQ, subject: activeSubject };
         sessionStorage.setItem('gpds_activeTestId', 'exam_review');
         sessionStorage.setItem('gpds_frozenTest', JSON.stringify(testSnapshot));
         setActiveTestId('exam_review');
@@ -501,9 +569,30 @@
         saveStats({ ...stats, passedQuestions: newPassed });
       };
 
-      // -- Helper: agrupa y ordena un dataset de tests por bloque --
+      const activeFailed = (stats.failedQuestions || []).filter(q => (q.subject || 'GPDS') === activeSubject);
+      const activePassed = (stats.passedQuestions || []).filter(q => (q.subject || 'GPDS') === activeSubject);
+      const activeHistory = (stats.history || []).filter(h => (h.subject || 'GPDS') === activeSubject);
+
+      // Unique Dynamic Blocks logic
+      const getUniqueBlocks = (dataset) => {
+        const blocks = ['Todos', ...new Set(Object.values(dataset).map(t => t.block || 'Otros'))];
+        return blocks.sort();
+      };
+      
+      const currentBlocks = getUniqueBlocks(activeSubject === 'SSTT' ? { ...testDataSSTT, ...testDataSSTT2425 } : testData);
+
+      // Filtering calculations
+      const getFilteredTestEntries = (dataset) => {
+        return Object.entries(dataset).filter(([key, test]) => {
+          const matchesSearch = test.name.toLowerCase().includes(searchQuery.toLowerCase()) || test.id.toLowerCase().includes(searchQuery.toLowerCase());
+          const matchesBlock = selectedBlock === 'Todos' || (test.block || 'Otros') === selectedBlock;
+          return matchesSearch && matchesBlock;
+        });
+      };
+
       const buildSortedBlocks = (dataset) => {
-        const grp = Object.entries(dataset).reduce((acc, [k, t]) => {
+        const filtered = getFilteredTestEntries(dataset);
+        const grp = filtered.reduce((acc, [k, t]) => {
           const b = t.block || 'Otros';
           if (!acc[b]) acc[b] = [];
           acc[b].push([k, t]);
@@ -518,432 +607,899 @@
       const sortedBlocks = buildSortedBlocks(activeTestData);
       const sortedBlocks2425 = buildSortedBlocks(activeSSTT2425);
 
-      const activeFailed = (stats.failedQuestions || []).filter(q => (q.subject || 'GPDS') === activeSubject);
-      const activePassed = (stats.passedQuestions || []).filter(q => (q.subject || 'GPDS') === activeSubject);
-      const activeHistory = (stats.history || []).filter(h => (h.subject || 'GPDS') === activeSubject);
-
       if (loading) return (
-        <div className="flex items-center justify-center min-h-screen">
+        <div className={`flex items-center justify-center min-h-screen ${isDarkMode ? 'bg-[#0b0f19] text-white' : 'bg-slate-50 text-slate-800'}`}>
           <div className="text-center">
-            <div className="w-16 h-16 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-            <p className="text-gray-500 font-medium">Cargando cuestionarios...</p>
+            <div className="w-16 h-16 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin mx-auto mb-5 shadow-lg"></div>
+            <h2 className="text-xl font-bold tracking-tight">Preparando tu entorno de estudio...</h2>
+            <p className={`text-sm mt-1 ${isDarkMode ? 'text-slate-400' : 'text-slate-500'}`}>Cargando cuestionarios interactivos</p>
           </div>
         </div>
       );
 
-      // LOGIN
+      // Theme toggle component inside layouts
+      const ThemeToggle = () => (
+        <button 
+          onClick={() => setIsDarkMode(!isDarkMode)} 
+          className={`p-2.5 rounded-xl border transition-all duration-300 ${
+            isDarkMode 
+              ? 'bg-slate-800/80 border-slate-700 text-yellow-400 hover:text-yellow-300 hover:scale-105 shadow-inner' 
+              : 'bg-white border-slate-200 text-slate-500 hover:text-slate-800 hover:scale-105 shadow-sm'
+          }`}
+          title={isDarkMode ? "Cambiar a Modo Claro" : "Cambiar a Modo Oscuro"}
+        >
+          {isDarkMode ? (
+            <svg className="w-5 h-5 animate-pulse-slow" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+            </svg>
+          ) : (
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          )}
+        </button>
+      );
+
+      // SVG dynamic icons mapper for subjects & tests
+      const getCardIcon = (blockName) => {
+        const lower = (blockName || '').toLowerCase();
+        if (lower.includes('bloque 1') || lower.includes('introducción')) {
+          return (
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          );
+        }
+        if (lower.includes('bloque 2') || lower.includes('procesos') || lower.includes('desarrollo')) {
+          return (
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+            </svg>
+          );
+        }
+        return (
+          <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+          </svg>
+        );
+      };
+
+      // ── VIEW: LOGIN ──
       if (currentView === 'login') return (
-        <div className="flex items-center justify-center min-h-screen relative overflow-hidden bg-slate-950 text-slate-100">
-          {/* Decorative premium gradient orbs */}
-          <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-indigo-600/20 rounded-full blur-[120px]"></div>
-          <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-emerald-600/20 rounded-full blur-[120px]"></div>
+        <div className="flex items-center justify-center min-h-screen relative overflow-hidden text-slate-100 bg-[#070a13]">
+          {/* Animated Premium Background Glowing Orbs */}
+          <div className="absolute top-[-20%] left-[-20%] w-[60%] h-[60%] rounded-full blur-[140px] bg-indigo-600/20 orb-indigo pointer-events-none"></div>
+          <div className="absolute bottom-[-20%] right-[-20%] w-[60%] h-[60%] rounded-full blur-[140px] bg-emerald-600/20 orb-emerald pointer-events-none"></div>
           
-          <div className="glassmorphism-dark p-8 md:p-12 rounded-3xl border border-white/10 shadow-2xl max-w-md w-full mx-4 text-center animate-slide-up relative z-10">
-            <div className="w-20 h-20 bg-indigo-500/10 border border-indigo-500/20 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-inner">
-              <svg className="w-10 h-10 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-              </svg>
+          <div className="glassmorphism-dark p-10 md:p-14 rounded-[32px] max-w-md w-full mx-4 shadow-2xl animate-slide-up relative z-10 border-white/10">
+            <div className="flex justify-center mb-2">
+              <span className="text-xs uppercase tracking-widest font-extrabold px-3 py-1 bg-indigo-500/10 border border-indigo-500/25 rounded-full text-indigo-400">
+                GPDS & SSTT
+              </span>
             </div>
             
-            <h1 className="text-4xl font-extrabold text-white mb-2 tracking-tight">
-              Test<span className="text-indigo-400">App</span>
+            <h1 className="text-4xl md:text-5xl font-black text-center text-white mb-2 tracking-tight">
+              Test<span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-emerald-400">App</span>
             </h1>
-            <p className="text-slate-400 text-sm mb-8 font-medium">Selecciona tu perfil de estudiante</p>
+            <p className="text-slate-400 text-center text-sm mb-10 font-medium leading-relaxed">
+              Selecciona tu perfil para cargar estadísticas y sincronizar en tiempo real.
+            </p>
             
-            <div className="space-y-3.5">
+            <div className="space-y-4">
               {[
-                { name: 'Rubén', icon: '👨‍💻', color: 'from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 shadow-blue-500/10' },
-                { name: 'Aarón', icon: '🚀', color: 'from-purple-500 to-violet-600 hover:from-purple-600 hover:to-violet-700 shadow-purple-500/10' },
-                { name: 'Invitado', icon: '👤', color: 'from-slate-600 to-slate-700 hover:from-slate-700 hover:to-slate-800 shadow-slate-600/10' }
+                { name: 'Rubén', icon: '👨‍💻', desc: 'Desarrollador Principal', gradient: 'from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 shadow-blue-500/15' },
+                { name: 'Aarón', icon: '🚀', desc: 'Estudiante Investigador', gradient: 'from-purple-500 to-violet-600 hover:from-purple-600 hover:to-violet-700 shadow-purple-500/15' },
+                { name: 'Invitado', icon: '👤', desc: 'Sesión rápida sin guardar', gradient: 'from-slate-700 to-slate-800 hover:from-slate-800 hover:to-slate-900 shadow-slate-700/15' }
               ].map(u => (
-                <button key={u.name} onClick={() => login(u.name)}
-                  className={`w-full py-3.5 px-5 bg-gradient-to-r ${u.color} text-white rounded-xl font-bold transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5 transform flex items-center justify-between`}>
-                  <span className="flex items-center gap-3">
-                    <span className="text-lg">{u.icon}</span>
-                    <span>{u.name}</span>
+                <button 
+                  key={u.name} 
+                  onClick={() => login(u.name)}
+                  className={`w-full p-4 bg-gradient-to-r ${u.gradient} text-white rounded-2xl font-bold transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-1 transform flex items-center justify-between text-left border border-white/10`}
+                >
+                  <span className="flex items-center gap-4">
+                    <span className="text-3xl p-2 bg-white/10 rounded-xl">{u.icon}</span>
+                    <span>
+                      <span className="block text-base font-extrabold text-white">{u.name}</span>
+                      <span className="block text-[11px] font-medium text-white/75">{u.desc}</span>
+                    </span>
                   </span>
-                  <span className="opacity-60 text-xs">Ingresar →</span>
+                  <span className="bg-white/15 px-3 py-1.5 rounded-lg text-xs font-extrabold hover:bg-white/20 transition-all flex items-center gap-1">
+                    Acceder <span className="text-xs">→</span>
+                  </span>
                 </button>
               ))}
             </div>
             
-            <p className="text-xs text-slate-500 mt-8 font-medium">Tu progreso y estadísticas se sincronizan en la nube</p>
+            <div className="text-center mt-10">
+              <span className="text-[11px] text-slate-500 font-semibold tracking-wider uppercase block">
+                Plataforma Universitaria Inteligente
+              </span>
+            </div>
           </div>
         </div>
       );
 
-      // DASHBOARD
-      // Guardia: si currentUser es null (e.g. justo después del logout), no renderizar
-      if (currentView === 'dashboard' && !currentUser) return null;
-      // Colores de acento por asignatura
-      const subjectColor = activeSubject === 'SSTT'
-        ? { bg: 'bg-emerald-600', hover: 'hover:bg-emerald-700', light: 'bg-emerald-50', border: 'border-emerald-200', text: 'text-emerald-700', badge: 'bg-emerald-100 text-emerald-700', ring: 'ring-emerald-300', grad: 'from-emerald-600 to-teal-700' }
-        : { bg: 'bg-blue-600', hover: 'hover:bg-blue-700', light: 'bg-blue-50', border: 'border-blue-200', text: 'text-blue-700', badge: 'bg-blue-100 text-blue-700', ring: 'ring-blue-300', grad: 'from-indigo-600 to-purple-700' };
+      // Guard checking for login state on rest of views
+      if (!currentUser) return null;
 
-      if (currentView === 'dashboard') return (
-        <div className="min-h-screen bg-[#fafbfc]">
-          <header className="glassmorphism border-b border-gray-200/50 py-4 px-6 sticky top-0 z-10 shadow-[0_1px_3px_0_rgba(0,0,0,0.02)]">
-            <div className="max-w-5xl mx-auto flex justify-between items-center">
-              <span className="font-black text-2xl text-gray-800 tracking-tight">Test<span className={activeSubject === 'SSTT' ? 'text-emerald-600' : 'text-blue-600'}>App</span></span>
-              <div className="flex items-center gap-4">
-                <div className="flex items-center gap-2.5 bg-white/80 backdrop-blur-sm px-3.5 py-1.5 rounded-xl border border-gray-200/40 shadow-[0_1px_2px_0_rgba(0,0,0,0.02)]">
-                  <div className={`w-7 h-7 ${activeSubject === 'SSTT' ? 'bg-emerald-100 text-emerald-700' : 'bg-blue-100 text-blue-700'} rounded-full flex items-center justify-center font-bold text-sm shadow-sm`}>{currentUser ? currentUser[0] : ''}</div>
-                  <span className="text-sm font-bold text-gray-700 hidden sm:block">{currentUser}</span>
-                </div>
-                <button onClick={logout} className="px-3.5 py-1.5 bg-red-50 hover:bg-red-100 text-red-600 rounded-xl text-sm font-bold transition-all border border-red-100">Salir</button>
-              </div>
-            </div>
-          </header>
-          <main className="max-w-5xl mx-auto py-8 px-4">
-            {(activeFailed.length > 0 || activePassed.length > 0) && (
-              <div className="mb-10">
-                <h3 className="text-lg font-bold text-gray-800 mb-4">🎯 Repaso Inteligente</h3>
-                <div className="grid md:grid-cols-2 gap-4">
-                  {activeFailed.length > 0 && (
-                    <div className="bg-red-50 border border-red-200 p-5 rounded-2xl relative">
-                      <button onClick={clearFailed} className="absolute top-4 right-4 text-red-400 hover:text-red-600 transition-colors" title="Vaciar falladas">
-                        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
-                      </button>
-                      <h4 className="font-bold text-red-800 mb-1 pr-8">⚠️ Preguntas Falladas</h4>
-                      <p className="text-sm text-red-600 mb-4">{activeFailed.length} pendientes por dominar</p>
-                      <button onClick={() => startTest('errores')} className="w-full py-2.5 bg-red-500 hover:bg-red-600 text-white rounded-xl font-bold transition-colors">Hacer Test de Errores</button>
-                    </div>
-                  )}
-                  {activePassed.length > 0 && (
-                    <div className="bg-green-50 border border-green-200 p-5 rounded-2xl relative">
-                      <button onClick={clearPassed} className="absolute top-4 right-4 text-green-500 hover:text-green-700 transition-colors" title="Vaciar superadas">
-                        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
-                      </button>
-                      <h4 className="font-bold text-green-800 mb-1 pr-8">✅ Preguntas Superadas</h4>
-                      <p className="text-sm text-green-700 mb-4">{activePassed.length} preguntas dominadas</p>
-                      <button onClick={() => navigate('folder')} className="w-full py-2.5 bg-green-600 hover:bg-green-700 text-white rounded-xl font-bold transition-colors">Ver Carpeta</button>
-                    </div>
-                  )}
-                </div>
-              </div>
-            )}
-            {/* ── Selector de asignatura ── */}
-            <div className="mb-8">
-              <div className="inline-flex bg-gray-200/60 backdrop-blur-sm rounded-2xl p-1.5 gap-1.5 border border-gray-300/20">
-                {['GPDS', 'SSTT'].map(subj => (
-                  <button key={subj} onClick={() => switchSubject(subj)}
-                    className={`px-8 py-2.5 rounded-xl font-bold text-sm transition-all duration-300 ${
-                      activeSubject === subj
-                        ? (subj === 'SSTT' ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20' : 'bg-blue-600 text-white shadow-md shadow-blue-600/20')
-                        : 'text-gray-500 hover:text-gray-800 hover:bg-gray-200/40'
-                    }`}>
-                    {subj === 'GPDS' ? '🎓 GPDS' : '🌐 SSTT'}
-                  </button>
-                ))}
-              </div>
-              <p className="text-xs text-gray-400 mt-2.5 ml-1 font-medium">
-                {activeSubject === 'GPDS'
-                  ? '🎓 Gestión y Planificación de Proyectos de Desarrollo de Software'
-                  : '🌐 Servicios y Sistemas Telemáticos'}
-              </p>
-            </div>
+      // Colores de acento dinámicos por asignatura
+      const subjectTheme = activeSubject === 'SSTT'
+        ? { 
+            bg: 'bg-emerald-600', 
+            hover: 'hover:bg-emerald-700', 
+            light: 'bg-emerald-50 dark:bg-emerald-950/40', 
+            border: 'border-emerald-200 dark:border-emerald-900/40', 
+            text: 'text-emerald-600 dark:text-emerald-400', 
+            badge: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300', 
+            grad: 'from-emerald-500 to-teal-600',
+            glow: 'hover-shadow-sstt'
+          }
+        : { 
+            bg: 'bg-indigo-600', 
+            hover: 'hover:bg-indigo-700', 
+            light: 'bg-indigo-50 dark:bg-indigo-950/40', 
+            border: 'border-indigo-200 dark:border-indigo-900/40', 
+            text: 'text-indigo-600 dark:text-indigo-400', 
+            badge: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300', 
+            grad: 'from-indigo-500 to-purple-600',
+            glow: 'hover-shadow-gpds'
+          };
 
-            {/* ── Examen(es) ── */}
-            {activeSubject === 'SSTT' ? (
-              // SSTT: 3 tarjetas de examen
-              <div className="mb-10 grid md:grid-cols-3 gap-4">
-                {/* 2025-26 */}
-                <div className="bg-gradient-to-br from-emerald-600 to-teal-700 rounded-2xl p-5 text-white shadow-lg flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center gap-2 mb-2">
-                      <div className="w-8 h-8 bg-white/20 rounded-lg flex items-center justify-center text-base">📝</div>
-                      <h3 className="font-bold text-base">Examen 2025-26</h3>
-                    </div>
-                    <p className="text-white/70 text-xs mb-2">{Object.values(testDataSSTT).reduce((s,t)=>s+t.questions.length,0)} preguntas · todas incluidas</p>
-                    <div className="text-white/60 text-xs space-y-0.5">
-                      <div>• Penalización: −½ por fallo</div>
-                      <div>• Blancos: no penalizan</div>
-                    </div>
-                  </div>
-                  <button onClick={() => startExam(testDataSSTT, 'Examen SSTT 2025-26')}
-                    className="mt-4 w-full py-2 bg-white text-emerald-700 rounded-xl font-bold hover:bg-emerald-50 transition-colors text-sm shadow">
-                    Comenzar →
-                  </button>
-                </div>
-                {/* 2024-25 */}
-                <div className="bg-gradient-to-br from-teal-600 to-cyan-700 rounded-2xl p-5 text-white shadow-lg flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center gap-2 mb-2">
-                      <div className="w-8 h-8 bg-white/20 rounded-lg flex items-center justify-center text-base">📝</div>
-                      <h3 className="font-bold text-base">Examen 2024-25</h3>
-                    </div>
-                    <p className="text-white/70 text-xs mb-2">{Object.values(testDataSSTT2425).reduce((s,t)=>s+t.questions.length,0)} preguntas · todas incluidas</p>
-                    <div className="text-white/60 text-xs space-y-0.5">
-                      <div>• Penalización: −½ por fallo</div>
-                      <div>• Blancos: no penalizan</div>
-                    </div>
-                  </div>
-                  <button onClick={() => startExam(testDataSSTT2425, 'Examen SSTT 2024-25')}
-                    className="mt-4 w-full py-2 bg-white text-teal-700 rounded-xl font-bold hover:bg-teal-50 transition-colors text-sm shadow">
-                    Comenzar →
-                  </button>
-                </div>
-                {/* Todos */}
-                <div className="bg-gradient-to-br from-indigo-600 to-purple-700 rounded-2xl p-5 text-white shadow-lg flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center gap-2 mb-2">
-                      <div className="w-8 h-8 bg-white/20 rounded-lg flex items-center justify-center text-base">🎯</div>
-                      <h3 className="font-bold text-base">Examen Completo</h3>
-                    </div>
-                    <p className="text-white/70 text-xs mb-2">{Object.values(allActiveTestData).reduce((s,t)=>s+t.questions.length,0)} preguntas · ambos cursos</p>
-                    <div className="text-white/60 text-xs space-y-0.5">
-                      <div>• Penalización: −½ por fallo</div>
-                      <div>• Blancos: no penalizan</div>
-                    </div>
-                  </div>
-                  <button onClick={() => startExam(allActiveTestData, 'Examen SSTT Completo')}
-                    className="mt-4 w-full py-2 bg-white text-indigo-700 rounded-xl font-bold hover:bg-indigo-50 transition-colors text-sm shadow">
-                    Comenzar →
-                  </button>
-                </div>
-              </div>
-            ) : (
-              // GPDS: 2 tarjetas
-              <div className="mb-10 grid md:grid-cols-2 gap-4">
-                {/* Regular GPDS */}
-                <div className="bg-gradient-to-br from-blue-600 to-indigo-700 rounded-2xl p-5 text-white shadow-lg flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center gap-2 mb-2">
-                      <div className="w-8 h-8 bg-white/20 rounded-lg flex items-center justify-center text-base">📝</div>
-                      <h3 className="font-bold text-base">Examen Completo — GPDS</h3>
-                    </div>
-                    <p className="text-white/70 text-xs mb-2">{Object.values(testData).reduce((s,t)=>s+t.questions.length,0)} preguntas de todos los bloques</p>
-                    <div className="text-white/60 text-xs space-y-0.5">
-                      <div>• Penalización: −⅓ por fallo</div>
-                      <div>• Blancos: no penalizan</div>
-                    </div>
-                  </div>
-                  <button onClick={() => startExam(testData, 'Examen GPDS')}
-                    className="mt-4 w-full py-2 bg-white text-blue-700 rounded-xl font-bold hover:bg-blue-50 transition-colors text-sm shadow">
-                    Comenzar →
-                  </button>
-                </div>
-                {/* 2025 Bank */}
-                {test2025.length > 0 && (
-                  <div className="bg-gradient-to-br from-purple-600 to-indigo-700 rounded-2xl p-5 text-white shadow-lg flex flex-col justify-between">
-                    <div>
-                      <div className="flex items-center gap-2 mb-2">
-                        <div className="w-8 h-8 bg-white/20 rounded-lg flex items-center justify-center text-base">🎓</div>
-                        <h3 className="font-bold text-base">Examen Completo 2025</h3>
-                      </div>
-                      <p className="text-white/70 text-xs mb-2">{test2025.length} preguntas del banco oficial 2025</p>
-                      <div className="text-white/60 text-xs space-y-0.5">
-                        <div>• Penalización: −⅓ por fallo</div>
-                        <div>• Blancos: no penalizan</div>
-                      </div>
-                    </div>
-                    <button onClick={startExam2025}
-                      className="mt-4 w-full py-2 bg-white text-purple-700 rounded-xl font-bold hover:bg-purple-50 transition-colors text-sm shadow">
-                      Comenzar →
-                    </button>
-                  </div>
-                )}
-              </div>
-            )}
-
-            {/* ── Render de tests: una sección por año en SSTT, una sola sección en GPDS ── */}
-            {(() => {
-              const renderBlocks = (blocks, colorOverride) => blocks.map(([block, tests]) => (
-                <div key={block} className="mb-10">
-                  <h3 className={`text-lg font-bold text-gray-700 mb-4 pb-2 border-b-2 ${activeSubject === 'SSTT' ? 'border-emerald-100' : 'border-blue-100'}`}>📚 {block}</h3>
-                  <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {tests.map(([key, test]) => (
-                      <div key={key} className="bg-white p-5 rounded-2xl border border-gray-100 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.02)] premium-card">
-                        <div className="flex justify-between items-start mb-3">
-                          <div className={`p-2 rounded-lg ${(colorOverride || subjectColor).light}`}>
-                            <svg className={`w-5 h-5 ${(colorOverride || subjectColor).text}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
-                          </div>
-                          <span className={`text-xs font-bold px-2 py-1 rounded-full ${(colorOverride || subjectColor).badge}`}>{test.questions.length} preguntas</span>
-                        </div>
-                        <h4 className="font-bold text-gray-800 mb-1 text-sm leading-snug">{test.name}</h4>
-                        <p className="text-xs text-gray-400 mb-4">ID: {test.id}</p>
-                        <button onClick={() => startTest(key)} className={`w-full py-2 bg-gray-50 hover:text-white text-gray-700 rounded-xl font-semibold transition-colors border border-gray-200 text-sm ${activeSubject === 'SSTT' ? 'hover:bg-emerald-600 hover:border-emerald-600' : 'hover:bg-blue-600 hover:border-blue-600'}`}>Iniciar Test →</button>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              ));
-
-              if (activeSubject !== 'SSTT') return renderBlocks(sortedBlocks, null);
-
-              // Colores ligeramente distintos para el año anterior (teal más apagado)
-              const oldYearColor = { light: 'bg-teal-50', text: 'text-teal-600', badge: 'bg-teal-100 text-teal-700' };
-              return (
-                <>
-                  {/* Curso 2025-26 */}
-                  {sortedBlocks.length > 0 && (
-                    <div className="mb-2">
-                      <div className="flex items-center gap-3 mb-6">
-                        <span className="bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-full">📅 Curso 2025-26</span>
-                        <span className="text-xs text-gray-400">{Object.keys(testDataSSTT).length} tests · {Object.values(testDataSSTT).reduce((s,t)=>s+t.questions.length,0)} preguntas</span>
-                      </div>
-                      {renderBlocks(sortedBlocks, null)}
-                    </div>
-                  )}
-                  {/* Curso 2024-25 */}
-                  {sortedBlocks2425.length > 0 && (
-                    <div className="mb-2">
-                      <div className="flex items-center gap-3 mb-6 mt-4">
-                        <span className="bg-teal-600 text-white text-xs font-bold px-3 py-1 rounded-full">📅 Curso 2024-25</span>
-                        <span className="text-xs text-gray-400">{Object.keys(testDataSSTT2425).length} tests · {Object.values(testDataSSTT2425).reduce((s,t)=>s+t.questions.length,0)} preguntas</span>
-                      </div>
-                      {renderBlocks(sortedBlocks2425, oldYearColor)}
-                    </div>
-                  )}
-                </>
-              );
-            })()}
-            {activeHistory.length > 0 && (
-              <div className="mb-8">
-                <div className="flex justify-between items-center mb-4">
-                  <h3 className="text-lg font-bold text-gray-800">📋 Tu Historial</h3>
-                  <button onClick={() => navigate('history')} className="text-sm text-blue-600 font-semibold hover:underline">Ver todo →</button>
-                </div>
-                <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-                  {activeHistory.slice(0, 5).map((item, idx) => {
-                    const ok = item.score >= item.total / 2;
-                    return (
-                      <div key={idx} className="w-full flex items-center border-b border-gray-50 last:border-0 hover:bg-blue-50 transition-colors">
-                        <button onClick={() => { setSelectedHistoryItem(item); navigate('history'); }} className="flex-1 flex justify-between items-center p-4 text-left">
-                          <div><p className="font-semibold text-gray-800 text-sm">{item.testName}</p><p className="text-xs text-gray-400 mt-0.5">{item.date}</p></div>
-                          <div className="flex items-center gap-3">
-                            <span className={`px-3 py-1 rounded-full font-bold text-sm ${ok ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>{item.score}/{item.total}</span>
-                            <span className="text-gray-400 text-xs">›</span>
-                          </div>
-                        </button>
-                        <button onClick={(e) => deleteHistoryItem(e, item)} className="p-3 ml-2 mr-2 text-red-500 bg-red-50 rounded-xl hover:text-white hover:bg-red-600 transition-colors" title="Eliminar del historial">
-                          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
-                        </button>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-          </main>
-        </div>
-      );
-
-      // FOLDER
-      if (currentView === 'folder') return (
-        <div className="min-h-screen bg-gray-50">
-          <header className="bg-white border-b py-4 px-6 sticky top-0 z-10 shadow-sm">
-            <div className="max-w-4xl mx-auto flex justify-between items-center">
-              <span className="font-extrabold text-xl">Test<span className="text-blue-600">App</span></span>
-              <button onClick={() => navigate('dashboard')} className="px-4 py-2 bg-gray-100 rounded-lg text-sm font-medium hover:bg-gray-200">← Volver</button>
-            </div>
-          </header>
-          <main className="max-w-4xl mx-auto py-8 px-4">
-            <h2 className="text-2xl font-bold mb-2">✅ Carpeta de Superados</h2>
-            <p className="text-gray-500 mb-6 text-sm">Preguntas que fallaste pero luego superaste en el test de errores.</p>
-            <div className="space-y-4">
-              {activePassed.map((q, i) => (
-                <div key={i} className="bg-white p-5 rounded-xl border border-gray-200 shadow-sm relative">
-                  <button onClick={() => removePassedQuestion(q)} className="absolute top-4 right-4 text-gray-300 hover:text-red-500 transition-colors" title="Eliminar pregunta">
-                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
-                  </button>
-                  <h4 className="font-semibold text-gray-800 mb-3 pr-8">{i + 1}. {q.q}</h4>
-                  <div className="bg-green-50 p-3 rounded-lg border border-green-200">
-                    <span className="text-xs font-bold text-green-700 block mb-1">RESPUESTA CORRECTA:</span>
-                    <span className="text-green-800 text-sm">{q.options[q.correct]}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </main>
-        </div>
-      );
-
-      // HISTORY
-      if (currentView === 'history') {
-        // Si hay un item seleccionado, mostrar su detalle
-        if (selectedHistoryItem !== null) {
-          const item = selectedHistoryItem;
-          return (
-            <div className="min-h-screen bg-gray-50">
-              <header className="bg-white border-b py-4 px-6 sticky top-0 z-10 shadow-sm">
-                <div className="max-w-4xl mx-auto flex justify-between items-center">
-                  <span className="font-extrabold text-xl">Test<span className="text-blue-600">App</span></span>
-                  <button onClick={() => setSelectedHistoryItem(null)} className="px-4 py-2 bg-gray-100 rounded-lg text-sm font-medium hover:bg-gray-200">← Volver al historial</button>
-                </div>
-              </header>
-              <main className="max-w-4xl mx-auto py-8 px-4">
-                <div className={`p-6 rounded-2xl text-white text-center mb-8 ${Math.round(item.score / item.total * 100) >= 50 ? 'bg-gradient-to-br from-green-500 to-emerald-600' : 'bg-gradient-to-br from-red-500 to-rose-600'}`}>
-                  <h2 className="text-xl font-bold mb-1">{item.testName}</h2>
-                  <p className="text-white/80 text-sm">{item.date}</p>
-                  <div className="text-4xl font-black mt-3">{item.score}/{item.total}</div>
-                  <p className="text-white/80 text-sm mt-1">{Math.round(item.score / item.total * 100)}% de acierto</p>
-                </div>
-                {item.details ? (
-                  <div className="space-y-4">
-                    {item.details.map((d, i) => (
-                      <div key={i} className={`p-4 rounded-xl border ${d.isCorrect ? 'border-green-200 bg-green-50/40' : 'border-red-200 bg-red-50/40'}`}>
-                        <div className="flex gap-3 items-start mb-2">
-                          <span>{d.isCorrect ? '✅' : '❌'}</span>
-                          <p className="text-sm font-semibold text-gray-800">{i + 1}. {d.q}</p>
-                        </div>
-                        <div className="ml-7 space-y-1">
-                          <div className="p-2 bg-white rounded-lg border border-gray-200 text-xs">
-                            <span className="font-bold text-gray-400 block">TU RESPUESTA:</span>
-                            <span className={d.isCorrect ? 'text-green-700' : 'text-red-600 line-through'}>{d.userAnswer ?? 'No respondida'}</span>
-                          </div>
-                          {!d.isCorrect && <div className="p-2 bg-red-50 rounded-lg border border-red-200 text-xs">
-                            <span className="font-bold text-red-600 block">CORRECTA:</span>
-                            <span className="text-red-800 font-medium">{d.correctAnswer}</span>
-                          </div>}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <p className="text-gray-400 text-center py-8 text-sm">El detalle de este intento no está disponible (fue guardado en una versión anterior).</p>
-                )}
-              </main>
-            </div>
-          );
+      // ── VIEW: DASHBOARD ──
+      if (currentView === 'dashboard') {
+        const totalUniqueQuestions = Object.values(allActiveTestData).reduce((acc, t) => acc + t.questions.length, 0) + (activeSubject === 'GPDS' ? test2025.length : 0);
+        const solvedPercentage = totalUniqueQuestions > 0 ? Math.round((activePassed.length / totalUniqueQuestions) * 100) : 0;
+        
+        let avgScore = 0;
+        if (activeHistory.length > 0) {
+          const sum = activeHistory.reduce((acc, item) => {
+            const rawScore = item.isExam ? (item.notaFinal !== undefined ? item.notaFinal : item.score) : item.score;
+            return acc + (rawScore / item.total);
+          }, 0);
+          avgScore = Math.round((sum / activeHistory.length) * 100);
         }
-        // Lista del historial
+
         return (
-          <div className="min-h-screen bg-gray-50">
-            <header className="bg-white border-b py-4 px-6 sticky top-0 z-10 shadow-sm">
-              <div className="max-w-4xl mx-auto flex justify-between items-center">
-                <span className="font-extrabold text-xl">Test<span className="text-blue-600">App</span></span>
-                <button onClick={() => navigate('dashboard')} className="px-4 py-2 bg-gray-100 rounded-lg text-sm font-medium hover:bg-gray-200">← Volver</button>
+          <div className="min-h-screen pb-16">
+            {/* Header */}
+            <header className={`sticky top-0 z-40 transition-all border-b ${
+              isDarkMode 
+                ? 'bg-slate-900/80 border-slate-800/60 backdrop-blur-md' 
+                : 'bg-white/85 border-slate-200/60 backdrop-blur-md shadow-sm'
+            }`}>
+              <div className="max-w-6xl mx-auto flex justify-between items-center py-4 px-6">
+                <div className="flex items-center gap-3">
+                  <div className={`p-2 rounded-xl text-white bg-gradient-to-br ${subjectTheme.grad} shadow-md`}>
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                    </svg>
+                  </div>
+                  <span className="font-black text-2xl tracking-tight">
+                    Test<span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 to-emerald-500">App</span>
+                  </span>
+                </div>
+                
+                <div className="flex items-center gap-3.5">
+                  <ThemeToggle />
+                  
+                  <div className={`flex items-center gap-2.5 px-3 py-1.5 rounded-xl border ${
+                    isDarkMode ? 'bg-slate-800/60 border-slate-700' : 'bg-slate-50 border-slate-200'
+                  }`}>
+                    <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-white shadow-sm bg-gradient-to-br ${subjectTheme.grad}`}>
+                      {currentUser[0]}
+                    </div>
+                    <span className="text-sm font-extrabold hidden md:block">{currentUser}</span>
+                  </div>
+                  
+                  <button 
+                    onClick={logout}
+                    className="px-4 py-2 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl text-sm font-bold transition-all border border-rose-100 dark:bg-rose-950/30 dark:hover:bg-rose-950/50 dark:text-rose-400 dark:border-rose-900/30"
+                  >
+                    Salir
+                  </button>
+                </div>
               </div>
             </header>
-            <main className="max-w-4xl mx-auto py-8 px-4">
-              <h2 className="text-2xl font-bold mb-2">📋 Historial Completo</h2>
-              <p className="text-gray-500 mb-6 text-sm">Pulsa en cualquier intento para ver el detalle de preguntas.</p>
-              {activeHistory.length === 0 ? (
-                <p className="text-gray-400 text-center py-16">Aún no has realizado ningún test de esta asignatura.</p>
-              ) : (
-                <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-                  {activeHistory.map((item, idx) => {
-                    const pct = Math.round(item.score / item.total * 100);
-                    const ok = pct >= 50;
-                    return (
-                      <div key={idx} className="w-full flex items-center border-b border-gray-50 last:border-0 hover:bg-blue-50 transition-colors">
-                        <button onClick={() => setSelectedHistoryItem(item)} className="flex-1 flex justify-between items-center p-4 text-left">
-                          <div>
-                            <p className="font-semibold text-gray-800 text-sm">{item.testName}</p>
-                            <p className="text-xs text-gray-400 mt-0.5">{item.date}</p>
-                          </div>
-                          <div className="flex items-center gap-3">
-                            <div className="hidden sm:block w-24 bg-gray-200 rounded-full h-1.5">
-                              <div className={`h-1.5 rounded-full ${ok ? 'bg-green-500' : 'bg-red-400'}`} style={{ width: `${pct}%` }}></div>
+
+            <main className="max-w-6xl mx-auto py-8 px-6 animate-slide-up">
+              {/* Selector de Asignatura Switcher */}
+              <div className="mb-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div>
+                  <div className={`inline-flex rounded-2xl p-1.5 gap-1.5 border ${
+                    isDarkMode ? 'bg-slate-800/50 border-slate-700' : 'bg-slate-100 border-slate-200'
+                  }`}>
+                    {['GPDS', 'SSTT'].map(subj => (
+                      <button 
+                        key={subj} 
+                        onClick={() => switchSubject(subj)}
+                        className={`px-8 py-2.5 rounded-xl font-black text-sm transition-all duration-300 transform active:scale-95 ${
+                          activeSubject === subj
+                            ? `text-white shadow-lg bg-gradient-to-r ${subjectTheme.grad}`
+                            : `text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/40`
+                        }`}
+                      >
+                        {subj === 'GPDS' ? '🎓 GPDS' : '🌐 SSTT'}
+                      </button>
+                    ))}
+                  </div>
+                  <p className={`text-xs mt-2.5 ml-1 font-semibold ${isDarkMode ? 'text-slate-400' : 'text-slate-500'}`}>
+                    {activeSubject === 'GPDS'
+                      ? 'Gestión y Planificación de Proyectos de Desarrollo de Software'
+                      : 'Servicios y Sistemas Telemáticos'}
+                  </p>
+                </div>
+
+                <div className="flex gap-2">
+                  <button 
+                    onClick={() => navigate('history')}
+                    className={`px-4 py-2.5 rounded-xl text-sm font-extrabold transition-all border flex items-center gap-2 ${
+                      isDarkMode 
+                        ? 'bg-slate-800 border-slate-700 text-slate-200 hover:bg-slate-700' 
+                        : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50 shadow-sm'
+                    }`}
+                  >
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    Historial Completo
+                  </button>
+                </div>
+              </div>
+
+              {/* Panel de Estadísticas Visuales (Estilo Premium Dashboard) */}
+              <div className="mb-10 grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div className={`p-5 rounded-2xl border ${
+                  isDarkMode ? 'bg-slate-900/60 border-slate-800' : 'bg-white border-slate-100 shadow-sm'
+                }`}>
+                  <span className={`text-[11px] font-bold uppercase tracking-wider ${isDarkMode ? 'text-slate-400' : 'text-slate-400'}`}>
+                    Cuestionarios Realizados
+                  </span>
+                  <div className="flex items-baseline gap-2 mt-1">
+                    <span className="text-3xl font-black">{activeHistory.length}</span>
+                    <span className="text-xs text-slate-400">intentos</span>
+                  </div>
+                  <div className="w-full bg-slate-200 dark:bg-slate-800 rounded-full h-1 mt-3">
+                    <div className={`h-1 rounded-full bg-indigo-500`} style={{ width: `${Math.min(100, activeHistory.length * 5)}%` }}></div>
+                  </div>
+                </div>
+
+                <div className={`p-5 rounded-2xl border ${
+                  isDarkMode ? 'bg-slate-900/60 border-slate-800' : 'bg-white border-slate-100 shadow-sm'
+                }`}>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                    Acierto Promedio
+                  </span>
+                  <div className="flex items-baseline gap-2 mt-1">
+                    <span className={`text-3xl font-black ${
+                      avgScore >= 50 ? 'text-emerald-500' : avgScore > 0 ? 'text-rose-500' : ''
+                    }`}>
+                      {avgScore}%
+                    </span>
+                    <span className="text-xs text-slate-400">de acierto</span>
+                  </div>
+                  <div className="w-full bg-slate-200 dark:bg-slate-800 rounded-full h-1 mt-3">
+                    <div className={`h-1 rounded-full ${avgScore >= 50 ? 'bg-emerald-500' : 'bg-rose-500'}`} style={{ width: `${avgScore}%` }}></div>
+                  </div>
+                </div>
+
+                <div className={`p-5 rounded-2xl border ${
+                  isDarkMode ? 'bg-slate-900/60 border-slate-800' : 'bg-white border-slate-100 shadow-sm'
+                }`}>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                    Preguntas Dominadas
+                  </span>
+                  <div className="flex items-baseline gap-2 mt-1">
+                    <span className="text-3xl font-black text-emerald-500">{activePassed.length}</span>
+                    <span className="text-xs text-slate-400">de {totalUniqueQuestions}</span>
+                  </div>
+                  <div className="w-full bg-slate-200 dark:bg-slate-800 rounded-full h-1 mt-3">
+                    <div className="h-1 rounded-full bg-emerald-500" style={{ width: `${solvedPercentage}%` }}></div>
+                  </div>
+                </div>
+
+                <div className={`p-5 rounded-2xl border ${
+                  isDarkMode ? 'bg-slate-900/60 border-slate-800' : 'bg-white border-slate-100 shadow-sm'
+                }`}>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                    En Proceso de Dominio
+                  </span>
+                  <div className="flex items-baseline gap-2 mt-1">
+                    <span className="text-3xl font-black text-rose-500">{activeFailed.length}</span>
+                    <span className="text-xs text-slate-400">con fallos</span>
+                  </div>
+                  <div className="w-full bg-slate-200 dark:bg-slate-800 rounded-full h-1 mt-3">
+                    <div className="h-1 rounded-full bg-rose-500" style={{ width: `${totalUniqueQuestions > 0 ? (activeFailed.length / totalUniqueQuestions) * 100 : 0}%` }}></div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Área de Repaso Inteligente */}
+              {(activeFailed.length > 0 || activePassed.length > 0) && (
+                <div className="mb-10">
+                  <h3 className="text-lg font-extrabold tracking-tight mb-4 flex items-center gap-2">
+                    <span>🎯</span> Repaso Inteligente
+                  </h3>
+                  <div className="grid md:grid-cols-2 gap-4">
+                    {activeFailed.length > 0 && (
+                      <div className="bg-rose-50 border border-rose-100 dark:bg-rose-950/20 dark:border-rose-900/30 p-6 rounded-2xl relative shadow-sm flex flex-col justify-between">
+                        <button 
+                          onClick={clearFailed} 
+                          className="absolute top-4 right-4 text-rose-400 hover:text-rose-600 transition-colors" 
+                          title="Vaciar falladas"
+                        >
+                          <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                          </svg>
+                        </button>
+                        <div>
+                          <h4 className="font-extrabold text-rose-800 dark:text-rose-400 text-base mb-1 flex items-center gap-1.5">
+                            <span>⚠️</span> Preguntas Falladas
+                          </h4>
+                          <p className="text-sm text-rose-600 dark:text-rose-500 mb-5 leading-relaxed">
+                            Tienes <strong>{activeFailed.length}</strong> preguntas pendientes para repasar y dominar.
+                          </p>
+                        </div>
+                        <button 
+                          onClick={() => startTest('errores')} 
+                          className="w-full py-3 bg-rose-500 hover:bg-rose-600 text-white rounded-xl font-bold transition-all shadow-md shadow-rose-500/10 active:scale-[0.98]"
+                        >
+                          Hacer Test de Errores
+                        </button>
+                      </div>
+                    )}
+                    {activePassed.length > 0 && (
+                      <div className="bg-emerald-50 border border-emerald-100 dark:bg-emerald-950/20 dark:border-emerald-900/30 p-6 rounded-2xl relative shadow-sm flex flex-col justify-between">
+                        <button 
+                          onClick={clearPassed} 
+                          className="absolute top-4 right-4 text-emerald-400 hover:text-emerald-600 transition-colors" 
+                          title="Vaciar superadas"
+                        >
+                          <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                          </svg>
+                        </button>
+                        <div>
+                          <h4 className="font-extrabold text-emerald-800 dark:text-emerald-400 text-base mb-1 flex items-center gap-1.5">
+                            <span>✅</span> Preguntas Superadas
+                          </h4>
+                          <p className="text-sm text-emerald-600 dark:text-emerald-500 mb-5 leading-relaxed">
+                            Has memorizado y superado con éxito <strong>{activePassed.length}</strong> preguntas de errores.
+                          </p>
+                        </div>
+                        <button 
+                          onClick={() => navigate('folder')} 
+                          className="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold transition-all shadow-md shadow-emerald-600/10 active:scale-[0.98]"
+                        >
+                          Ver Carpeta de Superados
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {/* Exámenes Globales */}
+              <div className="mb-10">
+                <h3 className="text-lg font-extrabold tracking-tight mb-4 flex items-center gap-2">
+                  <span>📝</span> Simulacros de Examen Completo
+                </h3>
+                
+                {activeSubject === 'SSTT' ? (
+                  <div className="grid md:grid-cols-3 gap-4">
+                    <div className="bg-gradient-to-br from-emerald-600 to-teal-700 rounded-2xl p-6 text-white shadow-lg flex flex-col justify-between premium-card">
+                      <div>
+                        <div className="flex items-center gap-2.5 mb-3">
+                          <span className="p-2 bg-white/15 rounded-lg text-lg">📄</span>
+                          <h3 className="font-extrabold text-base leading-tight">Examen 2025-26</h3>
+                        </div>
+                        <p className="text-white/80 text-xs mb-4">
+                          {Object.values(testDataSSTT).reduce((s,t)=>s+t.questions.length,0)} preguntas seleccionadas de forma aleatoria de todo el curso.
+                        </p>
+                        <div className="text-white/60 text-[11px] space-y-0.5 border-t border-white/10 pt-3">
+                          <div>• Penalización: −0.5 por fallo</div>
+                          <div>• En blanco: no penaliza</div>
+                        </div>
+                      </div>
+                      <button 
+                        onClick={() => startExam(testDataSSTT, 'Examen SSTT 2025-26')}
+                        className="mt-5 w-full py-2.5 bg-white text-emerald-700 rounded-xl font-extrabold hover:bg-emerald-50 hover:scale-[1.02] active:scale-95 transition-all text-xs shadow-sm"
+                      >
+                        Iniciar Simulación →
+                      </button>
+                    </div>
+
+                    <div className="bg-gradient-to-br from-teal-600 to-cyan-700 rounded-2xl p-6 text-white shadow-lg flex flex-col justify-between premium-card">
+                      <div>
+                        <div className="flex items-center gap-2.5 mb-3">
+                          <span className="p-2 bg-white/15 rounded-lg text-lg">📄</span>
+                          <h3 className="font-extrabold text-base leading-tight">Examen 2024-25</h3>
+                        </div>
+                        <p className="text-white/80 text-xs mb-4">
+                          {Object.values(testDataSSTT2425).reduce((s,t)=>s+t.questions.length,0)} preguntas correspondientes al año anterior.
+                        </p>
+                        <div className="text-white/60 text-[11px] space-y-0.5 border-t border-white/10 pt-3">
+                          <div>• Penalización: −0.5 por fallo</div>
+                          <div>• En blanco: no penaliza</div>
+                        </div>
+                      </div>
+                      <button 
+                        onClick={() => startExam(testDataSSTT2425, 'Examen SSTT 2024-25')}
+                        className="mt-5 w-full py-2.5 bg-white text-teal-700 rounded-xl font-extrabold hover:bg-teal-50 hover:scale-[1.02] active:scale-95 transition-all text-xs shadow-sm"
+                      >
+                        Iniciar Simulación →
+                      </button>
+                    </div>
+
+                    <div className="bg-gradient-to-br from-indigo-600 to-purple-700 rounded-2xl p-6 text-white shadow-lg flex flex-col justify-between premium-card">
+                      <div>
+                        <div className="flex items-center gap-2.5 mb-3">
+                          <span className="p-2 bg-white/15 rounded-lg text-lg">🎯</span>
+                          <h3 className="font-extrabold text-base leading-tight">Examen Completo</h3>
+                        </div>
+                        <p className="text-white/80 text-xs mb-4">
+                          {Object.values(allActiveTestData).reduce((s,t)=>s+t.questions.length,0)} preguntas de ambos cursos combinados en un examen masivo.
+                        </p>
+                        <div className="text-white/60 text-[11px] space-y-0.5 border-t border-white/10 pt-3">
+                          <div>• Penalización: −0.5 por fallo</div>
+                          <div>• En blanco: no penaliza</div>
+                        </div>
+                      </div>
+                      <button 
+                        onClick={() => startExam(allActiveTestData, 'Examen SSTT Completo')}
+                        className="mt-5 w-full py-2.5 bg-white text-indigo-700 rounded-xl font-extrabold hover:bg-indigo-50 hover:scale-[1.02] active:scale-95 transition-all text-xs shadow-sm"
+                      >
+                        Iniciar Simulación →
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="grid md:grid-cols-2 gap-4">
+                    <div className="bg-gradient-to-br from-indigo-600 to-purple-700 rounded-2xl p-6 text-white shadow-lg flex flex-col justify-between premium-card">
+                      <div>
+                        <div className="flex items-center gap-2.5 mb-3">
+                          <span className="p-2 bg-white/15 rounded-lg text-lg">📄</span>
+                          <h3 className="font-extrabold text-base leading-tight">Examen Completo — GPDS</h3>
+                        </div>
+                        <p className="text-white/80 text-xs mb-4">
+                          {Object.values(testData).reduce((s,t)=>s+t.questions.length,0)} preguntas aleatorias de todos los bloques de la asignatura.
+                        </p>
+                        <div className="text-white/60 text-[11px] space-y-0.5 border-t border-white/10 pt-3">
+                          <div>• Penalización: −⅓ por fallo (cada 3 fallos restan 1 correcta)</div>
+                          <div>• En blanco: no penaliza</div>
+                        </div>
+                      </div>
+                      <button 
+                        onClick={() => startExam(testData, 'Examen GPDS')}
+                        className="mt-5 w-full py-2.5 bg-white text-indigo-700 rounded-xl font-extrabold hover:bg-indigo-50 hover:scale-[1.02] active:scale-95 transition-all text-xs shadow-sm"
+                      >
+                        Iniciar Simulación →
+                      </button>
+                    </div>
+
+                    {/* Examen Oficial Banco 2025 de GPDS */}
+                    <div className="bg-gradient-to-br from-pink-600 to-rose-700 rounded-2xl p-6 text-white shadow-lg flex flex-col justify-between premium-card">
+                      <div>
+                        <div className="flex items-center gap-2.5 mb-3">
+                          <span className="p-2 bg-white/15 rounded-lg text-lg">🎓</span>
+                          <h3 className="font-extrabold text-base leading-tight">Banco Oficial 2025</h3>
+                        </div>
+                        <p className="text-white/80 text-xs mb-4">
+                          Cuestionario completo con las {test2025.length} preguntas recopiladas en la última actualización oficial 2025.
+                        </p>
+                        <div className="text-white/60 text-[11px] space-y-0.5 border-t border-white/10 pt-3">
+                          <div>• Penalización: −⅓ por fallo</div>
+                          <div>• En blanco: no penaliza</div>
+                        </div>
+                      </div>
+                      <button 
+                        onClick={startExam2025}
+                        className="mt-5 w-full py-2.5 bg-white text-rose-700 rounded-xl font-extrabold hover:bg-rose-50 hover:scale-[1.02] active:scale-95 transition-all text-xs shadow-sm"
+                      >
+                        Iniciar Simulación →
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Filtros y Buscador de Cuestionarios */}
+              <div className={`p-6 rounded-3xl border mb-8 flex flex-col lg:flex-row gap-5 justify-between items-start lg:items-center ${
+                isDarkMode ? 'bg-slate-900/60 border-slate-800' : 'bg-white border-slate-100 shadow-sm'
+              }`}>
+                {/* Buscador */}
+                <div className="relative w-full lg:w-96">
+                  <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                  </span>
+                  <input 
+                    type="text" 
+                    placeholder="Buscar test por nombre o código..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className={`w-full pl-11 pr-4 py-3 rounded-xl border text-sm font-medium transition-all outline-none ${
+                      isDarkMode 
+                        ? 'bg-slate-800 border-slate-700 text-white placeholder-slate-500 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500' 
+                        : 'bg-slate-50 border-slate-200 text-slate-800 placeholder-slate-400 focus:border-indigo-500 focus:bg-white focus:ring-1 focus:ring-indigo-500'
+                    }`}
+                  />
+                  {searchQuery && (
+                    <button 
+                      onClick={() => setSearchQuery('')}
+                      className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600"
+                    >
+                      <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                      </svg>
+                    </button>
+                  )}
+                </div>
+
+                {/* Filtro por Bloques */}
+                <div className="w-full lg:w-auto">
+                  <div className="flex flex-wrap gap-2">
+                    {currentBlocks.map(block => (
+                      <button
+                        key={block}
+                        onClick={() => setSelectedBlock(block)}
+                        className={`px-4 py-2 rounded-xl text-xs font-bold transition-all border ${
+                          selectedBlock === block
+                            ? `${subjectTheme.bg} text-white border-transparent shadow-sm`
+                            : isDarkMode
+                              ? 'bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700'
+                              : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'
+                        }`}
+                      >
+                        {block === 'Todos' ? '📚 Todos los Bloques' : block}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Lista de Tests */}
+              {(() => {
+                const renderBlocks = (blocks, colorOverride) => {
+                  if (blocks.length === 0) return (
+                    <div className="text-center py-12">
+                      <p className="text-slate-400 text-sm font-semibold">No se encontraron cuestionarios con los filtros actuales.</p>
+                    </div>
+                  );
+
+                  return blocks.map(([block, tests]) => (
+                    <div key={block} className="mb-10">
+                      <h3 className={`text-base font-black uppercase tracking-wider mb-4 pb-2 border-b-2 flex items-center gap-2 ${
+                        activeSubject === 'SSTT' ? 'border-emerald-500/10' : 'border-indigo-500/10'
+                      }`}>
+                        <span>📁</span> {block}
+                      </h3>
+                      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+                        {tests.map(([key, test]) => {
+                          // Calcular si fue intentado anteriormente
+                          const lastAttempt = activeHistory.find(h => h.testName === test.name);
+                          const attempted = !!lastAttempt;
+                          const passedTest = attempted && lastAttempt.score >= lastAttempt.total / 2;
+
+                          return (
+                            <div 
+                              key={key} 
+                              className={`rounded-2xl border p-5 flex flex-col justify-between shadow-[0_4px_20px_-4px_rgba(0,0,0,0.02)] premium-card ${subjectTheme.glow} ${
+                                isDarkMode 
+                                  ? 'bg-slate-900/60 border-slate-800/80 hover:border-slate-700' 
+                                  : 'bg-white border-slate-100 hover:border-slate-200'
+                              }`}
+                            >
+                              <div>
+                                <div className="flex justify-between items-start mb-4">
+                                  <div className={`p-2.5 rounded-xl ${(colorOverride || subjectTheme).light} ${(colorOverride || subjectTheme).text}`}>
+                                    {getCardIcon(block)}
+                                  </div>
+                                  <span className={`text-[10px] font-extrabold px-2.5 py-1 rounded-full uppercase tracking-wider ${(colorOverride || subjectTheme).badge}`}>
+                                    {test.questions.length} preguntas
+                                  </span>
+                                </div>
+                                <h4 className="font-extrabold text-sm leading-snug mb-1">{test.name}</h4>
+                                <p className="text-[10px] text-slate-400 font-semibold mb-5">ID: {test.id}</p>
+                              </div>
+
+                              <div>
+                                {attempted && (
+                                  <div className="flex items-center gap-1.5 mb-4 text-[11px] font-bold">
+                                    <span className={`w-2.5 h-2.5 rounded-full ${passedTest ? 'bg-emerald-500 animate-pulse' : 'bg-rose-500'}`}></span>
+                                    <span className="text-slate-400">Último resultado: </span>
+                                    <span className={passedTest ? 'text-emerald-500' : 'text-rose-500'}>
+                                      {lastAttempt.score}/{lastAttempt.total}
+                                    </span>
+                                  </div>
+                                )}
+
+                                <button 
+                                  onClick={() => startTest(key)} 
+                                  className={`w-full py-2.5 rounded-xl font-bold transition-all text-xs border flex items-center justify-center gap-1.5 ${
+                                    isDarkMode
+                                      ? 'bg-slate-800 border-slate-700 text-slate-200 hover:bg-slate-700 hover:text-white'
+                                      : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100 hover:text-slate-800'
+                                  } active:scale-95`}
+                                >
+                                  Iniciar Test 
+                                  <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
+                                    <path strokeLinecap="round" strokeLinejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7" />
+                                  </svg>
+                                </button>
+                              </div>
                             </div>
-                            <span className={`px-3 py-1 rounded-full font-bold text-sm ${ok ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>{item.score}/{item.total}</span>
-                            <span className="text-gray-400 text-xs">›</span>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  ));
+                };
+
+                if (activeSubject !== 'SSTT') return renderBlocks(sortedBlocks, null);
+
+                const oldYearColor = { 
+                  light: 'bg-teal-50 dark:bg-teal-950/30', 
+                  text: 'text-teal-600 dark:text-teal-400', 
+                  badge: 'bg-teal-100 text-teal-800 dark:bg-teal-950 dark:text-teal-300' 
+                };
+                
+                return (
+                  <>
+                    {sortedBlocks.length > 0 && (
+                      <div className="mb-4">
+                        <div className="flex items-center gap-3 mb-6">
+                          <span className="bg-emerald-600 text-white text-xs font-black px-3.5 py-1.5 rounded-xl shadow-md shadow-emerald-600/10">
+                            Curso Actual 2025-26
+                          </span>
+                          <span className="text-xs text-slate-400 font-semibold">
+                            {getFilteredTestEntries(testDataSSTT).length} tests cargados
+                          </span>
+                        </div>
+                        {renderBlocks(sortedBlocks, null)}
+                      </div>
+                    )}
+                    
+                    {sortedBlocks2425.length > 0 && (
+                      <div className="mb-4 mt-8 border-t border-slate-200/40 dark:border-slate-800/40 pt-10">
+                        <div className="flex items-center gap-3 mb-6">
+                          <span className="bg-teal-600 text-white text-xs font-black px-3.5 py-1.5 rounded-xl shadow-md shadow-teal-600/10">
+                            Curso Anterior 2024-25
+                          </span>
+                          <span className="text-xs text-slate-400 font-semibold">
+                            {getFilteredTestEntries(testDataSSTT2425).length} tests cargados
+                          </span>
+                        </div>
+                        {renderBlocks(sortedBlocks2425, oldYearColor)}
+                      </div>
+                    )}
+                  </>
+                );
+              })()}
+            </main>
+          </div>
+        );
+      }
+
+      // ── VIEW: FOLDER ──
+      if (currentView === 'folder') return (
+        <div className="min-h-screen pb-16">
+          <header className={`sticky top-0 z-40 transition-all border-b ${
+            isDarkMode ? 'bg-slate-900/80 border-slate-800/60 backdrop-blur-md' : 'bg-white/85 border-slate-200/60 backdrop-blur-md shadow-sm'
+          }`}>
+            <div className="max-w-4xl mx-auto flex justify-between items-center py-4 px-6">
+              <span className="font-black text-xl">Test<span className="text-indigo-500">App</span></span>
+              <button 
+                onClick={() => navigate('dashboard')} 
+                className={`px-4 py-2 rounded-xl text-xs font-bold transition-all border ${
+                  isDarkMode ? 'bg-slate-800 border-slate-700 hover:bg-slate-700' : 'bg-slate-50 border-slate-200 hover:bg-slate-100 shadow-sm'
+                }`}
+              >
+                ← Volver al Dashboard
+              </button>
+            </div>
+          </header>
+
+          <main className="max-w-4xl mx-auto py-8 px-6 animate-slide-up">
+            <div className="flex items-center gap-3.5 mb-2">
+              <span className="p-3 bg-emerald-100 dark:bg-emerald-950/50 rounded-2xl text-2xl">📁</span>
+              <div>
+                <h2 className="text-2xl font-black">Carpeta de Superados</h2>
+                <p className="text-slate-400 text-xs font-semibold">Preguntas anteriormente falladas que has dominado con éxito.</p>
+              </div>
+            </div>
+
+            <div className="mt-8 space-y-4">
+              {activePassed.length === 0 ? (
+                <div className={`p-10 rounded-3xl border text-center ${
+                  isDarkMode ? 'bg-slate-900/40 border-slate-800' : 'bg-slate-50 border-slate-100'
+                }`}>
+                  <p className="text-slate-400 text-sm font-semibold">Aún no tienes preguntas en tu carpeta de superados.</p>
+                </div>
+              ) : (
+                activePassed.map((q, i) => (
+                  <div 
+                    key={i} 
+                    className={`p-6 rounded-2xl border relative transition-all ${
+                      isDarkMode ? 'bg-slate-900/60 border-slate-800/80' : 'bg-white border-slate-100 shadow-sm'
+                    }`}
+                  >
+                    <button 
+                      onClick={() => removePassedQuestion(q)} 
+                      className="absolute top-6 right-6 text-slate-400 hover:text-rose-500 transition-colors" 
+                      title="Eliminar pregunta de superados"
+                    >
+                      <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                      </svg>
+                    </button>
+                    <span className="text-[10px] tracking-wider uppercase font-black text-indigo-500 block mb-1">
+                      Pregunta #{i + 1}
+                    </span>
+                    <h4 className="font-extrabold text-sm mb-4 pr-10 leading-relaxed">{q.q}</h4>
+                    <div className="bg-emerald-50/50 border border-emerald-100 dark:bg-emerald-950/20 dark:border-emerald-900/20 p-4 rounded-xl">
+                      <span className="text-[9px] font-extrabold text-emerald-600 dark:text-emerald-400 block tracking-wider uppercase mb-1">
+                        Respuesta correcta superada
+                      </span>
+                      <span className="text-emerald-800 dark:text-emerald-300 text-sm font-semibold">{q.options[q.correct]}</span>
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+          </main>
+        </div>
+      );
+
+      // ── VIEW: HISTORY Timeline Completo ──
+      if (currentView === 'history') {
+        return (
+          <div className="min-h-screen pb-16">
+            <header className={`sticky top-0 z-40 transition-all border-b ${
+              isDarkMode ? 'bg-slate-900/80 border-slate-800/60 backdrop-blur-md' : 'bg-white/85 border-slate-200/60 backdrop-blur-md shadow-sm'
+            }`}>
+              <div className="max-w-4xl mx-auto flex justify-between items-center py-4 px-6">
+                <span className="font-black text-xl">Test<span className="text-indigo-500">App</span></span>
+                <button 
+                  onClick={() => navigate('dashboard')} 
+                  className={`px-4 py-2 rounded-xl text-xs font-bold transition-all border ${
+                    isDarkMode ? 'bg-slate-800 border-slate-700 hover:bg-slate-700' : 'bg-slate-50 border-slate-200 hover:bg-slate-100 shadow-sm'
+                  }`}
+                >
+                  ← Volver al Dashboard
+                </button>
+              </div>
+            </header>
+
+            <main className="max-w-4xl mx-auto py-8 px-6 animate-slide-up">
+              <div className="mb-6 flex justify-between items-center">
+                <div>
+                  <h2 className="text-2xl font-black">Historial Completo</h2>
+                  <p className="text-slate-400 text-xs font-semibold">Línea de tiempo de tus intentos y simulaciones realizadas.</p>
+                </div>
+              </div>
+
+              {activeHistory.length === 0 ? (
+                <div className={`p-16 rounded-3xl border text-center ${
+                  isDarkMode ? 'bg-slate-900/40 border-slate-800' : 'bg-slate-50 border-slate-100'
+                }`}>
+                  <p className="text-slate-400 text-sm font-semibold">Aún no has completado cuestionarios de esta asignatura.</p>
+                </div>
+              ) : (
+                <div className="space-y-4">
+                  {activeHistory.map((item, idx) => {
+                    const pct = item.isExam 
+                      ? Math.round((item.score / item.total) * 100) 
+                      : Math.round((item.score / item.total) * 100);
+                    const ok = pct >= 50;
+                    const isExpanded = expandedHistoryIdx === idx;
+
+                    return (
+                      <div 
+                        key={idx} 
+                        className={`rounded-2xl border transition-all ${
+                          isDarkMode 
+                            ? 'bg-slate-900/60 border-slate-800/80 hover:bg-slate-900/90' 
+                            : 'bg-white border-slate-100 shadow-sm hover:shadow-md'
+                        }`}
+                      >
+                        {/* Top Summary Bar */}
+                        <div 
+                          onClick={() => setExpandedHistoryIdx(isExpanded ? null : idx)}
+                          className="p-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 cursor-pointer select-none"
+                        >
+                          <div>
+                            <div className="flex items-center gap-2">
+                              {item.isExam && (
+                                <span className="bg-purple-600 text-white text-[9px] uppercase tracking-wider font-extrabold px-2 py-0.5 rounded-md">
+                                  Examen
+                                </span>
+                              )}
+                              <p className="font-extrabold text-sm">{item.testName}</p>
+                            </div>
+                            <p className="text-[10px] text-slate-400 font-semibold mt-1 flex items-center gap-1">
+                              <span>📅</span> {item.date}
+                            </p>
                           </div>
-                        </button>
-                        <button onClick={(e) => deleteHistoryItem(e, item)} className="p-3 ml-2 mr-2 text-red-500 bg-red-50 rounded-xl hover:text-white hover:bg-red-600 transition-colors" title="Eliminar del historial">
-                          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
-                        </button>
+                          
+                          <div className="flex items-center gap-4 w-full sm:w-auto justify-between sm:justify-end">
+                            <div className="hidden md:flex w-28 bg-slate-200 dark:bg-slate-800 rounded-full h-1.5 overflow-hidden">
+                              <div className={`h-1.5 rounded-full ${ok ? 'bg-emerald-500' : 'bg-rose-400'}`} style={{ width: `${pct}%` }}></div>
+                            </div>
+                            
+                            <div className="flex items-center gap-3">
+                              <span className={`px-3 py-1 rounded-xl font-black text-xs border ${
+                                ok 
+                                  ? 'bg-emerald-50 border-emerald-100 text-emerald-600 dark:bg-emerald-950/20 dark:border-emerald-900/20 dark:text-emerald-400' 
+                                  : 'bg-rose-50 border-rose-100 text-rose-600 dark:bg-rose-950/20 dark:border-rose-900/20 dark:text-rose-400'
+                              }`}>
+                                {item.score} / {item.total} ({pct}%)
+                              </span>
+                              
+                              <button 
+                                onClick={(e) => deleteHistoryItem(e, item)}
+                                className="p-2 text-slate-400 hover:text-rose-500 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-all"
+                                title="Eliminar del historial"
+                              >
+                                <svg className="w-4.5 h-4.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                                  <path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                </svg>
+                              </button>
+                              
+                              <span className={`text-slate-400 font-bold transition-transform duration-300 ${isExpanded ? 'rotate-90' : ''}`}>
+                                ❯
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Expandable detailed results view */}
+                        {isExpanded && (
+                          <div className={`p-5 border-t ${isDarkMode ? 'border-slate-800/80 bg-slate-950/30' : 'border-slate-100 bg-slate-50/50'} rounded-b-2xl animate-slide-up`}>
+                            {item.details ? (
+                              <div className="space-y-4 max-h-[400px] overflow-y-auto pr-2">
+                                <h4 className="text-xs font-black uppercase tracking-wider text-slate-400 mb-3">Revisión de Preguntas de este intento:</h4>
+                                {item.details.map((d, i) => (
+                                  <div 
+                                    key={i} 
+                                    className={`p-4 rounded-xl border text-xs ${
+                                      d.isBlank 
+                                        ? 'border-slate-200 bg-slate-100/50 dark:border-slate-800 dark:bg-slate-900/30' 
+                                        : d.isCorrect 
+                                          ? 'border-emerald-200 bg-emerald-50/20 dark:border-emerald-900/20 dark:bg-emerald-950/10' 
+                                          : 'border-rose-200 bg-rose-50/20 dark:border-rose-900/20 dark:bg-rose-950/10'
+                                    }`}
+                                  >
+                                    <div className="flex gap-2.5 items-start mb-2.5">
+                                      <span className="text-sm">{d.isBlank ? '⬜' : d.isCorrect ? '✅' : '❌'}</span>
+                                      <p className="font-bold leading-relaxed">{i + 1}. {d.q}</p>
+                                    </div>
+                                    <div className="ml-7 space-y-1.5">
+                                      <div className={`p-2.5 rounded-lg border text-[11px] ${
+                                        isDarkMode ? 'bg-slate-900/80 border-slate-800' : 'bg-white border-slate-200'
+                                      }`}>
+                                        <span className="font-extrabold text-[9px] uppercase tracking-wider text-slate-400 block mb-0.5">Tu respuesta:</span>
+                                        <span className={d.isBlank ? 'text-slate-400 italic' : d.isCorrect ? 'text-emerald-500 font-semibold' : 'text-rose-500 font-semibold line-through'}>
+                                          {d.userAnswer ?? 'Dejada en blanco'}
+                                        </span>
+                                      </div>
+                                      {!d.isCorrect && (
+                                        <div className={`p-2.5 rounded-lg border text-[11px] ${
+                                          isDarkMode ? 'bg-emerald-950/20 border-emerald-900/30 text-emerald-300' : 'bg-emerald-50 border-emerald-100 text-emerald-800'
+                                        }`}>
+                                          <span className="font-extrabold text-[9px] uppercase tracking-wider block mb-0.5">Respuesta Correcta:</span>
+                                          <span className="font-bold">{d.correctAnswer}</span>
+                                        </div>
+                                      )}
+                                    </div>
+                                  </div>
+                                ))}
+                              </div>
+                            ) : (
+                              <p className="text-slate-400 text-xs italic">El detalle pormenorizado no se guardó para este intento antiguo.</p>
+                            )}
+                          </div>
+                        )}
                       </div>
                     );
                   })}
@@ -954,9 +1510,8 @@
         );
       }
 
-      // TEST
+      // ── VIEW: TEST (Immersive Split Screen) ──
       if (currentView === 'test') {
-        // Intentar recuperar del ref, y si no existe, del sessionStorage
         let test = frozenTestRef.current;
         if (!test) {
           try {
@@ -966,113 +1521,250 @@
               frozenTestRef.current = test;
               testInProgressRef.current = true;
             }
-          } catch (e) { }
+          } catch (e) {}
         }
+
         if (!test || !test.questions || !test.questions.length) return (
           <div className="flex flex-col items-center justify-center min-h-screen gap-4">
-            <p className="text-gray-500">No hay preguntas disponibles.</p>
-            <button onClick={() => { testInProgressRef.current = false; navigate('dashboard'); }} className="px-4 py-2 bg-blue-600 text-white rounded-xl font-semibold hover:bg-blue-700">← Volver al inicio</button>
+            <p className="text-slate-400">No hay preguntas congeladas para este test.</p>
+            <button onClick={() => { testInProgressRef.current = false; navigate('dashboard'); }} className="px-5 py-2.5 bg-indigo-600 text-white rounded-xl font-bold">
+              Volver al inicio
+            </button>
           </div>
         );
+
         const q = test.questions[qIndex];
         const isLast = qIndex === test.questions.length - 1;
         const answered = answers[qIndex] !== undefined;
+
+        // Calcular porcentaje completado en tiempo real
+        const answeredCount = Object.keys(answers).length;
+        const pctDone = Math.round(((qIndex + 1) / test.questions.length) * 100);
+
         return (
-          <div className="min-h-screen bg-gray-50">
-            <header className="bg-white border-b py-4 px-6 sticky top-0 z-10 shadow-sm">
-              <div className="max-w-3xl mx-auto">
-                <div className="flex justify-between items-center mb-3">
-                  <span className="font-bold text-gray-600 text-sm truncate mr-4">{test.name}</span>
-                  <div className="flex items-center gap-3 flex-shrink-0">
-                    <button onClick={() => setInstantFeedback(!instantFeedback)}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${instantFeedback ? 'bg-yellow-100 text-yellow-700 border-yellow-300' : 'bg-gray-100 text-gray-500 border-gray-200 hover:bg-gray-200'}`}>
-                      ⚡ {instantFeedback ? 'Estudio ON' : 'Estudio OFF'}
-                    </button>
-                    <span className="bg-blue-100 text-blue-800 font-bold py-1 px-3 rounded-full text-xs whitespace-nowrap">{qIndex + 1}/{test.questions.length}</span>
+          <div className="min-h-screen flex flex-col lg:flex-row bg-[#080b11] text-slate-100 relative">
+            {/* Background orbs */}
+            <div className="absolute top-0 left-0 w-[50%] h-[50%] rounded-full blur-[140px] bg-indigo-600/10 pointer-events-none"></div>
+
+            {/* Left Nav Grid Drawer / Sidebar */}
+            <aside className="w-full lg:w-80 bg-slate-900/80 border-b lg:border-b-0 lg:border-r border-slate-800/80 p-6 flex flex-col justify-between flex-shrink-0 relative z-10 backdrop-blur-md">
+              <div>
+                <div className="flex justify-between items-center mb-6">
+                  <span className="font-black text-lg tracking-tight">Test<span className="text-indigo-400">App</span></span>
+                  <span className="text-[10px] font-black uppercase px-2.5 py-1 bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 rounded-md">
+                    Cuestionario Activo
+                  </span>
+                </div>
+                
+                <h3 className="font-extrabold text-sm mb-4 line-clamp-2 leading-relaxed text-slate-300">
+                  {test.name}
+                </h3>
+
+                {/* Progress Wheel Stats */}
+                <div className="mb-6 bg-slate-950/40 p-4 rounded-xl border border-slate-800/60 flex items-center gap-3">
+                  <svg className="w-10 h-10 flex-shrink-0 transform -rotate-90">
+                    <circle cx="20" cy="20" r="16" className="stroke-slate-800" strokeWidth="3" fill="transparent" />
+                    <circle cx="20" cy="20" r="16" className="stroke-indigo-500 transition-all duration-300" strokeWidth="3" fill="transparent"
+                      strokeDasharray={2 * Math.PI * 16}
+                      strokeDashoffset={2 * Math.PI * 16 - (answeredCount / test.questions.length) * 2 * Math.PI * 16} />
+                  </svg>
+                  <div>
+                    <span className="block text-xs font-black text-slate-300">{answeredCount} de {test.questions.length}</span>
+                    <span className="block text-[10px] text-slate-400 font-semibold">preguntas respondidas</span>
                   </div>
                 </div>
-                <div className="w-full bg-gray-200 rounded-full h-1.5">
-                  <div className="bg-blue-600 h-1.5 rounded-full transition-all duration-300" style={{ width: `${((qIndex + 1) / test.questions.length) * 100}%` }}></div>
+
+                {/* Study mode premium switch */}
+                <div className="mb-6 p-4 bg-slate-950/40 border border-slate-800/60 rounded-xl flex items-center justify-between">
+                  <div>
+                    <span className="block text-xs font-black text-slate-300">⚡ Modo Estudio</span>
+                    <span className="block text-[9px] text-slate-400 font-semibold">Feedback correcto inmediato</span>
+                  </div>
+                  <button 
+                    onClick={() => setInstantFeedback(!instantFeedback)}
+                    className={`w-12 h-6 rounded-full p-1 transition-colors duration-300 focus:outline-none ${
+                      instantFeedback ? 'bg-amber-500' : 'bg-slate-800'
+                    }`}
+                  >
+                    <div className={`bg-white w-4 h-4 rounded-full shadow-md transform transition-transform duration-300 ${
+                      instantFeedback ? 'translate-x-6' : 'translate-x-0'
+                    }`}></div>
+                  </button>
                 </div>
-              </div>
-            </header>
-            <main className="max-w-3xl mx-auto py-8 px-4">
-              <div className="bg-white p-6 md:p-10 rounded-2xl shadow-sm border border-gray-100 mb-6">
-                <h3 className="text-xl font-semibold text-gray-800 mb-8 leading-relaxed">{q.q}</h3>
-                <div className="space-y-3">
-                  {q.options.map((opt, i) => {
-                    const sel = answers[qIndex] === i;
-                    const correct = q.correct === i;
-                    const isSSTT = test.subject === 'SSTT' || activeSubject === 'SSTT';
-                    let cls = isSSTT 
-                      ? 'border-gray-200 bg-white hover:border-emerald-300 hover:bg-emerald-50/20 text-gray-700'
-                      : 'border-gray-200 bg-white hover:border-blue-300 hover:bg-blue-50/20 text-gray-700';
-                    if (instantFeedback && answered) {
-                      if (correct) cls = 'border-green-500 bg-green-50 text-green-900 font-medium';
-                      else if (sel) cls = 'border-red-500 bg-red-50 text-red-900 font-medium';
-                      else cls = 'border-gray-100 bg-white opacity-40';
-                    } else if (sel) {
-                      cls = isSSTT ? 'border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold' : 'border-blue-500 bg-blue-50 text-blue-900 font-semibold';
+
+                {/* Questions Grid Selector */}
+                <h4 className="text-[10px] font-black uppercase tracking-wider text-slate-400 mb-3">Mapa de Preguntas:</h4>
+                <div className="grid grid-cols-5 gap-2 max-h-[220px] overflow-y-auto pr-1">
+                  {test.questions.map((_, i) => {
+                    const isAns = answers[i] !== undefined;
+                    const isCurr = i === qIndex;
+                    
+                    let bgStyle = 'border-slate-800 text-slate-400 hover:bg-slate-800 hover:text-white ';
+                    if (isCurr) {
+                      bgStyle = 'bg-indigo-600 border-indigo-500 text-white shadow-lg shadow-indigo-600/20 ring-2 ring-indigo-500/20 ';
+                    } else if (isAns) {
+                      bgStyle = 'bg-indigo-950/40 border-indigo-900/60 text-indigo-400 hover:bg-indigo-950 ';
                     }
+
                     return (
-                      <button key={i} onClick={() => { if (!(instantFeedback && answered)) setAnswers({ ...answers, [qIndex]: i }); }}
-                        className={`w-full text-left p-4 rounded-xl border-2 transition-all duration-200 ${cls}`}>
-                        <div className="flex items-start gap-3">
-                          <div className={`w-5 h-5 rounded-full border-2 flex-shrink-0 mt-0.5 flex items-center justify-center transition-colors ${(sel || (instantFeedback && answered && correct)) ? 'bg-current border-current' : 'border-gray-300'}`}>
-                            {(sel || (instantFeedback && answered && correct)) && <div className="w-2 h-2 bg-white rounded-full"></div>}
-                          </div>
-                          <span className="leading-relaxed flex-1 text-sm md:text-base">{opt}</span>
-                          {instantFeedback && answered && correct && <span className="ml-auto text-green-600 font-bold">✓</span>}
-                          {instantFeedback && answered && sel && !correct && <span className="ml-auto text-red-600 font-bold">✗</span>}
-                        </div>
+                      <button 
+                        key={i} 
+                        onClick={() => setQIndex(i)} 
+                        className={`w-9 h-9 rounded-xl border text-[11px] font-black transition-all transform active:scale-95 ${bgStyle}`}
+                      >
+                        {i + 1}
                       </button>
                     );
                   })}
                 </div>
               </div>
-              {test.isExam && (
-                <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-4 mb-6">
-                  <div className="flex items-center justify-between mb-3">
-                    <h4 className="text-xs font-bold text-gray-500 uppercase tracking-wider">Navegar preguntas</h4>
-                    <div className="flex gap-3 text-xs text-gray-400">
-                      <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded bg-blue-100 inline-block border border-blue-300"></span>Respondida</span>
-                      <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded bg-gray-100 inline-block border border-gray-300"></span>Sin responder</span>
-                    </div>
-                  </div>
-                  <div className="flex flex-wrap gap-1.5 mb-4">
-                    {test.questions.map((_, i) => {
-                      const isAnswered = answers[i] !== undefined;
-                      const isCurrent = i === qIndex;
-                      let btnCls = 'w-8 h-8 rounded-lg text-xs font-bold transition-all ';
-                      if (isCurrent) btnCls += 'bg-blue-600 text-white shadow ring-2 ring-blue-300 ring-offset-1';
-                      else if (isAnswered) btnCls += 'bg-blue-100 text-blue-700 hover:bg-blue-200 border border-blue-200';
-                      else btnCls += 'bg-gray-100 text-gray-500 hover:bg-gray-200 border border-gray-200';
-                      return <button key={i} onClick={() => setQIndex(i)} className={btnCls}>{i + 1}</button>;
+
+              <div className="mt-8 pt-4 border-t border-slate-800/60">
+                <button 
+                  onClick={() => {
+                    if (confirm('¿Seguro que deseas salir del test? Tu progreso se perderá.')) {
+                      testInProgressRef.current = false;
+                      navigate('dashboard');
+                    }
+                  }} 
+                  className="w-full py-2.5 border border-slate-800/80 hover:bg-slate-800 text-slate-400 hover:text-white transition-all text-xs font-bold rounded-xl active:scale-95"
+                >
+                  ← Abandonar Test
+                </button>
+              </div>
+            </aside>
+
+            {/* Right Question view frame */}
+            <main className="flex-1 p-6 md:p-12 max-w-4xl mx-auto flex flex-col justify-between relative z-10 min-h-[70vh] lg:min-h-screen">
+              <div>
+                {/* Horizontal simple progress bar */}
+                <div className="flex justify-between items-center mb-3">
+                  <span className="text-xs text-slate-400 font-extrabold uppercase tracking-widest">
+                    Pregunta {qIndex + 1} de {test.questions.length}
+                  </span>
+                  <span className="text-xs text-indigo-400 font-black">{pctDone}%</span>
+                </div>
+                <div className="w-full bg-slate-900 rounded-full h-1.5 mb-8">
+                  <div className="bg-indigo-500 h-1.5 rounded-full transition-all duration-300" style={{ width: `${pctDone}%` }}></div>
+                </div>
+
+                {/* Main Question View Card */}
+                <div className="bg-slate-900/50 border border-slate-800/50 p-8 md:p-12 rounded-[28px] shadow-xl backdrop-blur-sm animate-slide-up mb-6">
+                  <h3 className="text-xl md:text-2xl font-black text-white leading-relaxed mb-8">
+                    {q.q}
+                  </h3>
+
+                  <div className="space-y-3.5">
+                    {q.options.map((opt, i) => {
+                      const sel = answers[qIndex] === i;
+                      const corr = q.correct === i;
+                      const isSSTT = test.subject === 'SSTT' || activeSubject === 'SSTT';
+                      
+                      let optionStyle = 'border-slate-800/80 hover:border-slate-700 bg-slate-950/20 text-slate-300 hover:bg-slate-950/50';
+                      let radioStyle = 'border-slate-700';
+
+                      if (instantFeedback && answered) {
+                        if (corr) {
+                          optionStyle = 'border-emerald-500/80 bg-emerald-950/15 text-emerald-300 font-semibold shadow-inner';
+                          radioStyle = 'border-emerald-500 bg-emerald-500';
+                        } else if (sel) {
+                          optionStyle = 'border-rose-500/80 bg-rose-950/15 text-rose-300 font-semibold shadow-inner';
+                          radioStyle = 'border-rose-500 bg-rose-500';
+                        } else {
+                          optionStyle = 'border-slate-900 bg-slate-950/10 opacity-30';
+                        }
+                      } else if (sel) {
+                        optionStyle = isSSTT 
+                          ? 'border-emerald-500 bg-emerald-950/20 text-emerald-300 font-semibold shadow-inner shadow-emerald-500/5' 
+                          : 'border-indigo-500 bg-indigo-950/20 text-indigo-300 font-semibold shadow-inner shadow-indigo-500/5';
+                        radioStyle = isSSTT ? 'border-emerald-500 bg-emerald-500' : 'border-indigo-500 bg-indigo-500';
+                      }
+
+                      return (
+                        <button 
+                          key={i} 
+                          onClick={() => { if (!(instantFeedback && answered)) setAnswers({ ...answers, [qIndex]: i }); }}
+                          className={`w-full text-left p-4 md:p-5 rounded-2xl border-2 transition-all duration-200 transform active:scale-[0.99] flex items-center justify-between ${optionStyle}`}
+                        >
+                          <div className="flex items-start gap-4">
+                            {/* Circle mimic */}
+                            <div className={`w-5.5 h-5.5 rounded-full border-2 mt-0.5 flex-shrink-0 flex items-center justify-center transition-all ${radioStyle}`}>
+                              {(sel || (instantFeedback && answered && corr)) && (
+                                <div className="w-2 h-2 bg-white rounded-full"></div>
+                              )}
+                            </div>
+                            <span className="leading-relaxed text-sm md:text-base flex-1">{opt}</span>
+                          </div>
+
+                          {/* Instant Check icons */}
+                          {instantFeedback && answered && corr && (
+                            <span className="text-emerald-500 font-extrabold text-base ml-3 flex-shrink-0">✓</span>
+                          )}
+                          {instantFeedback && answered && sel && !corr && (
+                            <span className="text-rose-500 font-extrabold text-base ml-3 flex-shrink-0">✗</span>
+                          )}
+                        </button>
+                      );
                     })}
                   </div>
-                  <div className="flex items-center justify-between pt-3 border-t border-gray-100">
-                    <span className="text-xs text-gray-500 font-medium">{Object.keys(answers).length} de {test.questions.length} respondidas</span>
-                    <button onClick={finishExam}
-                      className="py-2 px-6 bg-green-500 hover:bg-green-600 text-white rounded-xl font-bold text-sm transition-colors shadow-sm">
+                </div>
+
+                {/* Exam Grid Nav bottom pane (only during dynamic full Exams) */}
+                {test.isExam && (
+                  <div className="bg-slate-900/30 border border-slate-800/60 p-4 rounded-2xl flex items-center justify-between mb-6 gap-4">
+                    <span className="text-xs text-slate-400 font-semibold">
+                      {Object.keys(answers).length} de {test.questions.length} respondidas
+                    </span>
+                    <button 
+                      onClick={finishExam}
+                      className="py-2.5 px-6 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-xs transition-colors shadow-sm active:scale-95"
+                    >
                       Finalizar Examen ✓
                     </button>
                   </div>
-                </div>
-              )}
-              <div className="flex justify-between">
-                <button onClick={() => setQIndex(Math.max(0, qIndex - 1))} disabled={qIndex === 0}
-                  className={`flex items-center gap-2 py-3 px-6 rounded-xl font-semibold transition-colors ${qIndex === 0 ? 'text-gray-300 bg-gray-100 cursor-not-allowed' : 'text-gray-700 bg-white border border-gray-200 hover:bg-gray-50'}`}>
+                )}
+              </div>
+
+              {/* Navigation controls */}
+              <div className="flex justify-between items-center gap-4 mt-6">
+                <button 
+                  onClick={() => setQIndex(Math.max(0, qIndex - 1))} 
+                  disabled={qIndex === 0}
+                  className={`flex items-center gap-1.5 py-3 px-6 rounded-xl font-bold transition-all text-xs border ${
+                    qIndex === 0 
+                      ? 'text-slate-600 border-slate-800 bg-slate-950/20 cursor-not-allowed' 
+                      : 'text-slate-300 border-slate-800 hover:bg-slate-800'
+                  } active:scale-95`}
+                >
                   ← Anterior
                 </button>
+                
                 {test.isExam ? (
-                  <button onClick={() => setQIndex(Math.min(test.questions.length - 1, qIndex + 1))} disabled={isLast}
-                    className={`py-3 px-6 rounded-xl font-semibold shadow-md transition-colors ${isLast ? 'bg-gray-100 text-gray-300 cursor-not-allowed' : 'bg-blue-600 hover:bg-blue-700 text-white'}`}>
+                  <button 
+                    onClick={() => setQIndex(Math.min(test.questions.length - 1, qIndex + 1))} 
+                    disabled={isLast}
+                    className={`py-3 px-6 rounded-xl font-bold transition-all text-xs border ${
+                      isLast 
+                        ? 'text-slate-600 border-slate-800 bg-slate-950/20 cursor-not-allowed' 
+                        : 'bg-indigo-600 hover:bg-indigo-700 border-transparent text-white shadow-md shadow-indigo-600/10'
+                    } active:scale-95`}
+                  >
                     Siguiente →
                   </button>
                 ) : !isLast ? (
-                  <button onClick={() => setQIndex(Math.min(test.questions.length - 1, qIndex + 1))} className="py-3 px-6 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-semibold shadow-md transition-colors">Siguiente →</button>
+                  <button 
+                    onClick={() => setQIndex(Math.min(test.questions.length - 1, qIndex + 1))} 
+                    className="py-3 px-6 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold shadow-md shadow-indigo-600/10 transition-all text-xs active:scale-95"
+                  >
+                    Siguiente →
+                  </button>
                 ) : (
-                  <button onClick={finishTest} className="py-3 px-8 bg-green-500 hover:bg-green-600 text-white rounded-xl font-bold shadow-md transition-colors">Finalizar ✓</button>
+                  <button 
+                    onClick={finishTest} 
+                    className="py-3 px-8 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-black shadow-lg shadow-emerald-600/10 transition-all text-xs active:scale-95"
+                  >
+                    Finalizar y Guardar ✓
+                  </button>
                 )}
               </div>
             </main>
@@ -1080,157 +1772,247 @@
         );
       }
 
-      // RESULTS
+      // ── VIEW: RESULTS REPORT CARD ──
       if (currentView === 'results') {
         const test = getTest();
         if (!test) return null;
 
-        // EXAM RESULTS
-        if (test.isExam) {
-          let correctas = 0, incorrectas = 0, blancos = 0;
-          const withRes = test.questions.map((q, i) => {
+        let totalQuestions = test.questions.length;
+        let score = 0;
+        let correctas = 0;
+        let incorrectas = 0;
+        let blancos = 0;
+        let isExamTest = test.isExam;
+
+        let reviewedQuestions = [];
+
+        if (isExamTest) {
+          test.questions.forEach((q, i) => {
             const answered = answers[i] !== undefined;
             const ok = answers[i] === q.correct;
             if (!answered) blancos++; else if (ok) correctas++; else incorrectas++;
-            return { ...q, userAnswer: answers[i], isCorrect: ok, isBlank: !answered };
+            reviewedQuestions.push({ ...q, userAnswer: answers[i], isCorrect: ok, isBlank: !answered });
           });
-          const subject = test.subject || activeSubject;
-          const penalizacion = subject === 'SSTT' ? incorrectas * 0.5 : incorrectas / 3;
+          const penalizacion = activeSubject === 'SSTT' ? incorrectas * 0.5 : incorrectas / 3;
           const notaBruta = correctas - penalizacion;
-          const notaFinal = Math.max(0, Math.round(notaBruta * 100) / 100);
-          const totalQuestions = test.questions.length;
-          const nota10 = Math.round(notaFinal / totalQuestions * 10 * 100) / 100;
-          const passed = notaFinal >= totalQuestions / 2;
-          const questionsToReview = test.questions.filter((q, i) => answers[i] === undefined || answers[i] !== q.correct);
-          return (
-            <div className="min-h-screen bg-gray-50">
-              <header className="bg-white border-b py-4 px-6 shadow-sm">
-                <div className="max-w-4xl mx-auto"><span className="font-extrabold text-xl">Test<span className="text-blue-600">App</span></span></div>
-              </header>
-              <main className="max-w-4xl mx-auto py-8 px-4">
-                <div className={`p-8 rounded-3xl text-white text-center mb-8 shadow-lg ${passed ? 'bg-gradient-to-br from-indigo-500 to-purple-600' : 'bg-gradient-to-br from-red-500 to-rose-600'}`}>
-                  <div className="w-28 h-28 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4 flex-col">
-                    <span className="text-3xl font-black leading-none">{notaFinal}</span>
-                    <span className="text-sm font-bold text-white/70">de {totalQuestions}</span>
+          score = Math.max(0, Math.round(notaBruta * 100) / 100);
+        } else {
+          test.questions.forEach((q, i) => {
+            const answered = answers[i] !== undefined;
+            const ok = answers[i] === q.correct;
+            if (!answered) blancos++; else if (ok) correctas++; else incorrectas++;
+            reviewedQuestions.push({ ...q, userAnswer: answers[i], isCorrect: ok, isBlank: !answered });
+          });
+          score = correctas;
+        }
+
+        const pct = Math.round((correctas / totalQuestions) * 100);
+        const passed = isExamTest ? score >= totalQuestions / 2 : pct >= 50;
+
+        // Apply filters on post-test review feed
+        const filteredReviewQuestions = reviewedQuestions.filter(q => {
+          if (resultFilter === 'Correct') return q.isCorrect && !q.isBlank;
+          if (resultFilter === 'Incorrect') return !q.isCorrect && !q.isBlank;
+          if (resultFilter === 'Blank') return q.isBlank;
+          return true;
+        });
+
+        // Radial progress parameters
+        const radius = 60;
+        const circumference = 2 * Math.PI * radius;
+        const strokeDashoffset = circumference - (pct / 100) * circumference;
+
+        return (
+          <div className="min-h-screen pb-16">
+            <header className={`sticky top-0 z-40 transition-all border-b ${
+              isDarkMode ? 'bg-slate-900/80 border-slate-800/60 backdrop-blur-md' : 'bg-white/85 border-slate-200/60 backdrop-blur-md shadow-sm'
+            }`}>
+              <div className="max-w-4xl mx-auto flex justify-between items-center py-4 px-6">
+                <span className="font-black text-xl">Test<span className="text-indigo-500">App</span></span>
+                <button 
+                  onClick={() => navigate('dashboard')} 
+                  className={`px-4 py-2 rounded-xl text-xs font-bold transition-all border ${
+                    isDarkMode ? 'bg-slate-800 border-slate-700 hover:bg-slate-700' : 'bg-slate-50 border-slate-200 hover:bg-slate-100 shadow-sm'
+                  }`}
+                >
+                  ← Volver al Dashboard
+                </button>
+              </div>
+            </header>
+
+            <main className="max-w-4xl mx-auto py-8 px-6 animate-slide-up">
+              {/* Celebratory Radial Graphic Card */}
+              <div className={`p-8 md:p-10 rounded-[32px] text-white text-center mb-8 shadow-xl relative overflow-hidden bg-gradient-to-br ${
+                passed 
+                  ? 'from-indigo-600 to-purple-800 shadow-indigo-500/10' 
+                  : 'from-rose-600 to-orange-700 shadow-rose-500/10'
+              }`}>
+                {/* Floating decor layers */}
+                <div className="absolute top-[-30%] left-[-20%] w-[50%] h-[80%] bg-white/5 rounded-full blur-3xl pointer-events-none transform -rotate-12"></div>
+                
+                {/* Animated Radial SVG Score Chart */}
+                <div className="relative w-36 h-36 mx-auto mb-4 flex items-center justify-center">
+                  <svg className="w-full h-full transform -rotate-90">
+                    <circle cx="72" cy="72" r={radius} className="stroke-white/10" strokeWidth="6" fill="transparent" />
+                    <circle cx="72" cy="72" r={radius} className="stroke-white transition-all duration-1000" strokeWidth="8" fill="transparent"
+                      strokeDasharray={circumference}
+                      strokeDashoffset={strokeDashoffset}
+                      strokeLinecap="round" />
+                  </svg>
+                  <div className="absolute flex flex-col items-center">
+                    <span className="text-3xl font-black leading-none">{pct}%</span>
+                    <span className="text-[10px] uppercase tracking-wider font-extrabold text-white/75 mt-1">Acierto</span>
                   </div>
-                  <h2 className="text-2xl font-bold mb-1">{passed ? `¡Aprobado, ${currentUser}!` : `Suspenso, ${currentUser}`}</h2>
-                  <p className="text-white/80 mb-5">Nota equivalente: <span className="font-bold text-white">{nota10} / 10</span></p>
-                  <div className="grid grid-cols-3 gap-3 text-center mb-5">
-                    <div className="bg-white/20 rounded-xl p-3">
-                      <div className="text-2xl font-black">{correctas}</div>
-                      <div className="text-xs text-white/80 mt-0.5">Correctas</div>
-                    </div>
-                    <div className="bg-white/20 rounded-xl p-3">
-                      <div className="text-2xl font-black">{incorrectas}</div>
-                      <div className="text-xs text-white/80 mt-0.5">Incorrectas</div>
-                    </div>
-                    <div className="bg-white/20 rounded-xl p-3">
-                      <div className="text-2xl font-black">{blancos}</div>
-                      <div className="text-xs text-white/80 mt-0.5">En blanco</div>
-                    </div>
+                </div>
+
+                <h2 className="text-2xl md:text-3xl font-black mb-1">
+                  {passed ? `¡Excelente aprobado, ${currentUser}!` : `Hay que repasar un poco más, ${currentUser}`}
+                </h2>
+                <p className="text-white/80 text-sm mb-6">
+                  {isExamTest 
+                    ? `Nota final obtenida: ${score} de ${totalQuestions}` 
+                    : `Has acertado ${correctas} de ${totalQuestions} preguntas`
+                  }
+                </p>
+
+                {/* Score breakdown metrics grid */}
+                <div className="grid grid-cols-3 gap-3 text-center max-w-md mx-auto mb-6">
+                  <div className="bg-white/10 rounded-xl p-3 backdrop-blur-sm border border-white/5">
+                    <div className="text-xl font-black text-white">{correctas}</div>
+                    <div className="text-[10px] text-white/75 font-semibold uppercase tracking-wider mt-0.5">Correctas</div>
                   </div>
-                  <p className="text-white/50 text-xs">
-                    {(test.subject || activeSubject) === 'SSTT'
-                      ? `Fórmula: ${correctas} − ${incorrectas}×½ = ${Math.round(notaBruta * 100) / 100} → nota final = ${notaFinal}`
-                      : `Fórmula: ${correctas} − ${incorrectas}/3 = ${Math.round(notaBruta * 100) / 100} → nota final = ${notaFinal}`
+                  <div className="bg-white/10 rounded-xl p-3 backdrop-blur-sm border border-white/5">
+                    <div className="text-xl font-black text-white">{incorrectas}</div>
+                    <div className="text-[10px] text-white/75 font-semibold uppercase tracking-wider mt-0.5">Incorrectas</div>
+                  </div>
+                  <div className="bg-white/10 rounded-xl p-3 backdrop-blur-sm border border-white/5">
+                    <div className="text-xl font-black text-white">{blancos}</div>
+                    <div className="text-[10px] text-white/75 font-semibold uppercase tracking-wider mt-0.5">En blanco</div>
+                  </div>
+                </div>
+
+                {isExamTest && (
+                  <p className="text-white/50 text-[10px] font-semibold">
+                    {activeSubject === 'SSTT'
+                      ? `Fórmula de corrección: ${correctas} − (${incorrectas} × ½) = ${score}`
+                      : `Fórmula de corrección: ${correctas} − (${incorrectas} / 3) = ${score}`
                     }
                   </p>
-                </div>
-                {questionsToReview.length > 0 && (
-                  <div className="mb-6 p-4 bg-amber-50 border border-amber-200 rounded-2xl flex items-center justify-between gap-4 flex-wrap">
-                    <div>
-                      <h4 className="font-bold text-amber-800">📚 Repaso pendiente</h4>
-                      <p className="text-sm text-amber-700 mt-0.5">
-                        {incorrectas > 0 && `${incorrectas} incorrecta${incorrectas !== 1 ? 's' : ''}`}
-                        {incorrectas > 0 && blancos > 0 && ' y '}
-                        {blancos > 0 && `${blancos} en blanco`}
-                        {' — puedes repasar estas preguntas ahora'}
-                      </p>
-                    </div>
-                    <button onClick={startExamReview}
-                      className="py-2 px-5 bg-amber-500 hover:bg-amber-600 text-white rounded-xl font-bold text-sm transition-colors whitespace-nowrap shadow-sm">
-                      Repasar ahora →
-                    </button>
-                  </div>
                 )}
-                <h3 className="text-xl font-bold text-gray-800 mb-4">Revisión de respuestas</h3>
-                <div className="space-y-4 mb-8">
-                  {withRes.map((q, i) => (
-                    <div key={i} className={`p-5 rounded-2xl border ${q.isBlank ? 'border-gray-200 bg-gray-50/60' : q.isCorrect ? 'border-green-200 bg-green-50/40' : 'border-red-200 bg-red-50/40'}`}>
-                      <div className="flex items-start gap-3 mb-3">
-                        <span className="text-xl flex-shrink-0">{q.isBlank ? '⬜' : q.isCorrect ? '✅' : '❌'}</span>
-                        <h4 className="font-semibold text-gray-800 text-sm leading-relaxed">{i + 1}. {q.q}</h4>
+              </div>
+
+              {/* Repasar errores Simulación bar */}
+              {(incorrectas > 0 || blancos > 0) && (
+                <div className={`mb-8 p-5 border rounded-2xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4 ${
+                  isDarkMode ? 'bg-amber-950/20 border-amber-900/30' : 'bg-amber-50 border-amber-200'
+                }`}>
+                  <div>
+                    <h4 className={`font-extrabold text-sm ${isDarkMode ? 'text-amber-400' : 'text-amber-800'}`}>
+                      Repaso del intento disponible
+                    </h4>
+                    <p className={`text-xs mt-0.5 ${isDarkMode ? 'text-amber-500/80' : 'text-amber-700'}`}>
+                      Has tenido {incorrectas} fallos y {blancos} respuestas en blanco. Puedes repasar ahora este conjunto de preguntas falladas.
+                    </p>
+                  </div>
+                  <button 
+                    onClick={startExamReview}
+                    className="py-2.5 px-5 bg-amber-500 hover:bg-amber-600 text-white rounded-xl font-bold text-xs shadow-sm transition-all active:scale-95 flex-shrink-0"
+                  >
+                    Repasar Errores Ahora →
+                  </button>
+                </div>
+              )}
+
+              {/* Header Filters for reviewed question feed */}
+              <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
+                <h3 className="text-lg font-black">Revisión Pormenorizada</h3>
+                <div className={`p-1 rounded-xl border flex gap-1 ${
+                  isDarkMode ? 'bg-slate-900 border-slate-800' : 'bg-slate-100 border-slate-200'
+                }`}>
+                  {[
+                    { id: 'All', label: 'Todas' },
+                    { id: 'Correct', label: 'Correctas' },
+                    { id: 'Incorrect', label: 'Errores' },
+                    { id: 'Blank', label: 'Blancas' }
+                  ].map(f => (
+                    <button
+                      key={f.id}
+                      onClick={() => setResultFilter(f.id)}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                        resultFilter === f.id
+                          ? isDarkMode
+                            ? 'bg-slate-800 text-white shadow-sm'
+                            : 'bg-white text-slate-800 shadow-sm'
+                          : 'text-slate-400 hover:text-slate-600 dark:hover:text-slate-200'
+                      }`}
+                    >
+                      {f.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Reviewed Question Feed */}
+              <div className="space-y-4 mb-8">
+                {filteredReviewQuestions.length === 0 ? (
+                  <div className="text-center py-10 text-slate-400 text-xs">
+                    No hay preguntas con el filtro seleccionado.
+                  </div>
+                ) : (
+                  filteredReviewQuestions.map((q, i) => (
+                    <div 
+                      key={i} 
+                      className={`p-6 rounded-2xl border transition-all ${
+                        q.isBlank 
+                          ? 'border-slate-200 bg-slate-50/50 dark:border-slate-800/80' 
+                          : q.isCorrect 
+                            ? 'border-emerald-200 bg-emerald-50/20 dark:border-emerald-900/20 dark:bg-emerald-950/10' 
+                            : 'border-rose-200 bg-rose-50/20 dark:border-rose-900/20 dark:bg-rose-950/10'
+                      }`}
+                    >
+                      <div className="flex items-start gap-3 mb-4">
+                        <span className="text-base flex-shrink-0 mt-0.5">
+                          {q.isBlank ? '⬜' : q.isCorrect ? '✅' : '❌'}
+                        </span>
+                        <h4 className="font-extrabold text-sm leading-relaxed">{i + 1}. {q.q}</h4>
                       </div>
-                      <div className="ml-8 space-y-2">
-                        <div className="p-3 bg-white rounded-lg border border-gray-200 text-sm">
-                          <span className="text-xs font-bold text-gray-400 block mb-1">TU RESPUESTA:</span>
-                          <span className={q.isBlank ? 'text-gray-400 italic' : q.isCorrect ? 'text-green-700' : 'text-red-600 line-through'}>{q.userAnswer !== undefined ? q.options[q.userAnswer] : 'No respondida'}</span>
+
+                      <div className="ml-7 space-y-2">
+                        <div className={`p-3.5 rounded-xl border text-xs ${
+                          isDarkMode ? 'bg-slate-900/80 border-slate-800' : 'bg-white border-slate-200 shadow-sm'
+                        }`}>
+                          <span className="font-extrabold text-[9px] uppercase tracking-wider text-slate-400 block mb-0.5">
+                            Tu Respuesta:
+                          </span>
+                          <span className={q.isBlank ? 'text-slate-400 italic' : q.isCorrect ? 'text-emerald-500 font-semibold' : 'text-rose-500 font-semibold line-through'}>
+                            {q.userAnswer !== undefined ? q.options[q.userAnswer] : 'No respondida'}
+                          </span>
                         </div>
+                        
                         {!q.isCorrect && (
-                          <div className="p-3 bg-red-50 rounded-lg border border-red-200 text-sm">
-                            <span className="text-xs font-bold text-red-600 block mb-1">RESPUESTA CORRECTA:</span>
-                            <span className="text-red-800 font-medium">{q.options[q.correct]}</span>
+                          <div className={`p-3.5 rounded-xl border text-xs ${
+                            isDarkMode ? 'bg-emerald-950/20 border-emerald-900/30 text-emerald-300' : 'bg-emerald-50 border-emerald-100 text-emerald-800'
+                          }`}>
+                            <span className="font-extrabold text-[9px] uppercase tracking-wider block mb-0.5">
+                              Respuesta Correcta:
+                            </span>
+                            <span className="font-bold">{q.options[q.correct]}</span>
                           </div>
                         )}
                       </div>
                     </div>
-                  ))}
-                </div>
-                <div className="flex justify-center">
-                  <button onClick={() => navigate('dashboard')} className="py-3 px-8 bg-gray-800 hover:bg-gray-900 text-white rounded-xl font-bold shadow-md transition-colors">← Volver al Inicio</button>
-                </div>
-              </main>
-            </div>
-          );
-        }
+                  ))
+                )}
+              </div>
 
-        // REGULAR TEST RESULTS
-        let correct = 0;
-        const withRes = test.questions.map((q, i) => {
-          const ok = answers[i] === q.correct;
-          if (ok) correct++;
-          return { ...q, userAnswer: answers[i], isCorrect: ok };
-        });
-        const pct = Math.round(correct / test.questions.length * 100);
-        const passed = pct >= 50;
-        return (
-          <div className="min-h-screen bg-gray-50">
-            <header className="bg-white border-b py-4 px-6 shadow-sm">
-              <div className="max-w-4xl mx-auto"><span className="font-extrabold text-xl">Test<span className="text-blue-600">App</span></span></div>
-            </header>
-            <main className="max-w-4xl mx-auto py-8 px-4">
-              <div className={`p-8 rounded-3xl text-white text-center mb-8 shadow-lg ${passed ? 'bg-gradient-to-br from-green-500 to-emerald-600' : 'bg-gradient-to-br from-red-500 to-rose-600'}`}>
-                <div className="w-24 h-24 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <span className="text-4xl font-black">{pct}%</span>
-                </div>
-                <h2 className="text-2xl font-bold mb-1">{passed ? '¡Buen trabajo, ' + currentUser + '!' : 'Hay que repasar más, ' + currentUser}</h2>
-                <p className="text-white/80">{correct} de {test.questions.length} correctas en "{test.name}"</p>
-              </div>
-              <h3 className="text-xl font-bold text-gray-800 mb-4">Revisión de respuestas</h3>
-              <div className="space-y-4 mb-8">
-                {withRes.map((q, i) => (
-                  <div key={i} className={`p-5 rounded-2xl border ${q.isCorrect ? 'border-green-200 bg-green-50/40' : 'border-red-200 bg-red-50/40'}`}>
-                    <div className="flex items-start gap-3 mb-3">
-                      <span className="text-xl flex-shrink-0">{q.isCorrect ? '✅' : '❌'}</span>
-                      <h4 className="font-semibold text-gray-800 text-sm leading-relaxed">{i + 1}. {q.q}</h4>
-                    </div>
-                    <div className="ml-8 space-y-2">
-                      <div className="p-3 bg-white rounded-lg border border-gray-200 text-sm">
-                        <span className="text-xs font-bold text-gray-400 block mb-1">TU RESPUESTA:</span>
-                        <span className={q.isCorrect ? 'text-green-700' : 'text-red-600 line-through'}>{q.userAnswer !== undefined ? q.options[q.userAnswer] : 'No respondida'}</span>
-                      </div>
-                      {!q.isCorrect && (
-                        <div className="p-3 bg-red-50 rounded-lg border border-red-200 text-sm">
-                          <span className="text-xs font-bold text-red-600 block mb-1">RESPUESTA CORRECTA:</span>
-                          <span className="text-red-800 font-medium">{q.options[q.correct]}</span>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                ))}
-              </div>
-              <div className="flex justify-center">
-                <button onClick={() => navigate('dashboard')} className="py-3 px-8 bg-gray-800 hover:bg-gray-900 text-white rounded-xl font-bold shadow-md transition-colors">← Volver al Inicio</button>
+              {/* Lower center button */}
+              <div className="flex justify-center mt-8">
+                <button 
+                  onClick={() => navigate('dashboard')} 
+                  className="py-3 px-8 bg-slate-800 hover:bg-slate-900 dark:bg-slate-800 dark:hover:bg-slate-700 text-white rounded-xl font-extrabold text-xs shadow-md transition-all active:scale-95"
+                >
+                  Volver al Inicio
+                </button>
               </div>
             </main>
           </div>
