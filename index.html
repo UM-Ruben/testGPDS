@@ -56,7 +56,10 @@
     } catch (e) { console.warn('Firebase no disponible, usando almacenamiento local', e); }
 
     function App() {
-      const [testData, setTestData] = useState({});
+      const [testData, setTestData] = useState({});         // GPDS
+      const [testDataSSTT, setTestDataSSTT] = useState({});   // SSTT 2025-26
+      const [testDataSSTT2425, setTestDataSSTT2425] = useState({}); // SSTT 2024-25
+      const [activeSubject, setActiveSubject] = useState(() => localStorage.getItem('gpds_subject') || 'GPDS'); // 'GPDS' | 'SSTT'
       const [test2025, setTest2025] = useState([]);
       const [loading, setLoading] = useState(true);
       const [currentUser, setCurrentUser] = useState(() => localStorage.getItem('gpds_currentUser') || sessionStorage.getItem('gpds_currentUser') || null);
@@ -122,6 +125,21 @@
           setLoading(false);
         });
       }, []);
+
+      // Dataset activo segun asignatura (año actual para lookup simple)
+      const activeTestData = activeSubject === 'SSTT' ? testDataSSTT : testData;
+      // Para SSTT: datos del año anterior
+      const activeSSTT2425 = activeSubject === 'SSTT' ? testDataSSTT2425 : {};
+      // Lookup combinado: busca en ambos años de SSTT (necesario para startTest y startExam)
+      const allActiveTestData = activeSubject === 'SSTT'
+        ? { ...testDataSSTT, ...testDataSSTT2425 }
+        : testData;
+
+      // Cambia de asignatura y persiste la elección
+      const switchSubject = (subj) => {
+        setActiveSubject(subj);
+        localStorage.setItem('gpds_subject', subj);
+      };
 
       useEffect(() => {
         if (!auth) return;
@@ -270,7 +288,9 @@
         Object.values(dataset).forEach(t => {
           t.questions.forEach(q => allQ.push(JSON.parse(JSON.stringify(q))));
         });
-        test2025.forEach(q => allQ.push(JSON.parse(JSON.stringify(q))));
+        if (activeSubject === 'GPDS') {
+          test2025.forEach(q => allQ.push(JSON.parse(JSON.stringify(q))));
+        }
         if (!allQ.length) return;
         // Sin límite: todas las preguntas del conjunto seleccionado
         const selected = shuffle(allQ).map(shuffleOptions);
@@ -370,7 +390,7 @@
           isBlank: answers[i] === undefined
         }));
         saveStats({
-          history: [{ testName: test.name, score: notaFinal, total: 60, correctas, incorrectas, blancos, notaFinal, date: new Date().toLocaleString(), details, isExam: true }, ...stats.history].slice(0, 50),
+          history: [{ testName: test.name, score: notaFinal, total: test.questions.length, correctas, incorrectas, blancos, notaFinal, subject: activeSubject, date: new Date().toLocaleString(), details, isExam: true }, ...stats.history].slice(0, 50),
           failedQuestions: failed,
           passedQuestions: passed
         });
@@ -524,48 +544,182 @@
                 </div>
               </div>
             )}
-            <div className="mb-10">
-              <div className="bg-gradient-to-br from-indigo-600 to-purple-700 rounded-2xl p-6 text-white shadow-lg">
-                <div className="flex flex-col md:flex-row md:items-center gap-5">
-                  <div className="flex-1">
-                    <div className="flex items-center gap-3 mb-2">
-                      <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center text-xl">📝</div>
-                      <h3 className="text-xl font-bold">Examen Completo</h3>
+            {/* ── Selector de asignatura ── */}
+            <div className="mb-8">
+              <div className="inline-flex bg-gray-200 rounded-xl p-1 gap-1">
+                {['GPDS', 'SSTT'].map(subj => (
+                  <button key={subj} onClick={() => switchSubject(subj)}
+                    className={`px-6 py-2 rounded-lg font-bold text-sm transition-all ${
+                      activeSubject === subj
+                        ? (subj === 'SSTT' ? 'bg-emerald-600 text-white shadow-md' : 'bg-blue-600 text-white shadow-md')
+                        : 'text-gray-500 hover:text-gray-700'
+                    }`}>
+                    {subj === 'GPDS' ? '🎓 GPDS' : '🌐 SSTT'}
+                  </button>
+                ))}
+              </div>
+              <p className="text-xs text-gray-400 mt-2 ml-1">
+                {activeSubject === 'GPDS'
+                  ? 'Gestión y Planificación de Proyectos de Desarrollo de Software'
+                  : 'Servicios y Sistemas Telemáticos'}
+              </p>
+            </div>
+
+            {/* ── Examen(es) ── */}
+            {activeSubject === 'SSTT' ? (
+              // SSTT: 3 tarjetas de examen
+              <div className="mb-10 grid md:grid-cols-3 gap-4">
+                {/* 2025-26 */}
+                <div className="bg-gradient-to-br from-emerald-600 to-teal-700 rounded-2xl p-5 text-white shadow-lg flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center gap-2 mb-2">
+                      <div className="w-8 h-8 bg-white/20 rounded-lg flex items-center justify-center text-base">📝</div>
+                      <h3 className="font-bold text-base">Examen 2025-26</h3>
                     </div>
-                    <p className="text-white/80 text-sm mb-3">60 preguntas aleatorias de todos los bloques</p>
-                    <div className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-white/70">
-                      <span>• Navegación libre entre preguntas</span>
-                      <span>• Penalización: −1 por cada 3 fallos</span>
-                      <span>• Repaso de fallos y blancos al finalizar</span>
+                    <p className="text-white/70 text-xs mb-2">{Object.values(testDataSSTT).reduce((s,t)=>s+t.questions.length,0)} preguntas · todas incluidas</p>
+                    <div className="text-white/60 text-xs space-y-0.5">
+                      <div>• Penalización: −½ por fallo</div>
+                      <div>• Blancos: no penalizan</div>
                     </div>
                   </div>
-                  <button onClick={startExam}
-                    className="py-3 px-8 bg-white text-indigo-700 rounded-xl font-bold hover:bg-indigo-50 transition-colors shadow-md whitespace-nowrap self-start md:self-center">
-                    Comenzar Examen →
+                  <button onClick={() => startExam(testDataSSTT, 'Examen SSTT 2025-26')}
+                    className="mt-4 w-full py-2 bg-white text-emerald-700 rounded-xl font-bold hover:bg-emerald-50 transition-colors text-sm shadow">
+                    Comenzar →
+                  </button>
+                </div>
+                {/* 2024-25 */}
+                <div className="bg-gradient-to-br from-teal-600 to-cyan-700 rounded-2xl p-5 text-white shadow-lg flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center gap-2 mb-2">
+                      <div className="w-8 h-8 bg-white/20 rounded-lg flex items-center justify-center text-base">📝</div>
+                      <h3 className="font-bold text-base">Examen 2024-25</h3>
+                    </div>
+                    <p className="text-white/70 text-xs mb-2">{Object.values(testDataSSTT2425).reduce((s,t)=>s+t.questions.length,0)} preguntas · todas incluidas</p>
+                    <div className="text-white/60 text-xs space-y-0.5">
+                      <div>• Penalización: −½ por fallo</div>
+                      <div>• Blancos: no penalizan</div>
+                    </div>
+                  </div>
+                  <button onClick={() => startExam(testDataSSTT2425, 'Examen SSTT 2024-25')}
+                    className="mt-4 w-full py-2 bg-white text-teal-700 rounded-xl font-bold hover:bg-teal-50 transition-colors text-sm shadow">
+                    Comenzar →
+                  </button>
+                </div>
+                {/* Todos */}
+                <div className="bg-gradient-to-br from-indigo-600 to-purple-700 rounded-2xl p-5 text-white shadow-lg flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center gap-2 mb-2">
+                      <div className="w-8 h-8 bg-white/20 rounded-lg flex items-center justify-center text-base">🎯</div>
+                      <h3 className="font-bold text-base">Examen Completo</h3>
+                    </div>
+                    <p className="text-white/70 text-xs mb-2">{Object.values(allActiveTestData).reduce((s,t)=>s+t.questions.length,0)} preguntas · ambos cursos</p>
+                    <div className="text-white/60 text-xs space-y-0.5">
+                      <div>• Penalización: −½ por fallo</div>
+                      <div>• Blancos: no penalizan</div>
+                    </div>
+                  </div>
+                  <button onClick={() => startExam(allActiveTestData, 'Examen SSTT Completo')}
+                    className="mt-4 w-full py-2 bg-white text-indigo-700 rounded-xl font-bold hover:bg-indigo-50 transition-colors text-sm shadow">
+                    Comenzar →
                   </button>
                 </div>
               </div>
-            </div>
-            {Object.entries(grouped).map(([block, tests]) => (
-              <div key={block} className="mb-10">
-                <h3 className="text-lg font-bold text-gray-700 mb-4 pb-2 border-b-2 border-blue-100">📚 {block}</h3>
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {tests.map(([key, test]) => (
-                    <div key={key} className="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md hover:-translate-y-1 transition-all">
-                      <div className="flex justify-between items-start mb-3">
-                        <div className="p-2 bg-blue-50 rounded-lg">
-                          <svg className="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
-                        </div>
-                        <span className="text-xs font-bold bg-gray-100 text-gray-600 px-2 py-1 rounded-full">{test.questions.length} preguntas</span>
-                      </div>
-                      <h4 className="font-bold text-gray-800 mb-1 text-sm leading-snug">{test.name}</h4>
-                      <p className="text-xs text-gray-400 mb-4">ID: {test.id}</p>
-                      <button onClick={() => startTest(key)} className="w-full py-2 bg-gray-50 hover:bg-blue-600 hover:text-white text-gray-700 rounded-xl font-semibold transition-colors border border-gray-200 hover:border-blue-600 text-sm">Iniciar Test →</button>
+            ) : (
+              // GPDS: 2 tarjetas
+              <div className="mb-10 grid md:grid-cols-2 gap-4">
+                {/* Regular GPDS */}
+                <div className="bg-gradient-to-br from-blue-600 to-indigo-700 rounded-2xl p-5 text-white shadow-lg flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center gap-2 mb-2">
+                      <div className="w-8 h-8 bg-white/20 rounded-lg flex items-center justify-center text-base">📝</div>
+                      <h3 className="font-bold text-base">Examen Completo — GPDS</h3>
                     </div>
-                  ))}
+                    <p className="text-white/70 text-xs mb-2">{Object.values(testData).reduce((s,t)=>s+t.questions.length,0)} preguntas de todos los bloques</p>
+                    <div className="text-white/60 text-xs space-y-0.5">
+                      <div>• Penalización: −⅓ por fallo</div>
+                      <div>• Blancos: no penalizan</div>
+                    </div>
+                  </div>
+                  <button onClick={() => startExam(testData, 'Examen GPDS')}
+                    className="mt-4 w-full py-2 bg-white text-blue-700 rounded-xl font-bold hover:bg-blue-50 transition-colors text-sm shadow">
+                    Comenzar →
+                  </button>
                 </div>
+                {/* 2025 Bank */}
+                {test2025.length > 0 && (
+                  <div className="bg-gradient-to-br from-purple-600 to-indigo-700 rounded-2xl p-5 text-white shadow-lg flex flex-col justify-between">
+                    <div>
+                      <div className="flex items-center gap-2 mb-2">
+                        <div className="w-8 h-8 bg-white/20 rounded-lg flex items-center justify-center text-base">🎓</div>
+                        <h3 className="font-bold text-base">Examen Completo 2025</h3>
+                      </div>
+                      <p className="text-white/70 text-xs mb-2">{test2025.length} preguntas del banco oficial 2025</p>
+                      <div className="text-white/60 text-xs space-y-0.5">
+                        <div>• Penalización: −⅓ por fallo</div>
+                        <div>• Blancos: no penalizan</div>
+                      </div>
+                    </div>
+                    <button onClick={startExam2025}
+                      className="mt-4 w-full py-2 bg-white text-purple-700 rounded-xl font-bold hover:bg-purple-50 transition-colors text-sm shadow">
+                      Comenzar →
+                    </button>
+                  </div>
+                )}
               </div>
-            ))}
+            )}
+
+            {/* ── Render de tests: una sección por año en SSTT, una sola sección en GPDS ── */}
+            {(() => {
+              const renderBlocks = (blocks, colorOverride) => blocks.map(([block, tests]) => (
+                <div key={block} className="mb-10">
+                  <h3 className={`text-lg font-bold text-gray-700 mb-4 pb-2 border-b-2 ${activeSubject === 'SSTT' ? 'border-emerald-100' : 'border-blue-100'}`}>📚 {block}</h3>
+                  <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {tests.map(([key, test]) => (
+                      <div key={key} className="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md hover:-translate-y-1 transition-all">
+                        <div className="flex justify-between items-start mb-3">
+                          <div className={`p-2 rounded-lg ${(colorOverride || subjectColor).light}`}>
+                            <svg className={`w-5 h-5 ${(colorOverride || subjectColor).text}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+                          </div>
+                          <span className={`text-xs font-bold px-2 py-1 rounded-full ${(colorOverride || subjectColor).badge}`}>{test.questions.length} preguntas</span>
+                        </div>
+                        <h4 className="font-bold text-gray-800 mb-1 text-sm leading-snug">{test.name}</h4>
+                        <p className="text-xs text-gray-400 mb-4">ID: {test.id}</p>
+                        <button onClick={() => startTest(key)} className={`w-full py-2 bg-gray-50 hover:text-white text-gray-700 rounded-xl font-semibold transition-colors border border-gray-200 text-sm ${activeSubject === 'SSTT' ? 'hover:bg-emerald-600 hover:border-emerald-600' : 'hover:bg-blue-600 hover:border-blue-600'}`}>Iniciar Test →</button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ));
+
+              if (activeSubject !== 'SSTT') return renderBlocks(sortedBlocks, null);
+
+              // Colores ligeramente distintos para el año anterior (teal más apagado)
+              const oldYearColor = { light: 'bg-teal-50', text: 'text-teal-600', badge: 'bg-teal-100 text-teal-700' };
+              return (
+                <>
+                  {/* Curso 2025-26 */}
+                  {sortedBlocks.length > 0 && (
+                    <div className="mb-2">
+                      <div className="flex items-center gap-3 mb-6">
+                        <span className="bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-full">📅 Curso 2025-26</span>
+                        <span className="text-xs text-gray-400">{Object.keys(testDataSSTT).length} tests · {Object.values(testDataSSTT).reduce((s,t)=>s+t.questions.length,0)} preguntas</span>
+                      </div>
+                      {renderBlocks(sortedBlocks, null)}
+                    </div>
+                  )}
+                  {/* Curso 2024-25 */}
+                  {sortedBlocks2425.length > 0 && (
+                    <div className="mb-2">
+                      <div className="flex items-center gap-3 mb-6 mt-4">
+                        <span className="bg-teal-600 text-white text-xs font-bold px-3 py-1 rounded-full">📅 Curso 2024-25</span>
+                        <span className="text-xs text-gray-400">{Object.keys(testDataSSTT2425).length} tests · {Object.values(testDataSSTT2425).reduce((s,t)=>s+t.questions.length,0)} preguntas</span>
+                      </div>
+                      {renderBlocks(sortedBlocks2425, oldYearColor)}
+                    </div>
+                  )}
+                </>
+              );
+            })()}
             {stats.history.length > 0 && (
               <div className="mb-8">
                 <div className="flex justify-between items-center mb-4">
@@ -857,10 +1011,13 @@
             if (!answered) blancos++; else if (ok) correctas++; else incorrectas++;
             return { ...q, userAnswer: answers[i], isCorrect: ok, isBlank: !answered };
           });
-          const notaBruta = correctas - incorrectas / 3;
+          const subject = test.subject || activeSubject;
+          const penalizacion = subject === 'SSTT' ? incorrectas * 0.5 : incorrectas / 3;
+          const notaBruta = correctas - penalizacion;
           const notaFinal = Math.max(0, Math.round(notaBruta * 100) / 100);
-          const nota10 = Math.round(notaFinal / 60 * 10 * 100) / 100;
-          const passed = notaFinal >= 30;
+          const totalQuestions = test.questions.length;
+          const nota10 = Math.round(notaFinal / totalQuestions * 10 * 100) / 100;
+          const passed = notaFinal >= totalQuestions / 2;
           const questionsToReview = test.questions.filter((q, i) => answers[i] === undefined || answers[i] !== q.correct);
           return (
             <div className="min-h-screen bg-gray-50">
@@ -871,7 +1028,7 @@
                 <div className={`p-8 rounded-3xl text-white text-center mb-8 shadow-lg ${passed ? 'bg-gradient-to-br from-indigo-500 to-purple-600' : 'bg-gradient-to-br from-red-500 to-rose-600'}`}>
                   <div className="w-28 h-28 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4 flex-col">
                     <span className="text-3xl font-black leading-none">{notaFinal}</span>
-                    <span className="text-sm font-bold text-white/70">de 60</span>
+                    <span className="text-sm font-bold text-white/70">de {totalQuestions}</span>
                   </div>
                   <h2 className="text-2xl font-bold mb-1">{passed ? `¡Aprobado, ${currentUser}!` : `Suspenso, ${currentUser}`}</h2>
                   <p className="text-white/80 mb-5">Nota equivalente: <span className="font-bold text-white">{nota10} / 10</span></p>
