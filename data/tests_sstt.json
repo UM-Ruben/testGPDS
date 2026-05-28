@@ -924,218 +924,281 @@
     ]
   },
   "exjun2024": {
-    "id": "exjun2024",
-    "name": "Examen Final Junio 2024 (Bloque I y II)",
-    "block": "Examen",
-    "source": "examen_completo_y_resuelto.json",
-    "questions": [
-      {
-        "q": "¿En cuál de los modos de funcionamiento HTTP pueden enviarse en paralelo varias peticiones de objetos desde un cliente a un servidor? Indica la sentencia VERDADERA:",
-        "options": [
-          "A: HTTP persistente con pipeline",
-          "B: HTTP persistente sin pipeline",
-          "C: HTTP no-persistente"
-        ],
-        "correct": 0
-      },
-      {
-        "q": "Se observa en wireshark que un navegador recibe una cabecera Connection: close. Indica la respuesta CORRECTA:",
-        "options": [
-          "A: La conexión TCP se cerrará sólo cuando se cierre el navegador web",
-          "B: La conexión TCP se cerrará en cada intercambio HTTP request/response.",
-          "C: La conexión TCP se cerrará tras unos segundos, donde podría recibir varias peticiones HTTP request sobre la misma conexión TCP."
-        ],
-        "correct": 1
-      },
-      {
-        "q": "Comparando HTTP/2 con frame de 1KB y HTTP/1.1. Se piden tres objetos GET O1=10KB, GET O2=7KB, GET O3=8KB de forma secuencial. Indica la sentencia VERDADERA:",
-        "options": [
-          "A: Con HTTP/2.0, los objetos terminan de llegar en este orden: O3, O2, O1 y con HTTP/1.1 llegan en este orden: O1, O2, O3",
-          "B: Con HTTP/2.0, los objetos terminan de llegar en este orden: O1, O2, O3 y con HTTP/1.1 llegan en este orden: O1, O2, O3",
-          "C: Con HTTP/2.0, los objetos terminan de llegar en este orden: O2, O3, O1 y con HTTP/1.1 llegan en este orden: O1, O2, O3"
-        ],
-        "correct": 2
-      },
-      {
-        "q": "Un intercambio típico con POP en el modo \"descargar y borrar\" incluye la siguiente secuencia de comandos:",
-        "options": [
-          "A: USER, PASS, LIST, RETR, DELE, QUIT",
-          "B: USER, PASS, RETR, DELE",
-          "C: USER, PASS, LIST, RETR, QUIT"
-        ],
-        "correct": 0
-      },
-      {
-        "q": "Indica cuáles son los estados por los que puede pasar una sesión del protocolo IMAP. Indica la respuesta VERDADERA:",
-        "options": [
-          "A: AUTHORIZATION, TRANSACTION, UPDATE",
-          "B: NOT AUTHENTICATED, AUTHORIZATION, TRANSACTION, LOGOUT",
-          "C: NOT AUTHENTICATED, AUTHENTICATED, SELECTED, LOGOUT"
-        ],
-        "correct": 2
-      },
-      {
-        "q": "Un usuario accede el 31 de mayo de 2024 a www.foo.com al recurso / y el servidor web le devuelve el index.html y una cookie de la siguiente manera Set-Cookie: ID=1; Domain=foo.com; Path=/; Expires=Wed, 6 Jun 2024 22:23:01 GMT. Luego cierra el navegador. Dos días más tarde, el usuario accede a www1.foo.com también para acceder al / y recuperar el index.html. En la segunda petición:",
-        "options": [
-          "A: El navegador no incluirá la cookie porque se está accediendo a un servidor diferente al de la primera petición",
-          "B: El navegador no incluirá la cookie porque el navegador la considerará expirada.",
-          "C: El navegador incluirá la cookie."
-        ],
-        "correct": 2
-      },
-      {
-        "q": "La secuencia típica de comandos SMTP que un cliente de correo manda al servidor de correo para el envío de un mensaje seria (Indica la respuesta VERDADERA):",
-        "options": [
-          "A: HELO-DATA-RCPT TO-MAIL FROM-QUIT",
-          "B: HELO-MAIL FROM-RCPT TO-DATA-QUIT",
-          "C: HELO-MAIL FROM-DATA-RCPT TO"
-        ],
-        "correct": 1
-      },
-      {
-        "q": "Con relación al servicio SMTP y POP. Indica la sentencia VERDADERA",
-        "options": [
-          "A: Deben compartir un buzón de correo donde depositar (SMTP) y leer (POP) los mensajes de correo de los usuarios.",
-          "B: SMTP emplea TCP y POP emplea UDP en la capa de transporte.",
-          "C: SMTP y POP comparten el mismo número de puerto 110."
-        ],
-        "correct": 0
-      },
-      {
-        "q": "Según el estándar MIME. ¿Cómo se representa el contenido incluido bajo la etiqueta multipart/alternative. Indica la sentencia VERDADERA:",
-        "options": [
-          "A: Se muestra todo el contenido que exista bajo esta etiqueta, desordenado.",
-          "B: Se muestra todo el contenido que exista bajo esta etiqueta, ordenado.",
-          "C: Se muestra solo una versión del contenido que exista bajo esta etiqueta."
-        ],
-        "correct": 2
-      },
-      {
-        "q": "El servidor DNS encargado de resolver los nombres de los servidores Top Level Domain es de tipo (es decir quién contiene los registros NS):",
-        "options": [
-          "A: Servidor DNS raíz",
-          "B: Servidor Authoritative/Autoritario",
-          "C: No es necesario resolver sus nombres, pues son servidores bien conocidos."
-        ],
-        "correct": 0
-      },
-      {
-        "q": "¿En cuanto a los mensajes DNS (marca la VERDADERA):",
-        "options": [
-          "A: Las respuestas DNS (Reply) siempre incluyen las preguntas que se realizaron.",
-          "B: Un mensaje de solicitud (Query) puede ser más largo que su respuesta (Reply) correspondiente.",
-          "C: Ambas son verdaderas."
-        ],
-        "correct": 0
-      },
-      {
-        "q": "En DNS, siguiendo el formato de RR (name, type, value, ttl), ¿cuál es el formato correcto para un registro que indica cuál es el servidor primario de nombres (DNS) del dominio example.com? (Indica la sentencia VERDADERA)",
-        "options": [
-          "A: ( example.com., NS, dns1.example.com., 64)",
-          "B: ( example.com., NS, 192.168.56.102, 64)",
-          "C: ( dns1.example.com., NS, example.com., 64)"
-        ],
-        "correct": 0
-      },
-      {
-        "q": "¿En qué nivel OSI se sitúa el protocolo DHCP?",
-        "options": [
-          "A: Red",
-          "B: Transporte",
-          "C: Aplicación"
-        ],
-        "correct": 2
-      },
-      {
-        "q": "Cuando un cliente quiere renovar su dirección IP por DHCP, ¿cuántos mensajes intercambian cliente y servidor DHCP si está renovación es aceptada por este último? Indica la respuesta VERDADERA",
-        "options": [
-          "A: 2",
-          "B: 4",
-          "C: 6"
-        ],
-        "correct": 0
-      },
-      {
-        "q": "Si en DHCP, el servidor está situado fuera de la LAN donde está el cliente, entonces el mensaje DHCP discover (marca la VERDADERA)",
-        "options": [
-          "A: No necesita usar el DHCP relay pues puede alcanzar el DHCP server ya que se envía en modo broadcast.",
-          "B: Requiere el uso DHCP Relay para contactar con el DHCP server.",
-          "C: No necesita el uso de DHCP relay para contactar con el DHCP server, ya que el mensaje DHCP discover es unicast y va directo al servidor DHCP"
-        ],
-        "correct": 1
-      },
-      {
-        "q": "Si en un cifrador de flujo se pretende cifrar el siguiente mensaje en binario M=10110100101111 ¿Cuál de las siguientes secuencias de bits es válida como secuencia cifrante",
-        "options": [
-          "A: 00101",
-          "B: 01011100111010",
-          "C: 01110101001"
-        ],
-        "correct": 1
-      },
-      {
-        "q": "Una entidad A dispone de una clave simétrica Ks, una clave pública K+A y una clave privada K-A y una función hash H. A quiere enviar un mensaje M a la entidad B que dispone de una clave pública K+B y una privada K-B, ofreciendo las propiedades de confidencialidad, integridad, autenticación y no repudio. ¿Qué opción usaría? E(X,Y) representa el cifrado RSA del mensaje X usando la clave Y. Indica la sentencia VERDADERA",
-        "options": [
-          "A: E(M, K+B), E(H(M), K-A)",
-          "B: E(M, K+A), E(H(M), K-B)",
-          "C: E(M, K-B), H(Ks+M)"
-        ],
-        "correct": 0
-      },
-      {
-        "q": "En qué tipo de ataque, el atacante puede obtener el ciphertext de un plaintext seleccionado por él mismo:",
-        "options": [
-          "A: Ataque de sólo ciphertext",
-          "B: Ataque de plaintext conocido",
-          "C: Ataque de plaintext escogido"
-        ],
-        "correct": 2
-      },
-      {
-        "q": "Con respecto a RSA, Alice genera dos valores p=5 y q=11. ¿Cuál es un valor adecuado para el exponente privado si e=7?",
-        "options": [
-          "A: 23",
-          "B: 31",
-          "C: 47"
-        ],
-        "correct": 0
-      },
-      {
-        "q": "DES es inseguro porque tiene un tamaño de clave muy pequeño. Pero se puede mejorar con el uso de 3DES, que aplica el algoritmo DES de la siguiente manera:",
-        "options": [
-          "A: ciphertext = Ek3(Dk2(Ek1(plaintext))) Siendo Ki la misma clave",
-          "B: ciphertext = Ek3(Dk2(Ek1(plaintext))) Siendo Ki claves diferentes",
-          "C: ciphertext = Ek3(Ek2(Ek1(plaintext))) Siendo Ki claves diferentes"
-        ],
-        "correct": 1
-      },
-      {
-        "q": "En relación con el concepto de certificado digital X.509. Indica qué información va contenida en un certificado digital de cliente (indica la sentencia VERDADERA)",
-        "options": [
-          "A: El tiempo de vida del certificado",
-          "B: Clave pública de la CA que lo emite",
-          "C: La firma digital del propietario del certificado"
-        ],
-        "correct": 0
-      },
-      {
-        "q": "Supongamos que la Autoridad de Certificación CA1 (x509ca) ha emitido los certificados de identidad para Alice (x509a) y Bob (x509b). Si Bob recibe un mensaje M firmado por Alice. Selecciona la respuesta FALSA",
-        "options": [
-          "A: Bob solo confiará en Alice si es capaz de verificar la firma digital de M, la del certificado x509a y la del certificado x509ca.",
-          "B: Bob no necesita tener el certificado x509ca para confiar en Alice.",
-          "C: Junto con M y la firma, Alice puede incluir x509a y x509ca, para ayudar a Bob en el proceso de validación."
-        ],
-        "correct": 1
-      },
-      {
-        "q": "¿Cuál de las siguientes opciones describe mejor el propósito del mensaje CCS en TLS? indica la respuesta VERDADERA",
-        "options": [
-          "A: Sirve para que cada parte confirme que tiene una clave simétrica compartida, por eso va protegido.",
-          "B: Notificar al cliente o servidor sobre cambios en los parámetros de seguridad durante el handshake.",
-          "C: Controlar la frecuencia con la que se deben renovar los certificados digitales."
-        ],
-        "correct": 1
-      }
-    ]
-  }
+      "id": "exjun2024",
+      "name": "Examen Final Junio 2024 (Bloque I y II)",
+      "block": "Examen",
+      "source": "examen_completo_y_resuelto.json",
+      "questions": [
+        {
+          "q": "¿En cuál de los modos de funcionamiento HTTP pueden enviarse en paralelo varias peticiones de objetos desde un cliente a un servidor? Indica la sentencia VERDADERA:",
+          "options": [
+            "A: HTTP persistente con pipeline",
+            "B: HTTP persistente sin pipeline",
+            "C: HTTP no-persistente"
+          ],
+          "correct": 0
+        },
+        {
+          "q": "Se observa en wireshark que un navegador recibe una cabecera Connection: close. Indica la respuesta CORRECTA:",
+          "options": [
+            "A: La conexión TCP se cerrará sólo cuando se cierre el navegador web",
+            "B: La conexión TCP se cerrará en cada intercambio HTTP request/response.",
+            "C: La conexión TCP se cerrará tras unos segundos, donde podría recibir varias peticiones HTTP request sobre la misma conexión TCP."
+          ],
+          "correct": 1
+        },
+        {
+          "q": "Comparando HTTP/2 con frame de 1KB y HTTP/1.1. Se piden tres objetos GET O1=10KB, GET O2=7KB, GET O3=8KB de forma secuencial. Indica la sentencia VERDADERA:",
+          "options": [
+            "A: Con HTTP/2.0, los objetos terminan de llegar en este orden: O3, O2, O1 y con HTTP/1.1 llegan en este orden: O1, O2, O3",
+            "B: Con HTTP/2.0, los objetos terminan de llegar en este orden: O1, O2, O3 y con HTTP/1.1 llegan en este orden: O1, O2, O3",
+            "C: Con HTTP/2.0, los objetos terminan de llegar en este orden: O2, O3, O1 y con HTTP/1.1 llegan en este orden: O1, O2, O3"
+          ],
+          "correct": 2
+        },
+        {
+          "q": "Un intercambio típico con POP en el modo \"descargar y borrar\" incluye la siguiente secuencia de comandos:",
+          "options": [
+            "A: USER, PASS, LIST, RETR, DELE, QUIT",
+            "B: USER, PASS, RETR, DELE",
+            "C: USER, PASS, LIST, RETR, QUIT"
+          ],
+          "correct": 0
+        },
+        {
+          "q": "Indica cuáles son los estados por los que puede pasar una sesión del protocolo IMAP. Indica la respuesta VERDADERA:",
+          "options": [
+            "A: AUTHORIZATION, TRANSACTION, UPDATE",
+            "B: NOT AUTHENTICATED, AUTHORIZATION, TRANSACTION, LOGOUT",
+            "C: NOT AUTHENTICATED, AUTHENTICATED, SELECTED, LOGOUT"
+          ],
+          "correct": 2
+        },
+        {
+          "q": "Un usuario accede el 31 de mayo de 2024 a www.foo.com al recurso / y el servidor web le devuelve el index.html y una cookie de la siguiente manera Set-Cookie: ID=1; Domain=foo.com; Path=/; Expires=Wed, 6 Jun 2024 22:23:01 GMT. Luego cierra el navegador. Dos días más tarde, el usuario accede a www1.foo.com también para acceder al / y recuperar el index.html. En la segunda petición:",
+          "options": [
+            "A: El navegador no incluirá la cookie porque se está accediendo a un servidor diferente al de la primera petición",
+            "B: El navegador no incluirá la cookie porque el navegador la considerará expirada.",
+            "C: El navegador incluirá la cookie."
+          ],
+          "correct": 2
+        },
+        {
+          "q": "La secuencia típica de comandos SMTP que un cliente de correo manda al servidor de correo para el envío de un mensaje seria (Indica la respuesta VERDADERA):",
+          "options": [
+            "A: HELO-DATA-RCPT TO-MAIL FROM-QUIT",
+            "B: HELO-MAIL FROM-RCPT TO-DATA-QUIT",
+            "C: HELO-MAIL FROM-DATA-RCPT TO"
+          ],
+          "correct": 1
+        },
+        {
+          "q": "Con relación al servicio SMTP y POP. Indica la sentencia VERDADERA",
+          "options": [
+            "A: Deben compartir un buzón de correo donde depositar (SMTP) y leer (POP) los mensajes de correo de los usuarios.",
+            "B: SMTP emplea TCP y POP emplea UDP en la capa de transporte.",
+            "C: SMTP y POP comparten el mismo número de puerto 110."
+          ],
+          "correct": 0
+        },
+        {
+          "q": "Según el estándar MIME. ¿Cómo se representa el contenido incluido bajo la etiqueta multipart/alternative. Indica la sentencia VERDADERA:",
+          "options": [
+            "A: Se muestra todo el contenido que exista bajo esta etiqueta, desordenado.",
+            "B: Se muestra todo el contenido que exista bajo esta etiqueta, ordenado.",
+            "C: Se muestra solo una versión del contenido que exista bajo esta etiqueta."
+          ],
+          "correct": 2
+        },
+        {
+          "q": "El servidor DNS encargado de resolver los nombres de los servidores Top Level Domain es de tipo (es decir quién contiene los registros NS):",
+          "options": [
+            "A: Servidor DNS raíz",
+            "B: Servidor Authoritative/Autoritario",
+            "C: No es necesario resolver sus nombres, pues son servidores bien conocidos."
+          ],
+          "correct": 0
+        },
+        {
+          "q": "¿En cuanto a los mensajes DNS (marca la VERDADERA):",
+          "options": [
+            "A: Las respuestas DNS (Reply) siempre incluyen las preguntas que se realizaron.",
+            "B: Un mensaje de solicitud (Query) puede ser más largo que su respuesta (Reply) correspondiente.",
+            "C: Ambas son verdaderas."
+          ],
+          "correct": 0
+        },
+        {
+          "q": "En DNS, siguiendo el formato de RR (name, type, value, ttl), ¿cuál es el formato correcto para un registro que indica cuál es el servidor primario de nombres (DNS) del dominio example.com? (Indica la sentencia VERDADERA)",
+          "options": [
+            "A: ( example.com., NS, dns1.example.com., 64)",
+            "B: ( example.com., NS, 192.168.56.102, 64)",
+            "C: ( dns1.example.com., NS, example.com., 64)"
+          ],
+          "correct": 0
+        },
+        {
+          "q": "¿En qué nivel OSI se sitúa el protocolo DHCP?",
+          "options": [
+            "A: Red",
+            "B: Transporte",
+            "C: Aplicación"
+          ],
+          "correct": 2
+        },
+        {
+          "q": "Cuando un cliente quiere renovar su dirección IP por DHCP, ¿cuántos mensajes intercambian cliente y servidor DHCP si está renovación es aceptada por este último? Indica la respuesta VERDADERA",
+          "options": [
+            "A: 2",
+            "B: 4",
+            "C: 6"
+          ],
+          "correct": 0
+        },
+        {
+          "q": "Si en DHCP, el servidor está situado fuera de la LAN donde está el cliente, entonces el mensaje DHCP discover (marca la VERDADERA)",
+          "options": [
+            "A: No necesita usar el DHCP relay pues puede alcanzar el DHCP server ya que se envía en modo broadcast.",
+            "B: Requiere el uso DHCP Relay para contactar con el DHCP server.",
+            "C: No necesita el uso de DHCP relay para contactar con el DHCP server, ya que el mensaje DHCP discover es unicast y va directo al servidor DHCP"
+          ],
+          "correct": 1
+        },
+        {
+          "q": "Si en un cifrador de flujo se pretende cifrar el siguiente mensaje en binario M=10110100101111 ¿Cuál de las siguientes secuencias de bits es válida como secuencia cifrante",
+          "options": [
+            "A: 00101",
+            "B: 01011100111010",
+            "C: 01110101001"
+          ],
+          "correct": 1
+        },
+        {
+          "q": "Una entidad A dispone de una clave simétrica Ks, una clave pública K+A y una clave privada K-A y una función hash H. A quiere enviar un mensaje M a la entidad B que dispone de una clave pública K+B y una privada K-B, ofreciendo las propiedades de confidencialidad, integridad, autenticación y no repudio. ¿Qué opción usaría? E(X,Y) representa el cifrado RSA del mensaje X usando la clave Y. Indica la sentencia VERDADERA",
+          "options": [
+            "A: E(M, K+B), E(H(M), K-A)",
+            "B: E(M, K+A), E(H(M), K-B)",
+            "C: E(M, K-B), H(Ks+M)"
+          ],
+          "correct": 0
+        },
+        {
+          "q": "En qué tipo de ataque, el atacante puede obtener el ciphertext de un plaintext seleccionado por él mismo:",
+          "options": [
+            "A: Ataque de sólo ciphertext",
+            "B: Ataque de plaintext conocido",
+            "C: Ataque de plaintext escogido"
+          ],
+          "correct": 2
+        },
+        {
+          "q": "Con respecto a RSA, Alice genera dos valores p=5 y q=11. ¿Cuál es un valor adecuado para el exponente privado si e=7?",
+          "options": [
+            "A: 23",
+            "B: 31",
+            "C: 47"
+          ],
+          "correct": 0
+        },
+        {
+          "q": "DES es inseguro porque tiene un tamaño de clave muy pequeño. Pero se puede mejorar con el uso de 3DES, que aplica el algoritmo DES de la siguiente manera:",
+          "options": [
+            "A: ciphertext = Ek3(Dk2(Ek1(plaintext))) Siendo Ki la misma clave",
+            "B: ciphertext = Ek3(Dk2(Ek1(plaintext))) Siendo Ki claves diferentes",
+            "C: ciphertext = Ek3(Ek2(Ek1(plaintext))) Siendo Ki claves diferentes"
+          ],
+          "correct": 1
+        },
+        {
+          "q": "En relación con el concepto de certificado digital X.509. Indica qué información va contenida en un certificado digital de cliente (indica la sentencia VERDADERA)",
+          "options": [
+            "A: El tiempo de vida del certificado",
+            "B: Clave pública de la CA que lo emite",
+            "C: La firma digital del propietario del certificado"
+          ],
+          "correct": 0
+        },
+        {
+          "q": "Supongamos que la Autoridad de Certificación CA1 (x509ca) ha emitido los certificados de identidad para Alice (x509a) y Bob (x509b). Si Bob recibe un mensaje M firmado por Alice. Selecciona la respuesta FALSA",
+          "options": [
+            "A: Bob solo confiará en Alice si es capaz de verificar la firma digital de M, la del certificado x509a y la del certificado x509ca.",
+            "B: Bob no necesita tener el certificado x509ca para confiar en Alice.",
+            "C: Junto con M y la firma, Alice puede incluir x509a y x509ca, para ayudar a Bob en el proceso de validación."
+          ],
+          "correct": 1
+        },
+        {
+          "q": "¿Cuál de las siguientes opciones describe mejor el propósito del mensaje CCSP en TLS? indica la respuesta VERDADERA",
+          "options": [
+            "A: Sirve para que cada parte confirme que tiene una clave simétrica compartida, por eso va protegido.",
+            "B: Notificar al cliente o servidor sobre cambios en los parámetros de seguridad durante el handshake.",
+            "C: Controlar la frecuencia con la que se deben renovar los certificados digitales."
+          ],
+          "correct": 1
+        },
+        {
+          "q": "Con respecto al intercambio RSA en SSL, indica la respuesta VERDADERA:",
+          "options": [
+            "A: El servidor envía su información pública de DH para establecer el secreto compartido en el mensaje server_hello_done",
+            "B: El servidor puede realizar el cálculo de la master secret una vez que recibe el mensaje client_key_exchange",
+            "C: El cliente envía información pública de DH en el mensaje client_verify"
+          ],
+          "correct": 1
+        },
+        {
+          "q": "Según el protocolo TLS visto en clase, en un intercambio TLS basado en DH y SIN autenticación de cliente, el mensaje Finish enviado por el CLIENTE, ¿cuántos mensajes previos tiene en cuenta?",
+          "options": [
+            "A: 6",
+            "B: 8",
+            "C: 9"
+          ],
+          "correct": 0
+        },
+        {
+          "q": "Dada la suite criptográfica TLS_RSA_WITH_AES_256_CBC_SHA256 acordada entre un cliente y un servidor TLS. Indica la sentencia VERDADERA:",
+          "options": [
+            "A: Se trata de un intercambio con autenticación basada en RSA y derivación de clave basada en DH.",
+            "B: Se trata de un intercambio con autenticación y derivación de clave basadas en RSA",
+            "C: Se trata de un intercambio con autenticación y derivación de clave basadas en DH"
+          ],
+          "correct": 1
+        },
+        {
+          "q": "Considera un flujo de paquetes de un host A a un host B usando una IPsec ya establecida. Entonces ocurre:",
+          "options": [
+            "A: IKEv2 securiza todos los paquetes del flujo.",
+            "B: IKEv2 negocia una asociación de seguridad por cada paquete IPsec del flujo.",
+            "C: No es necesaria la intervención de IKE para ningún paquete del flujo."
+          ],
+          "correct": 2
+        },
+        {
+          "q": "En IPsec, con relación a la cabecera ESP",
+          "options": [
+            "A: En modo transporte, protege con integridad y autenticación la cabecera ESP, el ESP trailer, el ESP auth y la cabecera y el payload del paquete IP original.",
+            "B: En modo transporte, protege con integridad y autenticación la cabecera ESP, el ESP trailer y únicamente el payload del paquete IP original.",
+            "C: En modo transporte, puede proteger con integridad y autenticación la cabecera ESP, el ESP trailer y el paquete IP original completo."
+          ],
+          "correct": 1
+        },
+        {
+          "q": "Las entidades A y B comparten una clave simétrica S. Para ciertos tipos de mensajes M, se les quiere dotar de únicamente de integridad ¿cómo se consigue? NOTA: H es una función hash:",
+          "options": [
+            "A: Enviando M, H(M+S)",
+            "B: Enviando M, H(M)",
+            "C: Enviando H(M)"
+          ],
+          "correct": 0
+        },
+        {
+          "q": "Respecto al uso de Diffie-Hellman (D.H.) en SSL, indica la sentencia VERDADERA:",
+          "options": [
+            "A: Se emplea el mensaje client_key_exchange para que el cliente envíe sus valores públicos D.H.",
+            "B: Se emplea el mensaje certificate para que el cliente envíe sus valores públicos D.H.",
+            "C: Se emplea el mensaje client_verify para que el cliente envíe sus valores públicos D.H."
+          ],
+          "correct": 0
+        }
+      ]
+    }
 }
