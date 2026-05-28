@@ -1,0 +1,308 @@
+{
+  "examen": {
+    "titulo": "FINAL JUNIO 31/05/2024",
+    "tipo": "Cuestiones de respuesta múltiple",
+    "bloque": "Bloque I y II"
+  },
+  "preguntas": [
+    {
+      "numero": 1,
+      "enunciado": "¿En cuál de los modos de funcionamiento HTTP pueden enviarse en paralelo varias peticiones de objetos desde un cliente a un servidor? Indica la sentencia VERDADERA:",
+      "opciones": {
+        "a": "HTTP persistente con pipeline",
+        "b": "HTTP persistente sin pipeline",
+        "c": "HTTP no-persistente"
+      },
+      "solucion": {
+        "respuesta_correcta": "a",
+        "explicacion": "El HTTP persistente con 'pipelining' (canalización) permite a un cliente enviar múltiples solicitudes HTTP sobre una misma conexión TCP sin tener que esperar a que llegue la respuesta de las solicitudes anteriores (funcionamiento en paralelo a nivel de peticiones)."
+      }
+    },
+    {
+      "numero": 2,
+      "enunciado": "Se observa en wireshark que un navegador recibe una cabecera Connection: close. Indica la respuesta CORRECTA:",
+      "opciones": {
+        "a": "La conexión TCP se cerrará sólo cuando se cierre el navegador web",
+        "b": "La conexión TCP se cerrará en cada intercambio HTTP request/response.",
+        "c": "La conexión TCP se cerrará tras unos segundos, donde podría recibir varias peticiones HTTP request sobre la misma conexión TCP."
+      },
+      "solucion": {
+        "respuesta_correcta": "b",
+        "explicacion": "La directiva 'Connection: close' indica que no se desea mantener la conexión persistente. Por lo tanto, el servidor o el cliente cerrarán la conexión TCP subyacente tan pronto como termine el intercambio actual (respuesta completada)."
+      }
+    },
+    {
+      "numero": 3,
+      "enunciado": "Comparando HTTP/2 con frame de 1KB y HTTP/1.1. Se piden tres objetos GET O1=10KB, GET O2=7KB, GET O3=8KB de forma secuencial. Indica la sentencia VERDADERA:",
+      "opciones": {
+        "a": "Con HTTP/2.0, los objetos terminan de llegar en este orden: O3, O2, O1 y con HTTP/1.1 llegan en este orden: O1, O2, O3",
+        "b": "Con HTTP/2.0, los objetos terminan de llegar en este orden: O1, O2, O3 y con HTTP/1.1 llegan en este orden: O1, O2, O3",
+        "c": "Con HTTP/2.0, los objetos terminan de llegar en este orden: O2, O3, O1 y con HTTP/1.1 llegan en este orden: O1, O2, O3"
+      },
+      "solucion": {
+        "respuesta_correcta": "c",
+        "explicacion": "HTTP/1.1 descarga secuencialmente (O1, luego O2, luego O3). HTTP/2 multiplexa en frames de 1KB enviándolos intercalados. Al enviarse a la vez de 1 en 1 KB, el objeto más pequeño (O2, 7KB) se completará primero, seguido del mediano (O3, 8KB) y por último el más grande (O1, 10KB)."
+      }
+    },
+    {
+      "numero": 4,
+      "enunciado": "Un intercambio típico con POP en el modo \"descargar y borrar\" incluye la siguiente secuencia de comandos:",
+      "opciones": {
+        "a": "USER, PASS, LIST, RETR, DELE, QUIT",
+        "b": "USER, PASS, RETR, DELE",
+        "c": "USER, PASS, LIST, RETR, QUIT"
+      },
+      "solucion": {
+        "respuesta_correcta": "a",
+        "explicacion": "El protocolo POP3 requiere autenticación (USER, PASS), listar correos (LIST), recuperarlos/descargarlos (RETR), borrarlos explícitamente en el modo descargar y borrar (DELE) y cerrar correctamente la sesión para que los borrados se apliquen (QUIT)."
+      }
+    },
+    {
+      "numero": 5,
+      "enunciado": "Indica cuáles son los estados por los que puede pasar una sesión del protocolo IMAP. Indica la respuesta VERDADERA:",
+      "opciones": {
+        "a": "AUTHORIZATION, TRANSACTION, UPDATE",
+        "b": "NOT AUTHENTICATED, AUTHORIZATION, TRANSACTION, LOGOUT",
+        "c": "NOT AUTHENTICATED, AUTHENTICATED, SELECTED, LOGOUT"
+      },
+      "solucion": {
+        "respuesta_correcta": "c",
+        "explicacion": "Según el RFC 3501, la máquina de estados de una conexión IMAP4 consta de: No Autenticado (Not Authenticated), Autenticado (Authenticated - sesión iniciada), Seleccionado (Selected - un buzón abierto) y Cierre (Logout)."
+      }
+    },
+    {
+      "numero": 6,
+      "enunciado": "Un usuario accede el 31 de mayo de 2024 a www.foo.com al recurso / y el servidor web le devuelve el index.html y una cookie de la siguiente manera Set-Cookie: ID=1; Domain=foo.com; Path=/; Expires=Wed, 6 Jun 2024 22:23:01 GMT. Luego cierra el navegador. Dos días más tarde, el usuario accede a www1.foo.com también para acceder al / y recuperar el index.html. En la segunda petición:",
+      "opciones": {
+        "a": "El navegador no incluirá la cookie porque se está accediendo a un servidor diferente al de la primera petición",
+        "b": "El navegador no incluirá la cookie porque el navegador la considerará expirada.",
+        "c": "El navegador incluirá la cookie."
+      },
+      "solucion": {
+        "respuesta_correcta": "c",
+        "explicacion": "Al especificarse 'Domain=foo.com', la cookie es válida tanto para el dominio principal como para sus subdominios (como www1.foo.com). Además, si accede 2 días después del 31 de mayo (el 2 de junio), aún no ha alcanzado la fecha de expiración del 6 de junio. Por tanto, el navegador sí incluirá la cookie."
+      }
+    },
+    {
+      "numero": 7,
+      "enunciado": "La secuencia típica de comandos SMTP que un cliente de correo manda al servidor de correo para el envío de un mensaje seria (Indica la respuesta VERDADERA):",
+      "opciones": {
+        "a": "HELO-DATA-RCPT TO-MAIL FROM-QUIT",
+        "b": "HELO-MAIL FROM-RCPT TO-DATA-QUIT",
+        "c": "HELO-MAIL FROM-DATA-RCPT TO"
+      },
+      "solucion": {
+        "respuesta_correcta": "b",
+        "explicacion": "El orden estándar de un saludo y envío SMTP es: 1) HELO/EHLO para presentarse, 2) MAIL FROM para indicar el emisor, 3) RCPT TO para indicar el destinatario, 4) DATA para el cuerpo del mensaje, y 5) QUIT para cerrar."
+      }
+    },
+    {
+      "numero": 8,
+      "enunciado": "Con relación al servicio SMTP y POP. Indica la sentencia VERDADERA",
+      "opciones": {
+        "a": "Deben compartir un buzón de correo donde depositar (SMTP) y leer (POP) los mensajes de correo de los usuarios.",
+        "b": "SMTP emplea TCP y POP emplea UDP en la capa de transporte.",
+        "c": "SMTP y POP comparten el mismo número de puerto 110."
+      },
+      "solucion": {
+        "respuesta_correcta": "a",
+        "explicacion": "A nivel de servidor final, el agente de transferencia (SMTP) recibe los correos y los 'deposita' en el buzón local del usuario. Posteriormente, el agente de entrega (POP3) accede a ese mismo buzón compartido para permitir que el usuario los 'lea' o descargue. Las otras opciones son falsas (ambos usan TCP, y usan puertos distintos: 25/587 y 110 respectivamente)."
+      }
+    },
+    {
+      "numero": 9,
+      "enunciado": "Según el estándar MIME. ¿Cómo se representa el contenido incluido bajo la etiqueta multipart/alternative. Indica la sentencia VERDADERA:",
+      "opciones": {
+        "a": "Se muestra todo el contenido que exista bajo esta etiqueta, desordenado.",
+        "b": "Se muestra todo el contenido que exista bajo esta etiqueta, ordenado.",
+        "c": "Se muestra solo una versión del contenido que exista bajo esta etiqueta."
+      },
+      "solucion": {
+        "respuesta_correcta": "c",
+        "explicacion": "La etiqueta 'multipart/alternative' permite enviar la misma información en diferentes formatos (ej. texto plano y HTML). El cliente de correo solo renderiza/muestra la versión 'mejor' o más rica que sea capaz de interpretar, descartando u ocultando el resto."
+      }
+    },
+    {
+      "numero": 10,
+      "enunciado": "El servidor DNS encargado de resolver los nombres de los servidores Top Level Domain es de tipo (es decir quién contiene los registros NS):",
+      "opciones": {
+        "a": "Servidor DNS raíz",
+        "b": "Servidor Authoritative/Autoritario",
+        "c": "No es necesario resolver sus nombres, pues son servidores bien conocidos."
+      },
+      "solucion": {
+        "respuesta_correcta": "a",
+        "explicacion": "Los servidores de la zona raíz (Root Servers) son la cúspide de la jerarquía DNS y son quienes contienen los registros NS que delegan la autoridad a los servidores de dominio de nivel superior (TLD) como .com, .net, .es, etc."
+      }
+    },
+    {
+      "numero": 11,
+      "enunciado": "¿En cuanto a los mensajes DNS (marca la VERDADERA):",
+      "opciones": {
+        "a": "Las respuestas DNS (Reply) siempre incluyen las preguntas que se realizaron.",
+        "b": "Un mensaje de solicitud (Query) puede ser más largo que su respuesta (Reply) correspondiente.",
+        "c": "Ambas son verdaderas."
+      },
+      "solucion": {
+        "respuesta_correcta": "a",
+        "explicacion": "El formato del protocolo DNS establece que un mensaje de respuesta siempre 'hace eco' o incluye en su cabecera la sección de las preguntas (Questions) idénticas a como llegaron en el Query, para que el cliente asocie correctamente la solicitud con su respuesta."
+      }
+    },
+    {
+      "numero": 12,
+      "enunciado": "En DNS, siguiendo el formato de RR (name, type, value, ttl), ¿cuál es el formato correcto para un registro que indica cuál es el servidor primario de nombres (DNS) del dominio example.com? (Indica la sentencia VERDADERA)",
+      "opciones": {
+        "a": "( example.com., NS, dns1.example.com., 64)",
+        "b": "( example.com., NS, 192.168.56.102, 64)",
+        "c": "( dns1.example.com., NS, example.com., 64)"
+      },
+      "solucion": {
+        "respuesta_correcta": "a",
+        "explicacion": "Un registro de tipo NS (Name Server) asocia un nombre de dominio (example.com.) a la máquina encargada de resolverlo. El 'value' en un registro NS siempre es un nombre de dominio completamente cualificado (FQDN como dns1.example.com.), no una dirección IP (eso sería un registro A)."
+      }
+    },
+    {
+      "numero": 13,
+      "enunciado": "¿En qué nivel OSI se sitúa el protocolo DHCP?",
+      "opciones": {
+        "a": "Red",
+        "b": "Transporte",
+        "c": "Aplicación"
+      },
+      "solucion": {
+        "respuesta_correcta": "c",
+        "explicacion": "DHCP funciona utilizando el protocolo de transporte UDP (puertos 67 y 68). Dado que ofrece un servicio por encima de la capa de transporte, pertenece funcionalmente a la capa de Aplicación del modelo OSI."
+      }
+    },
+    {
+      "numero": 14,
+      "enunciado": "Cuando un cliente quiere renovar su dirección IP por DHCP, ¿cuántos mensajes intercambian cliente y servidor DHCP si está renovación es aceptada por este último? Indica la respuesta VERDADERA",
+      "opciones": {
+        "a": "2",
+        "b": "4",
+        "c": "6"
+      },
+      "solucion": {
+        "respuesta_correcta": "a",
+        "explicacion": "Para la primera asignación de IP se usan 4 mensajes (DORA: Discover, Offer, Request, ACK). Sin embargo, para una *renovación* de una IP que el cliente ya posee, este envía un DHCP REQUEST (unicast al servidor) y el servidor simplemente responde con un DHCP ACK, sumando solo 2 mensajes."
+      }
+    },
+    {
+      "numero": 15,
+      "enunciado": "Si en DHCP, el servidor está situado fuera de la LAN donde está el cliente, entonces el mensaje DHCP discover (marca la VERDADERA)",
+      "opciones": {
+        "a": "No necesita usar el DHCP relay pues puede alcanzar el DHCP server ya que se envía en modo broadcast.",
+        "b": "Requiere el uso DHCP Relay para contactar con el DHCP server.",
+        "c": "No necesita el uso de DHCP relay para contactar con el DHCP server, ya que el mensaje DHCP discover es unicast y va directo al servidor DHCP"
+      },
+      "solucion": {
+        "respuesta_correcta": "b",
+        "explicacion": "El mensaje DHCP Discover se emite en broadcast local (255.255.255.255). Los routers por defecto descartan el tráfico broadcast para no saturar internet. Por ende, se necesita un DHCP Relay Agent en el router de la LAN del cliente para atrapar este broadcast y retransmitirlo como unicast al servidor en la otra red."
+      }
+    },
+    {
+      "numero": 16,
+      "enunciado": "Si en un cifrador de flujo se pretende cifrar el siguiente mensaje en binario M=10110100101111 ¿Cuál de las siguientes secuencias de bits es válida como secuencia cifrante",
+      "opciones": {
+        "a": "00101",
+        "b": "01011100111010",
+        "c": "01110101001"
+      },
+      "solucion": {
+        "respuesta_correcta": "b",
+        "explicacion": "Un cifrador de flujo cifra operando a nivel de bit (usualmente mediante XOR) el mensaje en texto claro con un 'keystream' (secuencia cifrante). Para que la operación cubra todo el mensaje sin errores, la secuencia cifrante debe tener exactamente la misma longitud que el mensaje M. M tiene 14 bits, al igual que la opción b."
+      }
+    },
+    {
+      "numero": 17,
+      "enunciado": "Una entidad A dispone de una clave simétrica Ks, una clave pública K+A y una clave privada K-A y una función hash H. A quiere enviar un mensaje M a la entidad B que dispone de una clave pública K+B y una privada K-B, ofreciendo las propiedades de confidencialidad, integridad, autenticación y no repudio. ¿Qué opción usaría? E(X,Y) representa el cifrado RSA del mensaje X usando la clave Y. Indica la sentencia VERDADERA",
+      "opciones": {
+        "a": "E(M, K+B), E(H(M), K-A)",
+        "b": "E(M, K+A), E(H(M), K-B)",
+        "c": "E(M, K-B), H(Ks+M)"
+      },
+      "solucion": {
+        "respuesta_correcta": "a",
+        "explicacion": "Para confidencialidad, 'A' cifra el mensaje 'M' con la clave pública del receptor 'B' (E(M, K+B)). Para asegurar integridad, autenticación y no repudio, 'A' genera un Hash del mensaje y lo 'firma' cifrándolo con su propia clave privada (E(H(M), K-A))."
+      }
+    },
+    {
+      "numero": 18,
+      "enunciado": "En qué tipo de ataque, el atacante puede obtener el ciphertext de un plaintext seleccionado por él mismo:",
+      "opciones": {
+        "a": "Ataque de sólo ciphertext",
+        "b": "Ataque de plaintext conocido",
+        "c": "Ataque de plaintext escogido"
+      },
+      "solucion": {
+        "respuesta_correcta": "c",
+        "explicacion": "Es la definición textual de 'Chosen-plaintext attack' (Ataque de texto claro escogido). En este escenario, el criptoanalista puede elegir textos claros arbitrarios y tener acceso a la máquina (o función) que devuelve su correspondiente texto cifrado."
+      }
+    },
+    {
+      "numero": 19,
+      "enunciado": "Con respecto a RSA, Alice genera dos valores p=5 y q=11. ¿Cuál es un valor adecuado para el exponente privado si e=7?",
+      "opciones": {
+        "a": "23",
+        "b": "31",
+        "c": "47"
+      },
+      "solucion": {
+        "respuesta_correcta": "a",
+        "explicacion": "En RSA, se calcula el totiente phi(n) = (p-1)*(q-1) = 4 * 10 = 40. El exponente privado 'd' es el inverso multiplicativo de 'e' módulo phi(n), por lo tanto: (e * d) mod 40 = 1. Si probamos d=23: (7 * 23) = 161. Como 161 dividido entre 40 tiene de resto 1, 'd = 23' es el valor correcto."
+      }
+    },
+    {
+      "numero": 20,
+      "enunciado": "DES es inseguro porque tiene un tamaño de clave muy pequeño. Pero se puede mejorar con el uso de 3DES, que aplica el algoritmo DES de la siguiente manera:",
+      "opciones": {
+        "a": "ciphertext = Ek3(Dk2(Ek1(plaintext))) Siendo Ki la misma clave",
+        "b": "ciphertext = Ek3(Dk2(Ek1(plaintext))) Siendo Ki claves diferentes",
+        "c": "ciphertext = Ek3(Ek2(Ek1(plaintext))) Siendo Ki claves diferentes"
+      },
+      "solucion": {
+        "respuesta_correcta": "b",
+        "explicacion": "El estándar de Triple DES (3DES) aplica una operación EDE: Cifra, luego Descifra y vuelve a Cifrar. Usa dos o tres claves diferentes. La estructura Ek3(Dk2(Ek1())) usando diferentes subclaves previene debilidades (como el ataque Meet-in-the-Middle) y al tener el paso intermedio de Descifrado, permite compatibilidad hacia atrás con DES clásico si k1=k2=k3."
+      }
+    },
+    {
+      "numero": 21,
+      "enunciado": "En relación con el concepto de certificado digital X.509. Indica qué información va contenida en un certificado digital de cliente (indica la sentencia VERDADERA)",
+      "opciones": {
+        "a": "El tiempo de vida del certificado",
+        "b": "Clave pública de la CA que lo emite",
+        "c": "La firma digital del propietario del certificado"
+      },
+      "solucion": {
+        "respuesta_correcta": "a",
+        "explicacion": "El certificado estándar X.509 contiene el 'periodo de validez' (fechas Not Before y Not After). No incluye la clave pública de la CA (esa está en el certificado de la propia CA) ni la firma del propietario (lleva la firma de la CA que autoriza y atestigua la identidad del propietario)."
+      }
+    },
+    {
+      "numero": 22,
+      "enunciado": "Supongamos que la Autoridad de Certificación CA1 (x509ca) ha emitido los certificados de identidad para Alice (x509a) y Bob (x509b). Si Bob recibe un mensaje M firmado por Alice. Selecciona la respuesta FALSA",
+      "opciones": {
+        "a": "Bob solo confiará en Alice si es capaz de verificar la firma digital de M, la del certificado x509a y la del certificado x509ca.",
+        "b": "Bob no necesita tener el certificado x509ca para confiar en Alice.",
+        "c": "Junto con M y la firma, Alice puede incluir x509a y x509ca, para ayudar a Bob en el proceso de validación."
+      },
+      "solucion": {
+        "respuesta_correcta": "b",
+        "explicacion": "La opción 'b' es Falsa porque toda cadena de confianza requiere una 'raíz de confianza'. Para que Bob pueda verificar matemáticamente que el certificado de Alice (x509a) es legítimo y no fue falsificado, obligatoriamente necesita la clave pública de la Autoridad que lo firmó, la cual reside en el certificado de la CA (x509ca)."
+      }
+    },
+    {
+      "numero": 23,
+      "enunciado": "¿Cuál de las siguientes opciones describe mejor el propósito del mensaje CCS en TLS? indica la respuesta VERDADERA",
+      "opciones": {
+        "a": "Sirve para que cada parte confirme que tiene una clave simétrica compartida, por eso va protegido.",
+        "b": "Notificar al cliente o servidor sobre cambios en los parámetros de seguridad durante el handshake.",
+        "c": "Controlar la frecuencia con la que se deben renovar los certificados digitales."
+      },
+      "solucion": {
+        "respuesta_correcta": "b",
+        "explicacion": "El mensaje 'ChangeCipherSpec' (CCS) es un indicador dentro de TLS que avisa a la otra parte: 'Todo lo que te envíe a partir de este momento utilizará los parámetros de cifrado, la especificación criptográfica y las claves que acabamos de negociar en el handshake'."
+      }
+    }
+  ]
+}
