@@ -1,5 +1,6 @@
 import {decode64,encode64,unseal,docId} from './vault.mjs';
-import {firestore} from './cloud-store.mjs?v=2';
+import {resolveAccess} from './password.mjs';
+import {firestore} from './cloud-store.mjs?v=3';
 import {validChoice,matches,visibleQuestion,gradeAttempt} from './quiz.mjs';
 const utf8=new TextDecoder();
 function error(status,message){throw Object.assign(new Error(message),{status})}
@@ -10,8 +11,10 @@ export function makeCloud({config,store=firestore(config),loadCatalog}){
  let owner=null,personal,shared,banks=new Map(),assets=new Map(),summaries=[],imports=[];
  function clear(){owner=null;personal=null;shared=null;banks.clear();for(const url of assets.values())URL.revokeObjectURL(url);assets.clear();summaries=[];imports=[]}
  async function unlock(name,secret){
-  const pair=config.profiles[name];if(!pair)error(401,'Perfil desconocido.');
+  if(!['ruben','aaron'].includes(name))error(401,'Perfil desconocido.');
   const raw=decode64(secret);let catalogKey;
+  const pair=await store.passwordBox(await docId(raw,'profile-catalog-v1'));
+  if(!pair)error(401,'El acceso no corresponde al perfil.');
   try{catalogKey=await unseal(raw,decode64(pair),name)}catch{error(401,'El código no pertenece a este perfil. Abre tu enlace personal.')}
   const pack=await loadCatalog(catalogKey);clear();owner=name;personal=raw;shared=catalogKey;
   for(const bank of pack.banks)banks.set(bank.id,bank);
@@ -83,13 +86,14 @@ export function makeCloud({config,store=firestore(config),loadCatalog}){
 export async function connect(){
  const res=await fetch('./cloud-config.json',{cache:'no-store'});if(!res.ok)throw Error('Falta la configuración de publicación.');
  const config=await res.json();
- const cloud=makeCloud({config,loadCatalog:async key=>{
+ const store=firestore(config);
+ const cloud=makeCloud({config,store,loadCatalog:async key=>{
   const r=await fetch('./'+config.bundle);if(!r.ok)throw Error('No se pudo cargar el catálogo.');
   const gzip=await unseal(key,new Uint8Array(await r.arrayBuffer()),'catalog-v1');
   return new Response(new Blob([gzip]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
  }});
  const prefix='mis-tests:invite:'+config.projectId+':'+location.pathname;
- const unlock=cloud.unlock.bind(cloud);cloud.login=async(name,secret)=>{await unlock(name,secret);localStorage.setItem(prefix,JSON.stringify({name,secret}))};
+ const unlock=cloud.unlock.bind(cloud);cloud.login=async(name,input)=>{const secret=await resolveAccess(config.projectId,store,name,input);await unlock(name,secret);localStorage.setItem(prefix,JSON.stringify({name,secret}))};
  const invoke=cloud.api.bind(cloud);cloud.api=async(path,...args)=>{if(path==='/logout')localStorage.removeItem(prefix);return invoke(path,...args)};
  const params=new URLSearchParams(location.hash.slice(1));let credentials=null;
  if(params.has('perfil')&&params.has('acceso')){credentials={name:params.get('perfil'),secret:params.get('acceso')};history.replaceState(null,'',location.pathname+location.search)}

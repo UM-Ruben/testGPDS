@@ -34,6 +34,10 @@ export function firestore(config){
   return res.json()
  }
  return {
+  async passwordBox(id){
+   const record=await call(base+'/misTestsPasswordLogins/'+id);
+   return record?.fields?.box?.stringValue||null;
+  },
   async read(key,label){
    const id=await recordPath(key,label),r=await call(base+'/'+id);
    if(!r)return {data:null,version:null};
