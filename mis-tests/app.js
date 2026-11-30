@@ -4,7 +4,10 @@ import {matches,validChoice} from './quiz.mjs';
 let draft=[],draftKey='';
 const $=s=>document.querySelector(s),shell=$('#shell'),dlg=$('#dialog');
 const labels={home:'Biblioteca',history:'Historial',retry:'Repaso de fallos',quiz:'Sesión de test',review:'Repaso del test'};
-const icons={book:'<path d="M3 4.5q5-2 9 1 4-3 9-1V19q-5-2-9 1-4-3-9-1zM12 5.5V20"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',retry:'<path d="M3 11a9 9 0 1 1 2 7M3 5v6h6"/>',folder:'<path d="M3 7a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',chart:'<path d="M4 20h17M7 16v-4m5 4V5m5 11V9"/>',check:'<path d="m5 12 4 4L19 6"/>',stack:'<path d="m3 7 9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4"/>',plus:'<path d="M12 5v14M5 12h14"/>',search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',user:'<circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/>',switch:'<path d="m7 9 5-5 5 5m-10 6 5 5 5-5"/>',menu:'<path d="M3 6h18M3 12h18M3 18h18"/>',x:'<path d="m6 6 12 12M6 18 18 6"/>',clip:'<rect x="5" y="5" width="14" height="16" rx="2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m8 13 3 3 5-6"/>',play:'<path d="m8 4 12 8-12 8z"/>',upload:'<path d="M12 15V3m-4 4 4-4 4 4M4 16v4h16v-4"/>',leaf:'<path d="M20 3C8 3 3 8 5 14s13 6 15-11ZM4 21l10-12"/>'};
+const icons={
+ eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
+ eyeOff:'<path d="m3 3 18 18M10.6 5.1A13 13 0 0 1 12 5c6.5 0 10 7 10 7a18 18 0 0 1-3.2 4.1M6.5 6.5A19 19 0 0 0 2 12s3.5 7 10 7c1.9 0 3.6-.6 5.1-1.5M10 10a2.8 2.8 0 0 0 4 4"/>',
+ book:'<path d="M3 4.5q5-2 9 1 4-3 9-1V19q-5-2-9 1-4-3-9-1zM12 5.5V20"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',retry:'<path d="M3 11a9 9 0 1 1 2 7M3 5v6h6"/>',folder:'<path d="M3 7a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',chart:'<path d="M4 20h17M7 16v-4m5 4V5m5 11V9"/>',check:'<path d="m5 12 4 4L19 6"/>',stack:'<path d="m3 7 9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4"/>',plus:'<path d="M12 5v14M5 12h14"/>',search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',user:'<circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/>',switch:'<path d="m7 9 5-5 5 5m-10 6 5 5 5-5"/>',menu:'<path d="M3 6h18M3 12h18M3 18h18"/>',x:'<path d="m6 6 12 12M6 18 18 6"/>',clip:'<rect x="5" y="5" width="14" height="16" rx="2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m8 13 3 3 5-6"/>',play:'<path d="m8 4 12 8-12 8z"/>',upload:'<path d="M12 15V3m-4 4 4-4 4 4M4 16v4h16v-4"/>',leaf:'<path d="M20 3C8 3 3 8 5 14s13 6 15-11ZM4 21l10-12"/>'};
 const ic=k=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${icons[k]||''}</svg>`;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const person=n=>n==='ruben'?'Rubén':n==='aaron'?'Aarón':'Elegir perfil';
@@ -57,7 +60,7 @@ function answerOptions(a,q,ans){
  return (many?'<p class="muted spaced">'+(q.kind==='order'?'Pulsa los pasos en orden. Vuelve a pulsar un paso para quitarlo.':'Selecciona todas las opciones correctas.')+'</p>':'')+'<div class="opts">'+controls+'</div>'+(many&&!locked?btn('confirmChoice','Confirmar respuesta','check','btn',validChoice(draft,q)?'':'disabled'):'');
 }
 function modal(title,html){dlg.innerHTML=`<div class="section-line"><h2>${title}</h2>${btn('close','','x','iconbtn','aria-label="Cerrar"')}</div>${html}<div id="modal-error" class="error" role="alert"></div>`;if(!dlg.open)dlg.showModal()}
-function login(){const n=state.owner==='aaron'?'aaron':'ruben';modal('Perfil de estudio',`<form id="login"><label>Estudiante<select id="login-name"><option value="ruben">Rubén</option><option value="aaron" ${n==='aaron'?'selected':''}>Aarón</option></select></label><p id="login-hint"></p><label>Contraseña<input id="password" type="password" required minlength="8" maxlength="128"></label><div class="actions"><button id="login-submit" class="btn"></button>${state.owner?btn('logout','Cerrar sesión'):''}</div></form>`);loginHint()}
+function login(){const n=state.owner==='aaron'?'aaron':'ruben';modal('Perfil de estudio',`<form id="login"><label>Estudiante<select id="login-name"><option value="ruben">Rubén</option><option value="aaron" ${n==='aaron'?'selected':''}>Aarón</option></select></label><p id="login-hint"></p><div class="password-field"><label for="password">Contraseña</label><div class="password-control"><input id="password" type="password" required minlength="8" maxlength="128"><button type="button" class="password-eye" data-action="togglePassword" aria-controls="password" aria-label="Mostrar contraseña" title="Mostrar contraseña">${ic('eye')}</button></div></div><div class="actions"><button id="login-submit" class="btn"></button>${state.owner?btn('logout','Cerrar sesión'):''}</div></form>`);loginHint()}
 function loginHint(){if(window.studyCloud){$('#login-hint').textContent='Elige tu nombre e introduce tu contraseña.';$('#password').autocomplete='current-password';$('#login-submit').textContent='Abrir perfil';return}const exists=state.registered.includes($('#login-name').value);$('#login-hint').textContent=exists?'Introduce tu contraseña para acceder a tu historial.':'Primer acceso. Elige una contraseña de al menos 8 caracteres y úsala también en tus otros dispositivos.';$('#password').autocomplete=exists?'current-password':'new-password';$('#login-submit').textContent=exists?'Entrar':'Crear contraseña'}
 function gated(fn){if(state.owner)return fn();afterLogin=fn;login()}
 const example={titulo:'Nombre del test',asignatura:'Nombre de la asignatura',tema:'Nombre del tema',preguntas:[{enunciado:'Enunciado de la pregunta',opciones:['Opción A','Opción B'],correcta:0,explicacion:'Por qué la opción A es correcta.',imagen:'figura.png'}]};
@@ -84,6 +87,16 @@ case 'menu':document.body.classList.toggle('side-open');break;
 case 'close':dlg.close();afterLogin=null;break;
 case 'nav':await refresh();view=id;active=null;render();window.scrollTo(0,0);break;
 case 'profile':afterLogin=null;login();break;
+case 'togglePassword':{
+ const input=$('#password');
+ const show=input.type==='password';
+ input.type=show?'text':'password';
+ const label=show?'Ocultar contraseña':'Mostrar contraseña';
+ b.setAttribute('aria-label',label);
+ b.title=label;
+ b.innerHTML=ic(show?'eyeOff':'eye');
+ break;
+}
 case 'logout':await api('/logout','POST',{});await refresh();afterLogin=null;active=null;view='home';dlg.close();render();break;
 case 'import':gated(importModal);break;
 case 'catalog':$('#catalog').scrollIntoView();$('#search').focus();break;
