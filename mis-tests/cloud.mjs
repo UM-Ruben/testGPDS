@@ -1,5 +1,5 @@
 import {decode64,encode64,unseal,docId} from './vault.mjs';
-import {firestore} from './cloud-store.mjs';
+import {firestore} from './cloud-store.mjs?v=2';
 import {validChoice,matches,visibleQuestion,gradeAttempt} from './quiz.mjs';
 const utf8=new TextDecoder();
 function error(status,message){throw Object.assign(new Error(message),{status})}
@@ -19,7 +19,11 @@ export function makeCloud({config,store=firestore(config),loadCatalog}){
  }
  async function state(){
   if(!owner)return {owner:null,banks:[],attempts:[],registered:[]};
-  const [history,catalog]=await Promise.all([store.read(personal,'history'),store.read(shared,'imports')]);
+  let [history,catalog]=await Promise.all([store.read(personal,'history'),store.read(shared,'imports')]);
+  if(history.data===null){
+   try{await store.commit([{key:personal,label:'history',data:[],version:null}])}catch(e){if(e.status!==409)throw e}
+   history=await store.read(personal,'history');
+  }
   summaries=history.data||[];imports=catalog.data||[];
   return {owner,banks:[...banks.values()].filter(b=>!b.imported).map(info).concat(imports),attempts:summaries,registered:['ruben','aaron']};
  }

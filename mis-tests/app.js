@@ -102,6 +102,6 @@ case 'deliver':dlg.close();await patch({finish:true});window.scrollTo(0,0);break
 case 'filterReview':reviewFilter=!reviewFilter;render();break;
 case 'reload':location.reload();break;
 }})});
-async function init(){try{if(document.documentElement.dataset.host==='pages'){const {connect}=await import('./cloud.mjs');window.studyCloud=await connect()}await refresh();render();if(window.studyCloud?.loginError)notify(window.studyCloud.loginError)}catch(err){shell.innerHTML=`<main class="main"><h1>Mis tests</h1><p class="spaced">No se ha podido conectar con la biblioteca. ${esc(err.message)}</p>${btn('reload','Volver a intentar','retry')}</main>`}}
+async function init(){try{if(document.documentElement.dataset.host==='pages'){const {connect}=await import('./cloud.mjs?v=2');window.studyCloud=await connect()}await refresh();render();if(window.studyCloud?.loginError)notify(window.studyCloud.loginError)}catch(err){shell.innerHTML=`<main class="main"><h1>Mis tests</h1><p class="spaced">No se ha podido conectar con la biblioteca. ${esc(err.message)}</p>${btn('reload','Volver a intentar','retry')}</main>`}}
 init();
 })();

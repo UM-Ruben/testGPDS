@@ -2,7 +2,11 @@ import {docId,packRecord,unpackRecord} from './vault.mjs';
 function fail(status,message){throw Object.assign(new Error(message),{status})}
 export function firestore(config){
  const base='https://firestore.googleapis.com/v1/projects/'+encodeURIComponent(config.projectId)+'/databases/(default)/documents';
- const resource='projects/'+config.projectId+'/databases/(default)/documents/app_profiles/';
+ const resource='projects/'+config.projectId+'/databases/(default)/documents/';
+ async function recordPath(key,label){
+  const [scope,id]=await Promise.all([docId(key,'firestore-scope-v1'),docId(key,label)]);
+  return 'misTestsVaults/'+scope+'/records/'+id;
+ }
  let cached,authPending;
  async function session(){
   if(cached?.expires>Date.now()+60000)return cached.token;
@@ -31,14 +35,14 @@ export function firestore(config){
  }
  return {
   async read(key,label){
-   const id=await docId(key,label),r=await call(base+'/app_profiles/'+id);
+   const id=await recordPath(key,label),r=await call(base+'/'+id);
    if(!r)return {data:null,version:null};
    if(!r.fields?.box?.stringValue)fail(422,'El registro guardado tiene un formato inesperado.');
    return {data:await unpackRecord(key,r.fields.box.stringValue,label),version:r.updateTime};
   },
   async commit(records){
    const writes=await Promise.all(records.map(async r=>{
-    const id=await docId(r.key,r.label),box=await packRecord(r.key,r.data,r.label);
+    const id=await recordPath(r.key,r.label),box=await packRecord(r.key,r.data,r.label);
     if(box.length>980000)fail(413,'El registro supera el tamaño permitido.');
     return {update:{name:resource+id,fields:{box:{stringValue:box}}},currentDocument:r.version?{updateTime:r.version}:{exists:false}};
    }));
