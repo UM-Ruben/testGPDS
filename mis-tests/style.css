@@ -8,3 +8,12 @@ dialog .password-control input{width:100%;padding-right:3.25rem;min-height:44px}
 .password-eye:hover,.password-eye:focus-visible{background:#edf1e8}
 .password-eye:focus-visible{outline:2px solid #285541;outline-offset:-3px}
 .password-eye .ico{width:20px;height:20px}
+.slide-folder{border:1px solid #d6ded2;border-radius:12px;background:#fff;margin:0 0 16px}
+.slide-folder>summary{display:flex;align-items:center;gap:12px;padding:15px;min-height:48px;cursor:pointer;font-size:1rem}
+.slide-folder>summary::-webkit-details-marker{display:none}
+.slide-folder>summary::after{content:'';width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);flex:none}
+.slide-folder[open]>summary::after{transform:rotate(45deg)}
+.slide-folder>summary:focus-visible{outline:3px solid #aa670c;outline-offset:2px;border-radius:12px}
+.slide-count{margin-left:auto;white-space:nowrap;color:#566a5d;font-size:.875rem}
+.slide-section{padding:0 14px 16px}
+.slide-section>h3{margin:8px 0 12px}

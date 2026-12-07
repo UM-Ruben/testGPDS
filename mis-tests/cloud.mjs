@@ -88,7 +88,7 @@ export async function connect(){
  const config=await res.json();
  const store=firestore(config);
  const cloud=makeCloud({config,store,loadCatalog:async key=>{
-  const r=await fetch('./'+config.bundle);if(!r.ok)throw Error('No se pudo cargar el catálogo.');
+  const r=await fetch('./'+(document.documentElement.dataset.catalog || config.bundle));if(!r.ok)throw Error('No se pudo cargar el catálogo.');
   const gzip=await unseal(key,new Uint8Array(await r.arrayBuffer()),'catalog-v1');
   return new Response(new Blob([gzip]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
  }});
