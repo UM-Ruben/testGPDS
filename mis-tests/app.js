@@ -1,4 +1,4 @@
-import {matches,validChoice} from './quiz.mjs';
+import {matches,validChoice,incomplete} from './quiz.mjs?v=8';
 import {pastSlides} from './past-slides.mjs';
 (function client(){
 'use strict';
@@ -65,21 +65,23 @@ function catalogList() {
 function reviewQueue(){return state.attempts.filter(a=>a.finished&&a.correct<a.total&&!state.attempts.some(r=>r.parent===a.id))}
 function historyRow(a){const b=state.banks.find(b=>b.id===a.bank);return `<article class="result"><div class="optionsbar"><div><div class="meta">${esc(b?.subject)} · ${esc(b?.topic)} · ${fmt(a.finished||a.created)}</div><h3>${a.parent?'Repaso · ':''}${esc(b?.title)}</h3><p class="muted">${a.finished?`${a.correct} de ${a.total} aciertos · Nota ${grade(a.correct,a.total)}/10`:`En curso · Pregunta ${a.pos+1} de ${a.total}`}</p></div>${view==='retry'?btn('retry','Practicar '+(a.total-a.correct)+' pendientes','retry','btn',`data-id="${a.id}" data-bank="${a.bank}"`):btn('open',a.finished?'Ver respuestas':'Continuar',a.finished?'book':'play','plain',`data-id="${a.id}"`)}</div></article>`}
 const letter=n=>String.fromCharCode(65+n);
-function sessionView(){const a=active,total=a.questions.length,ans=a.answers[a.pos],q=a.questions[a.pos],answered=a.answers.filter(x=>x!==null).length;
- if(a.finished){const missing=a.answers.filter(x=>x===null).length;return `<div class="title-line"><h1>Repaso del test</h1></div><section class="panel"><div class="meta">${esc(a.subject)} · ${esc(a.topic)}</div><h2>${esc(a.title)}</h2><div class="score">${grade(a.correct,total)} / 10</div><p>${a.correct} aciertos · ${total-a.correct-missing} fallos · ${missing} en blanco</p><div class="actions">${a.correct<total?btn('retry',`Practicar ${total-a.correct} pendientes`,'retry','btn',`data-id="${a.id}" data-bank="${a.bank}"`):''}${btn('nav','Volver al historial','clock','plain','data-id="history"')}</div></section><div class="section-line"><h2>Respuestas</h2>${a.correct<total?btn('filterReview',reviewFilter?'Mostrar todas':'Solo pendientes'):''}</div>${a.questions.map((q,i)=>reviewFilter&&matches(a.answers[i],q)?'':`<article class="result"><div class="meta">Pregunta ${i+1} · ${a.answers[i]===null?'En blanco':matches(a.answers[i],q)?'Acierto':'Fallo'}</div><h3 class="wrap">${esc(q.prompt)}</h3>${image(q)}<p class="wrap">Tu respuesta · ${a.answers[i]===null?'En blanco':answerText(q,a.answers[i])}</p>${solution(q)}</article>`).join('')}`;}
- return `<div class="title-line"><h1>${esc(a.title)}</h1></div><div class="optionsbar"><p class="meta">${esc(a.subject)} · ${esc(a.topic)}</p><div class="mode" aria-label="Modo de test">${['practice','exam'].map(m=>btn('mode',m==='exam'?'Examen':'Práctica','',m===a.mode?'on':'',`data-id="${m}" aria-pressed="${m===a.mode}"`)).join('')}</div></div><div class="panel"><div class="optionsbar"><b>Pregunta ${a.pos+1} de ${total}</b><small class="muted">${answered}/${total} respondidas</small></div><div class="progress"><i style="width:${100*answered/total}%"></i></div><h2 class="wrap">${esc(q.prompt)}</h2>${image(q)}${answerOptions(a,q,ans)}${q.correct!==undefined?solution(q,matches(ans,q)?'Acierto':'Respuesta incorrecta'):a.mode==='exam'?'<p class="muted">Modo examen · Las soluciones se muestran al finalizar.</p>':''}<div class="optionsbar spaced">${btn('move','Anterior','','plain',`data-i="${a.pos-1}" ${a.pos===0?'disabled':''}`)}${a.pos===total-1?btn('finish','Finalizar test','check','btn'):btn('move','Siguiente','','btn',`data-i="${a.pos+1}"`)}</div></div><div class="qnav" aria-label="Ir a pregunta">${a.questions.map((_,i)=>btn('move',i+1,'','chip '+(a.answers[i]!==null?'done ':'')+(a.pos===i?'current':''),`data-i="${i}" aria-label="Pregunta ${i+1}"`)).join('')}</div>`;
+function sessionView(){const a=active,total=a.questions.length,ans=a.answers[a.pos],q=a.questions[a.pos],answered=a.answers.filter((x,i)=>validChoice(x,a.questions[i])).length;
+ if(a.finished){const missing=a.answers.filter(x=>x===null).length;return `<div class="title-line"><h1>Repaso del test</h1></div><section class="panel"><div class="meta">${esc(a.subject)} · ${esc(a.topic)}</div><h2>${esc(a.title)}</h2><div class="score">${grade(a.correct,total)} / 10</div><p>${a.correct} aciertos · ${total-a.correct-missing} fallos · ${missing} en blanco</p><div class="actions">${a.correct<total?btn('retry',`Practicar ${total-a.correct} pendientes`,'retry','btn',`data-id="${a.id}" data-bank="${a.bank}"`):''}${btn('nav','Volver al historial','clock','plain','data-id="history"')}</div></section><div class="section-line"><h2>Respuestas</h2>${a.correct<total?btn('filterReview',reviewFilter?'Mostrar todas':'Solo pendientes'):''}</div>${a.questions.map((q,i)=>reviewFilter&&matches(a.answers[i],q)?'':`<article class="result"><div class="meta">Pregunta ${i+1} · ${a.answers[i]===null?'En blanco':incomplete(q,a.answers[i])?'Orden incompleto':matches(a.answers[i],q)?'Acierto':'Fallo'}</div><h3 class="wrap">${esc(q.prompt)}</h3>${image(q)}<p class="wrap">Tu respuesta · ${a.answers[i]===null?'En blanco':answerText(q,a.answers[i])}</p>${solution(q)}</article>`).join('')}`;}
+ return `<div class="title-line"><h1>${esc(a.title)}</h1></div><div class="optionsbar"><p class="meta">${esc(a.subject)} · ${esc(a.topic)}</p><div class="mode" aria-label="Modo de test">${['practice','exam'].map(m=>btn('mode',m==='exam'?'Examen':'Práctica','',m===a.mode?'on':'',`data-id="${m}" aria-pressed="${m===a.mode}"`)).join('')}</div></div><div class="panel"><div class="optionsbar"><b>Pregunta ${a.pos+1} de ${total}</b><small class="muted">${answered}/${total} respondidas</small></div><div class="progress"><i style="width:${100*answered/total}%"></i></div><h2 class="wrap">${esc(q.prompt)}</h2>${image(q)}${answerOptions(a,q,ans)}${q.correct!==undefined?solution(q,matches(ans,q)?'Acierto':'Respuesta incorrecta'):a.mode==='exam'?'<p class="muted">Modo examen · Las soluciones se muestran al finalizar.</p>':''}<div class="optionsbar spaced">${btn('move','Anterior','','plain',`data-i="${a.pos-1}" ${a.pos===0?'disabled':''}`)}${a.pos===total-1?btn('finish','Finalizar test','check','btn'):btn('move','Siguiente','','btn',`data-i="${a.pos+1}"`)}</div></div><div class="qnav" aria-label="Ir a pregunta">${a.questions.map((_,i)=>btn('move',i+1,'','chip '+(validChoice(a.answers[i],a.questions[i])?'done ':incomplete(a.questions[i],a.answers[i])?'partial ':'')+(a.pos===i?'current':''),`data-i="${i}" aria-label="Pregunta ${i+1}${incomplete(a.questions[i],a.answers[i])?', orden incompleto':''}"`)).join('')}</div>`;
 }
 function answerText(q,v){return (Array.isArray(v)?v:[v]).map(i=>letter(i)+'. '+esc(q.options[i])).join(q.kind==='order'?' → ':' · ')}
 function media(id){return window.studyCloud?window.studyCloud.media(id):'/api/images/'+id}
 function image(q){return (q.code?'<pre><code>'+esc(q.code)+'</code></pre>':'')+(q.image?'<img class="qimg" src="'+esc(media(q.image))+'" alt="Figura del enunciado">':'')}
-function solution(q,title='Solución'){return `<div class="feedback"><b>${title} · ${answerText(q,q.correct)}</b><p>${esc(q.explanation||'El archivo no incluye explicación para esta pregunta.')}</p>${(q.sources||[]).length?'<details><summary>Ver captura original</summary>'+q.sources.map(x=>'<img class="qimg" loading="lazy" src="'+esc(media(x))+'" alt="Corrección original del Wooclap">').join('')+'</details>':''}</div>`}
+function solution(q,title='Solución'){
+ const key=q.originalOrder?.map((n,i)=>letter(n)+' → '+letter(i)).sort().join(' · ');
+ return `<div class="feedback"><b>${title} · ${answerText(q,q.correct)}</b><p>${esc(q.explanation||'El archivo no incluye explicación para esta pregunta.')}</p>${(q.sources||[]).length?'<details><summary>Ver captura original</summary>'+(key?'<p>Letras de la captura → letras del test<br>'+key+'</p>':'')+q.sources.map(x=>'<img class="qimg" loading="lazy" src="'+esc(media(x))+'" alt="Corrección original del Wooclap">').join('')+'</details>':''}</div>`}
 function answerOptions(a,q,ans){
  const many=q.kind==='multiple'||q.kind==='order',key=a.id+'/'+a.pos+'/'+a.rev;
  if(draftKey!==key){draftKey=key;draft=Array.isArray(ans)?[...ans]:[]}
  const chosen=many?draft:ans===null?[]:[ans],sol=q.correct===undefined?[]:Array.isArray(q.correct)?q.correct:[q.correct];
- const locked=a.mode==='practice'&&ans!==null;
+ const locked=a.mode==='practice'&&validChoice(ans,q);
  const controls=q.options.map((o,i)=>btn(many?'pick':'answer',`<span class="letter">${q.kind==='order'&&chosen.includes(i)?chosen.indexOf(i)+1:letter(i)}</span><span>${esc(o)}</span>`,'','option '+(chosen.includes(i)?'selected ':'')+(sol.includes(i)?'good':sol.length&&chosen.includes(i)?'bad':''),`data-i="${i}" aria-pressed="${chosen.includes(i)}" ${locked?'disabled':''}`)).join('');
- return (many?'<p class="muted spaced">'+(q.kind==='order'?'Pulsa los pasos en orden. Vuelve a pulsar un paso para quitarlo.':'Selecciona todas las opciones correctas.')+'</p>':'')+'<div class="opts">'+controls+'</div>'+(many&&!locked?btn('confirmChoice','Confirmar respuesta','check','btn',validChoice(draft,q)?'':'disabled'):'');
+ return (many?'<p class="muted spaced">'+(q.kind==='order'?'Pulsa los pasos en orden. Vuelve a pulsar un paso para quitarlo. · '+chosen.length+'/'+q.options.length+' pasos':'Selecciona todas las opciones correctas.')+'</p>':'')+'<div class="opts">'+controls+'</div>'+(many&&a.mode==='exam'?'<p class="muted" id="autosave" role="status">'+saveStatus()+'</p>':many&&!locked?btn('confirmChoice','Confirmar respuesta','check','btn',validChoice(draft,q)?'':'disabled'):'');
 }
 function modal(title,html){dlg.innerHTML=`<div class="section-line"><h2>${title}</h2>${btn('close','','x','iconbtn','aria-label="Cerrar"')}</div>${html}<div id="modal-error" class="error" role="alert"></div>`;if(!dlg.open)dlg.showModal()}
 function login(){const n=state.owner==='aaron'?'aaron':'ruben';modal('Perfil de estudio',`<form id="login"><label>Estudiante<select id="login-name"><option value="ruben">Rubén</option><option value="aaron" ${n==='aaron'?'selected':''}>Aarón</option></select></label><p id="login-hint"></p><div class="password-field"><label for="password">Contraseña</label><div class="password-control"><input id="password" type="password" required minlength="8" maxlength="128"><button type="button" class="password-eye" data-action="togglePassword" aria-controls="password" aria-label="Mostrar contraseña" title="Mostrar contraseña">${ic('eye')}</button></div></div><div class="actions"><button id="login-submit" class="btn"></button>${state.owner?btn('logout','Cerrar sesión'):''}</div></form>`);loginHint()}
@@ -96,15 +98,72 @@ if(imageName){const name=String(imageName).split(/[\\/]/).pop();if(!images.has(n
 bank.questions.push({prompt:q.enunciado??q.prompt,options:q.opciones??q.options,correct:q.correcta??q.correct,explanation:q.explicacion??q.explanation,image:id,kind:q.kind||q.tipo==='ordenacion'&&'order'||undefined})}
 await api('/banks','POST',bank);await refresh();dlg.close();filter={text:'',subject:'',topic:''};view='home';render();notify('Test disponible en la biblioteca.')}
 async function openAttempt(id){active=await api('/attempts/'+id);view=active.finished?'review':'quiz';reviewFilter=false;render();window.scrollTo(0,0)}
-function begin(bank,parent=null){modal(parent?'Repasar preguntas pendientes':'Empezar test',`<h3>${esc(state.banks.find(b=>b.id===bank)?.title)}</h3><p>En práctica verás la explicación al responder. En examen podrás cambiar tus respuestas antes de entregar. Puedes cambiar de modo durante el test.</p><div class="actions">${['practice','exam'].map(m=>btn('launch',m==='practice'?'Práctica':'Examen',m==='practice'?'book':'clip',m==='practice'?'btn':'plain',`data-id="${bank}" data-parent="${parent||''}" data-mode="${m}"`)).join('')}</div>`)}
-async function patch(changes){try{active=await api('/attempts/'+active.id,'PATCH',{rev:active.rev,...changes});if(active.finished){view='review';reviewFilter=false;await refresh()}render()}catch(e){if(e.status===409){await openAttempt(active.id);await refresh()}throw e}}
+function begin(bank,parent=null){modal(parent?'Repasar preguntas pendientes':'Empezar test',`<h3>${esc(state.banks.find(b=>b.id===bank)?.title)}</h3><p>En práctica verás la explicación al responder. En examen podrás cambiar tus respuestas antes de entregar. Puedes cambiar de modo durante el test. ${parent||state.attempts.some(a=>a.bank===bank)?'Se mezclarán las preguntas y las opciones en este intento.':''}</p><div class="actions">${['practice','exam'].map(m=>btn('launch',m==='practice'?'Práctica':'Examen',m==='practice'?'book':'clip',m==='practice'?'btn':'plain',`data-id="${bank}" data-parent="${parent||''}" data-mode="${m}"`)).join('')}</div>`)}
+// Keep taps local while a save is in flight. A move or submission includes
+// the most recent unsent choice in the same revision as the navigation.
+let pending=null,saving=null,saveTimer,saveFailed=false;
+function saveStatus(){
+ return saveFailed?'No se ha guardado. Se reintentará al cambiar de pregunta o finalizar.':pending||saving?'Guardando…':'Guardado automático';
+}
+function showSaveStatus(){const el=$('#autosave');if(el)el.textContent=saveStatus()}
+function queueChoice(){
+ const choice=draft.length?[...draft]:null;
+ active.answers[active.pos]=choice;
+ pending={choice};saveFailed=false;
+ clearTimeout(saveTimer);
+ saveTimer=setTimeout(autosave,350);
+}
+async function recoverConflict(err){
+ if(err.status===409){pending=null;saveFailed=false;draftKey='';await openAttempt(active.id);await refresh()}
+}
+async function autosave(){
+ if(!pending||saving||busy)return;
+ const sent=pending;
+ saving=(async()=>{
+  try{
+   const updated=await api('/attempts/'+active.id,'PATCH',{rev:active.rev,...sent});
+   active.rev=updated.rev;
+   if(pending===sent)pending=null;
+   saveFailed=false;
+  }catch(err){
+   saveFailed=true;
+   await recoverConflict(err);
+   throw err;
+  }finally{saving=null;showSaveStatus()}
+ })();
+ try{await saving}catch(err){notify(err.message);return}
+ if(pending&&!busy)autosave();
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)autosave()});
+async function patch(changes){
+ clearTimeout(saveTimer);
+ if(saving)await saving;
+ try{
+  active=await api('/attempts/'+active.id,'PATCH',{rev:active.rev,...pending,...changes});
+  pending=null;saveFailed=false;
+  if(active.finished){view='review';reviewFilter=false;await refresh()}
+  render();
+ }catch(e){if(pending)saveFailed=true;showSaveStatus();await recoverConflict(e);throw e}
+}
 async function running(fn){if(busy)return;busy=true;try{await fn()}catch(err){if(dlg.open&&$('#modal-error'))$('#modal-error').textContent=err.message;else notify(err.message)}finally{busy=false}}
 document.addEventListener('submit',e=>{e.preventDefault();running(async()=>{if(e.target.id==='login'){const name=$('#login-name').value;if(window.studyCloud)await window.studyCloud.login(name,$('#password').value.trim());else await api('/login','POST',{name,password:$('#password').value,register:!state.registered.includes(name)});await refresh();dlg.close();active=null;view='home';render();const job=afterLogin;afterLogin=null;if(job)await job()}else if(e.target.id==='import')await importBank()})});
 document.addEventListener('input',e=>{if(e.target.id==='search'){filter.text=e.target.value;$('#catalog-list').innerHTML=catalogList()}});
 document.addEventListener('change',e=>{if(e.target.id==='login-name')loginHint();if(['subject','topic'].includes(e.target.id)){filter[e.target.id]=e.target.value;if(e.target.id==='subject')filter.topic='';render()}});
 dlg.addEventListener('cancel',()=>{afterLogin=null});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b)return;const {action,id,i,bank,parent,mode}=b.dataset;
-running(async()=>{switch(action){
+if(action==='pick'){
+ if(busy||b.disabled)return;
+ const v=Number(i);
+ draft=draft.includes(v)?draft.filter(x=>x!==v):[...draft,v];
+ if(active.mode==='exam')queueChoice();
+ render();return;
+}
+running(async()=>{
+ if(['nav','profile','logout'].includes(action)&&(pending||saving)){
+  if(saving)await saving;
+  if(pending)await patch({});
+ }
+ switch(action){
 case 'menu':document.body.classList.toggle('side-open');break;
 case 'close':dlg.close();afterLogin=null;break;
 case 'nav':await refresh();view=id;active=null;render();window.scrollTo(0,0);break;
@@ -127,16 +186,28 @@ case 'start':gated(()=>begin(id));break;
 case 'retry':{const child=state.attempts.find(a=>a.parent===id&&!a.finished);if(child)await openAttempt(child.id);else begin(bank,id);break}
 case 'launch':{const uid=typeof crypto.randomUUID==='function'?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(18)),n=>n.toString(16).padStart(2,'0')).join('');const r=await api('/attempts','POST',{id:uid,bank:id,parent:parent||null,mode});await refresh();dlg.close();await openAttempt(r.id);break}
 case 'open':await openAttempt(id);break;
-case 'mode':await patch({mode:id});break;
-case 'pick':{const v=Number(i);draft=draft.includes(v)?draft.filter(x=>x!==v):[...draft,v];render();break}
+case 'mode':{
+ if(active.mode===id)break;
+ const q=active.questions[active.pos];
+ if(id==='exam'&&(q.kind==='multiple'||q.kind==='order')&&q.correct===undefined){
+  const selection=[...draft];
+  await patch({mode:id});
+  draft=selection;queueChoice();render();
+ }else await patch({mode:id});
+ break;
+}
 case 'confirmChoice':await patch({choice:[...draft]});break;
 case 'answer':await patch({choice:Number(i)});break;
 case 'move':await patch({pos:Number(i)});break;
-case 'finish':{const blank=active.answers.filter(x=>x===null).length;modal('Finalizar test',`<p>${blank?`Quedan ${blank} preguntas en blanco. Se incluirán en el repaso de pendientes.`:'Has respondido todas las preguntas. Tu nota y las explicaciones quedarán en el historial.'}</p><div class="actions">${btn('deliver','Finalizar y ver repaso','check','btn')}${btn('close','Seguir con el test')}</div>`);break}
+case 'finish':{
+ const blank=active.answers.filter(x=>x===null).length;
+ const partial=active.answers.filter((x,i)=>incomplete(active.questions[i],x)).length;
+ const warnings=[blank?('En blanco · '+blank):'',partial?('Orden incompleto · '+partial+' (cuenta como fallo)'):''].filter(Boolean);
+ modal('Finalizar test',`<p>${warnings.length?warnings.join('<br>')+'<br>Estas preguntas se incluirán en el repaso de pendientes.':'Has respondido todas las preguntas. Tu nota y las explicaciones quedarán en el historial.'}</p><div class="actions">${btn('deliver','Finalizar y ver repaso','check','btn')}${btn('close','Seguir con el test')}</div>`);break}
 case 'deliver':dlg.close();await patch({finish:true});window.scrollTo(0,0);break;
 case 'filterReview':reviewFilter=!reviewFilter;render();break;
 case 'reload':location.reload();break;
 }})});
-async function init(){try{if(document.documentElement.dataset.host==='pages'){const {connect}=await import('./cloud.mjs?v=5');window.studyCloud=await connect()}await refresh();render();if(window.studyCloud?.loginError)notify(window.studyCloud.loginError)}catch(err){shell.innerHTML=`<main class="main"><h1>Mis tests</h1><p class="spaced">No se ha podido conectar con la biblioteca. ${esc(err.message)}</p>${btn('reload','Volver a intentar','retry')}</main>`}}
+async function init(){try{if(document.documentElement.dataset.host==='pages'){const {connect}=await import('./cloud.mjs?v=8');window.studyCloud=await connect()}await refresh();render();if(window.studyCloud?.loginError)notify(window.studyCloud.loginError)}catch(err){shell.innerHTML=`<main class="main"><h1>Mis tests</h1><p class="spaced">No se ha podido conectar con la biblioteca. ${esc(err.message)}</p>${btn('reload','Volver a intentar','retry')}</main>`}}
 init();
 })();

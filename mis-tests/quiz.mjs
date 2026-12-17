@@ -1,7 +1,83 @@
-export function validChoice(value,q) {
+export function validChoice(value,q,partial=false) {
  const validIndex=i=>Number.isInteger(i)&&i>=0&&i<q.options.length;
  if(q.kind!=='multiple'&&q.kind!=='order')return validIndex(value);
- return Array.isArray(value)&&value.length>0&&value.every(validIndex)&&new Set(value).size===value.length&&(q.kind!=='order'||value.length===q.options.length);
+ return Array.isArray(value)&&value.length>0&&value.every(validIndex)&&new Set(value).size===value.length&&(partial||q.kind!=='order'||value.length===q.options.length);
+}
+export function canAnswer(q,old,value,mode){
+ if(mode==='practice')return !validChoice(old,q)&&validChoice(value,q);
+ if(value===null)return q.kind==='order'||q.kind==='multiple';
+ return validChoice(value,q,true);
+}
+export function incomplete(q,value){
+ return q.kind==='order'&&Array.isArray(value)&&value.length<q.options.length;
+}
+
+// First attempts and historical records store plain bank indices. Repeats also
+// store the original option index at each displayed position.
+const indexOfItem=item=>typeof item==='number'?item:item.index;
+function shuffle(values,previous){
+ const result=[...values];
+ for(let i=result.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [result[i],result[j]]=[result[j],result[i]];
+ }
+ if(previous&&result.length>1&&result.every((n,i)=>n===previous[i]))result.push(result.shift());
+ return result;
+}
+function shuffleOptions(options,previous,requireChange){
+ const indices=options.map((_,i)=>i),order=[];
+ // An "anteriores" option must still refer to precisely the preceding set.
+ let start=0;
+ for(let i=0;i<=options.length;i++){
+  if(i<options.length&&!/\bl[oa]s (?:dos |tres |opciones )?anteriores\b/i.test(options[i]))continue;
+  order.push(...shuffle(indices.slice(start,i),requireChange?(previous||indices).slice(start,i):null));
+  if(i<options.length)order.push(i);
+  start=i+1;
+ }
+ return order;
+}
+export function createItems(pool,previous,retry=false){
+ const all=pool.map((_,i)=>i);
+ if(!previous)return all;
+ const before=previous.items;
+ const indices=retry?before.filter((item,i)=>!matches(previous.answers[i],attemptQuestion(pool,item))).map(indexOfItem):all;
+ const prior=new Map(before.map(item=>[indexOfItem(item),item.order]));
+ // Binary questions must not all flip predictably on every repeat.
+ const items=shuffle(indices,retry?indices:before.map(indexOfItem)).map(index=>{
+  const options=pool[index].options;
+  return {index,order:shuffleOptions(options,prior.get(index),options.length>2||indices.length===1)};
+ });
+ if(items.length&&items.every(({index,order})=>order.every((n,i)=>n===(prior.get(index)?.[i]??i)))){
+  const item=items.find(({index})=>pool[index].options.length===2);
+  if(item)item.order=shuffleOptions(pool[item.index].options,prior.get(item.index),true);
+ }
+ return items;
+}
+function relabelOption(text,letter){
+ // Match option references, leaving identifiers and prose (including "a") alone.
+ return text.replace(/(^|\s)([a-l])\)|\b([a-l])( (?:y|o) (?:la )?|, )([a-l])\b/gi,
+  (_,space,one,a,join,b)=>one?space+letter(one)+')':letter(a)+join+letter(b));
+}
+function relabelExplanation(text,letter){
+ // Only translate option labels, not variable names, Ctrl+C, ISO C, E/S, etc.
+ return text?.replace(/((?:[Oo]pción|[Rr]espuesta|marca|elige|subraya|puntúa|marcaba la|documento es) )([A-L])\b|\(([A-L]) y ([A-L])\)|\b[A-L](?= (?:también es|describe|especifica|sí describe)\b|: )|^[A-L](?= · |\. )/gm,
+  (match,prefix,label,a,b)=>{
+   if(a)return '('+letter(a)+' y '+letter(b)+')';
+   return prefix?prefix+letter(label):letter(match);
+  });
+}
+export function attemptQuestion(pool,item){
+ const q=pool[indexOfItem(item)],order=item.order;
+ if(!order)return q;
+ const position=n=>order.indexOf(n);
+ const letter=c=>{
+  const n=position(c.toUpperCase().charCodeAt(0)-65);
+  return n<0?c:String.fromCharCode((c===c.toUpperCase()?65:97)+n);
+ };
+ const options=order.map(n=>relabelOption(q.options[n],letter));
+ const correct=Array.isArray(q.correct)?q.correct.map(position):position(q.correct);
+ const explanation=relabelExplanation(q.explanation,letter);
+ return {...q,options,correct,explanation,originalOrder:order};
 }
 export function matches(value,q) {
  if(!Array.isArray(q.correct))return value===q.correct;
@@ -10,7 +86,7 @@ export function matches(value,q) {
 }
 export function visibleQuestion(q,reveal){
  if(reveal)return q;
- const {correct,explanation,sources,...publicFields}=q;
+ const {correct,explanation,sources,originalOrder,...publicFields}=q;
  return publicFields;
 }
 export function gradeAttempt(questions,answers){

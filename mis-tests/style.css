@@ -17,3 +17,5 @@ dialog .password-control input{width:100%;padding-right:3.25rem;min-height:44px}
 .slide-count{margin-left:auto;white-space:nowrap;color:#566a5d;font-size:.875rem}
 .slide-section{padding:0 14px 16px}
 .slide-section>h3{margin:8px 0 12px}
+.qnav .partial{background:#fff0c9;color:#754716;border-style:dashed}
+#autosave{font-size:.875rem;margin:10px 0}
