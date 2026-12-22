@@ -1,7 +1,7 @@
 import {decode64,encode64,unseal,docId} from './vault.mjs';
 import {resolveAccess} from './password.mjs';
 import {firestore} from './cloud-store.mjs?v=3';
-import {validChoice,canAnswer,visibleQuestion,gradeAttempt,createItems,attemptQuestion} from './quiz.mjs?v=8';
+import {validChoice,canAnswer,visibleQuestion,gradeAttempt,createItems,attemptQuestion} from './quiz.mjs?v=9';
 const utf8=new TextDecoder();
 function error(status,message){throw Object.assign(new Error(message),{status})}
 const info=b=>({id:b.id,title:b.title,subject:b.subject,topic:b.topic,total:b.questions.length});
@@ -91,10 +91,15 @@ export async function connect(){
  const res=await fetch('./cloud-config.json',{cache:'no-store'});if(!res.ok)throw Error('Falta la configuración de publicación.');
  const config=await res.json();
  const store=firestore(config);
- const cloud=makeCloud({config,store,loadCatalog:async key=>{
-  const r=await fetch('./'+(document.documentElement.dataset.catalog || config.bundle));if(!r.ok)throw Error('No se pudo cargar el catálogo.');
+ async function loadPack(file,key){
+  const r=await fetch('./'+file);if(!r.ok)throw Error('No se pudo cargar el catálogo.');
   const gzip=await unseal(key,new Uint8Array(await r.arrayBuffer()),'catalog-v1');
   return new Response(new Blob([gzip]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+ }
+ const cloud=makeCloud({config,store,loadCatalog:async key=>{
+  const {catalog,supplement}=document.documentElement.dataset;
+  const packs=await Promise.all([catalog||config.bundle,supplement].filter(Boolean).map(file=>loadPack(file,key)));
+  return {banks:packs.flatMap(pack=>pack.banks),images:Object.assign({},...packs.map(pack=>pack.images))};
  }});
  const prefix='mis-tests:invite:'+config.projectId+':'+location.pathname;
  const unlock=cloud.unlock.bind(cloud);cloud.login=async(name,input)=>{const secret=await resolveAccess(config.projectId,store,name,input);await unlock(name,secret);localStorage.setItem(prefix,JSON.stringify({name,secret}))};

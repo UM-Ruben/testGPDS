@@ -29,7 +29,7 @@ function shuffleOptions(options,previous,requireChange){
  // An "anteriores" option must still refer to precisely the preceding set.
  let start=0;
  for(let i=0;i<=options.length;i++){
-  if(i<options.length&&!/\bl[oa]s (?:dos |tres |opciones )?anteriores\b/i.test(options[i]))continue;
+  if(i<options.length&&!/\bl[oa]s (?:dos |tres |opciones )?anteriores\b|^(?:ambas|todas) son correctas\.?$/i.test(options[i]))continue;
   order.push(...shuffle(indices.slice(start,i),requireChange?(previous||indices).slice(start,i):null));
   if(i<options.length)order.push(i);
   start=i+1;

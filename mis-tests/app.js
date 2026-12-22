@@ -1,4 +1,4 @@
-import {matches,validChoice,incomplete} from './quiz.mjs?v=8';
+import {matches,validChoice,incomplete} from './quiz.mjs?v=9';
 import {pastSlides} from './past-slides.mjs';
 (function client(){
 'use strict';
@@ -39,6 +39,8 @@ function content(){const done=state.attempts.filter(x=>x.finished);
 }
 function selector(k,t,vals){return `<select id="${k}" aria-label="${t}"><option value="">${t}</option>${[...new Set(vals)].sort().map(v=>`<option value="${esc(v)}" ${v===filter[k]?'selected':''}>${esc(v)}</option>`).join('')}</select>`}
 const slidesFolder = 'Diapositivas Año Pasado';
+const thisYearFolder='Diapositivas 2026/27';
+const thisYear=b=>b.subject==='INTU'&&b.topic===thisYearFolder;
 function bankGrid(banks) {
  return '<div class="banks">'+banks.map(b=>`<article class="bank"><span class="tag">${esc(b.subject)}</span><h3>${esc(b.title)}</h3><p class="meta">${esc(b.topic)} · ${b.total} preguntas</p><div class="actions">${btn('start','Hacer test','play','btn',`data-id="${b.id}"`)}</div></article>`).join('')+'</div>';
 }
@@ -47,20 +49,23 @@ function catalogList() {
  const banks=state.banks.filter(b=>{
   if((filter.subject && b.subject!==filter.subject) || (filter.topic && b.topic!==filter.topic))return false;
   const fields=[b.title,b.subject,b.topic];
+  if(thisYear(b))fields.push(b.title.replace('INTU ','INTU'),'presentaciones de este año 2026 2027');
   if(pastSlides.has(b.id))fields.push(slidesFolder);
   return fields.some(field=>field.toLocaleLowerCase('es').includes(query));
  });
  if(!state.banks.length)return empty('folder','Tu biblioteca está vacía','Los tests que importes aparecerán aquí, organizados por asignatura y tema.');
  if(!banks.length)return empty('search','Sin coincidencias','Prueba con otro nombre, asignatura o tema.',btn('clear','Quitar filtros'));
  const archived=banks.filter(b=>pastSlides.has(b.id));
- const current=banks.filter(b=>!pastSlides.has(b.id));
+ const recent=banks.filter(thisYear).sort((a,b)=>a.title.localeCompare(b.title,'es',{numeric:true}));
+ const current=banks.filter(b=>!pastSlides.has(b.id)&&!thisYear(b));
+ const newFolder=recent.length?`<details class="slide-folder" ${query||filter.topic?'open':''}><summary>${ic('folder')}<strong>${thisYearFolder}</strong><span class="slide-count">${recent.length} tests</span></summary><section class="slide-section" aria-label="Presentaciones de INTU 2026/27">${bankGrid(recent)}</section></details>`:'';
  let folder='';
  if(archived.length){
   const groups=[...new Set(archived.map(b=>b.topic))].sort();
   const sections=groups.map(topic=>`<section class="slide-section"><h3>${esc(topic)}</h3>${bankGrid(archived.filter(b=>b.topic===topic))}</section>`).join('');
   folder=`<details class="slide-folder" ${query||filter.topic?'open':''}><summary>${ic('folder')}<strong>${slidesFolder}</strong><span class="slide-count">${archived.length} tests</span></summary>${sections}</details>`;
  }
- return folder+(current.length?bankGrid(current):'');
+ return newFolder+folder+(current.length?bankGrid(current):'');
 }
 function reviewQueue(){return state.attempts.filter(a=>a.finished&&a.correct<a.total&&!state.attempts.some(r=>r.parent===a.id))}
 function historyRow(a){const b=state.banks.find(b=>b.id===a.bank);return `<article class="result"><div class="optionsbar"><div><div class="meta">${esc(b?.subject)} · ${esc(b?.topic)} · ${fmt(a.finished||a.created)}</div><h3>${a.parent?'Repaso · ':''}${esc(b?.title)}</h3><p class="muted">${a.finished?`${a.correct} de ${a.total} aciertos · Nota ${grade(a.correct,a.total)}/10`:`En curso · Pregunta ${a.pos+1} de ${a.total}`}</p></div>${view==='retry'?btn('retry','Practicar '+(a.total-a.correct)+' pendientes','retry','btn',`data-id="${a.id}" data-bank="${a.bank}"`):btn('open',a.finished?'Ver respuestas':'Continuar',a.finished?'book':'play','plain',`data-id="${a.id}"`)}</div></article>`}
@@ -208,6 +213,6 @@ case 'deliver':dlg.close();await patch({finish:true});window.scrollTo(0,0);break
 case 'filterReview':reviewFilter=!reviewFilter;render();break;
 case 'reload':location.reload();break;
 }})});
-async function init(){try{if(document.documentElement.dataset.host==='pages'){const {connect}=await import('./cloud.mjs?v=8');window.studyCloud=await connect()}await refresh();render();if(window.studyCloud?.loginError)notify(window.studyCloud.loginError)}catch(err){shell.innerHTML=`<main class="main"><h1>Mis tests</h1><p class="spaced">No se ha podido conectar con la biblioteca. ${esc(err.message)}</p>${btn('reload','Volver a intentar','retry')}</main>`}}
+async function init(){try{if(document.documentElement.dataset.host==='pages'){const {connect}=await import('./cloud.mjs?v=9');window.studyCloud=await connect()}await refresh();render();if(window.studyCloud?.loginError)notify(window.studyCloud.loginError)}catch(err){shell.innerHTML=`<main class="main"><h1>Mis tests</h1><p class="spaced">No se ha podido conectar con la biblioteca. ${esc(err.message)}</p>${btn('reload','Volver a intentar','retry')}</main>`}}
 init();
 })();
