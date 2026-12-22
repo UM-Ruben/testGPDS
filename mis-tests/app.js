@@ -17,7 +17,15 @@ const grade=(c,n)=>(10*c/n).toLocaleString('es-ES',{maximumFractionDigits:2});
 const btn=(a,t,ico='',cls='plain',extra='')=>`<button type="button" class="${cls}" data-action="${a}" ${extra}>${ico?ic(ico):''}${t}</button>`;
 let state={owner:null,banks:[],attempts:[],registered:[]},view='home',active=null,filter={text:'',subject:'',topic:''},busy=false,afterLogin=null,toastTimer,reviewFilter=false;
 async function api(path,method='GET',body){if(window.studyCloud)return window.studyCloud.api(path,method,body);const img=body instanceof Blob;const res=await fetch('/api'+path,{method,headers:body&&!img?{'Content-Type':'application/json'}:{},body:body?(img?body:JSON.stringify(body)):undefined,cache:'no-store'});const v=await res.json();if(!res.ok)throw Object.assign(new Error(v.error||'No se ha podido completar la operación.'),{status:res.status});return v}
-async function refresh(){state=await api('/state')}
+async function refresh(){
+ const data=await api('/state');
+ // Keep completed results readable without offering retired tests for study.
+ state={...data,
+  titlesById:new Map(data.banks.map(b=>[b.id,b])),
+  banks:data.banks.filter(b=>!pastSlides.has(b.id)),
+  attempts:data.attempts.filter(a=>a.finished||!pastSlides.has(a.bank))
+ };
+}
 function notify(t){$('#toast').textContent=t;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').textContent='',4500)}
 function nav(id,k){return btn('nav',labels[id],k,'nav '+(view===id?'active':''),`data-id="${id}" ${view===id?'aria-current="page"':''}`)}
 function render(){document.title=labels[view]+' · Mis tests';document.body.classList.remove('side-open');
@@ -38,7 +46,6 @@ function content(){const done=state.attempts.filter(x=>x.finished);
  return `<div class="title-line"><h1>Biblioteca de tests</h1></div><section class="hero"><div class="hero-copy"><div class="kicker">${ic('book')} Sesión de estudio</div><h2>${next?'Continúa donde lo dejaste':'Tu próxima sesión'}</h2><p>${next?esc(next.title):state.banks.length?'Elige un test del catálogo para empezar.':'Importa tu primer test y empieza a practicar.'}</p>${action}</div>${art()}</section><div class="metrics">${metric(state.banks.length,'Tests disponibles','stack','')}${metric(done.length,'Tests completados','clip','blue')}${metric(done.length?grade(done.reduce((s,a)=>s+a.correct/a.total,0),done.length):'—','Nota media / 10','chart','gold')}</div><section id="catalog"><div class="section-line"><h2>Mis tests <span class="count">${state.banks.length}</span></h2>${btn('import','Importar','upload')}</div><div class="filters"><label class="search">${ic('search')}<input id="search" type="search" placeholder="Buscar un test…" aria-label="Buscar un test" value="${esc(filter.text)}"></label>${selector('subject','Asignaturas',state.banks.map(b=>b.subject))}${selector('topic','Temas',state.banks.filter(b=>!filter.subject||b.subject===filter.subject).map(b=>b.topic))}</div><div id="catalog-list">${catalogList()}</div></section>`;
 }
 function selector(k,t,vals){return `<select id="${k}" aria-label="${t}"><option value="">${t}</option>${[...new Set(vals)].sort().map(v=>`<option value="${esc(v)}" ${v===filter[k]?'selected':''}>${esc(v)}</option>`).join('')}</select>`}
-const slidesFolder = 'Diapositivas Año Pasado';
 const thisYearFolder='Diapositivas 2026/27';
 const thisYear=b=>b.subject==='INTU'&&b.topic===thisYearFolder;
 function bankGrid(banks) {
@@ -50,28 +57,20 @@ function catalogList() {
   if((filter.subject && b.subject!==filter.subject) || (filter.topic && b.topic!==filter.topic))return false;
   const fields=[b.title,b.subject,b.topic];
   if(thisYear(b))fields.push(b.title.replace('INTU ','INTU'),'presentaciones de este año 2026 2027');
-  if(pastSlides.has(b.id))fields.push(slidesFolder);
   return fields.some(field=>field.toLocaleLowerCase('es').includes(query));
  });
  if(!state.banks.length)return empty('folder','Tu biblioteca está vacía','Los tests que importes aparecerán aquí, organizados por asignatura y tema.');
  if(!banks.length)return empty('search','Sin coincidencias','Prueba con otro nombre, asignatura o tema.',btn('clear','Quitar filtros'));
- const archived=banks.filter(b=>pastSlides.has(b.id));
  const recent=banks.filter(thisYear).sort((a,b)=>a.title.localeCompare(b.title,'es',{numeric:true}));
- const current=banks.filter(b=>!pastSlides.has(b.id)&&!thisYear(b));
+ const current=banks.filter(b=>!thisYear(b));
  const newFolder=recent.length?`<details class="slide-folder" ${query||filter.topic?'open':''}><summary>${ic('folder')}<strong>${thisYearFolder}</strong><span class="slide-count">${recent.length} tests</span></summary><section class="slide-section" aria-label="Presentaciones de INTU 2026/27">${bankGrid(recent)}</section></details>`:'';
- let folder='';
- if(archived.length){
-  const groups=[...new Set(archived.map(b=>b.topic))].sort();
-  const sections=groups.map(topic=>`<section class="slide-section"><h3>${esc(topic)}</h3>${bankGrid(archived.filter(b=>b.topic===topic))}</section>`).join('');
-  folder=`<details class="slide-folder" ${query||filter.topic?'open':''}><summary>${ic('folder')}<strong>${slidesFolder}</strong><span class="slide-count">${archived.length} tests</span></summary>${sections}</details>`;
- }
- return newFolder+folder+(current.length?bankGrid(current):'');
+ return newFolder+(current.length?bankGrid(current):'');
 }
-function reviewQueue(){return state.attempts.filter(a=>a.finished&&a.correct<a.total&&!state.attempts.some(r=>r.parent===a.id))}
-function historyRow(a){const b=state.banks.find(b=>b.id===a.bank);return `<article class="result"><div class="optionsbar"><div><div class="meta">${esc(b?.subject)} · ${esc(b?.topic)} · ${fmt(a.finished||a.created)}</div><h3>${a.parent?'Repaso · ':''}${esc(b?.title)}</h3><p class="muted">${a.finished?`${a.correct} de ${a.total} aciertos · Nota ${grade(a.correct,a.total)}/10`:`En curso · Pregunta ${a.pos+1} de ${a.total}`}</p></div>${view==='retry'?btn('retry','Practicar '+(a.total-a.correct)+' pendientes','retry','btn',`data-id="${a.id}" data-bank="${a.bank}"`):btn('open',a.finished?'Ver respuestas':'Continuar',a.finished?'book':'play','plain',`data-id="${a.id}"`)}</div></article>`}
+function reviewQueue(){return state.attempts.filter(a=>a.finished&&!pastSlides.has(a.bank)&&a.correct<a.total&&!state.attempts.some(r=>r.parent===a.id))}
+function historyRow(a){const b=state.titlesById.get(a.bank);return `<article class="result"><div class="optionsbar"><div><div class="meta">${esc(b?.subject)} · ${esc(b?.topic)} · ${fmt(a.finished||a.created)}</div><h3>${a.parent?'Repaso · ':''}${esc(b?.title)}</h3><p class="muted">${a.finished?`${a.correct} de ${a.total} aciertos · Nota ${grade(a.correct,a.total)}/10`:`En curso · Pregunta ${a.pos+1} de ${a.total}`}</p></div>${view==='retry'?btn('retry','Practicar '+(a.total-a.correct)+' pendientes','retry','btn',`data-id="${a.id}" data-bank="${a.bank}"`):btn('open',a.finished?'Ver respuestas':'Continuar',a.finished?'book':'play','plain',`data-id="${a.id}"`)}</div></article>`}
 const letter=n=>String.fromCharCode(65+n);
 function sessionView(){const a=active,total=a.questions.length,ans=a.answers[a.pos],q=a.questions[a.pos],answered=a.answers.filter((x,i)=>validChoice(x,a.questions[i])).length;
- if(a.finished){const missing=a.answers.filter(x=>x===null).length;return `<div class="title-line"><h1>Repaso del test</h1></div><section class="panel"><div class="meta">${esc(a.subject)} · ${esc(a.topic)}</div><h2>${esc(a.title)}</h2><div class="score">${grade(a.correct,total)} / 10</div><p>${a.correct} aciertos · ${total-a.correct-missing} fallos · ${missing} en blanco</p><div class="actions">${a.correct<total?btn('retry',`Practicar ${total-a.correct} pendientes`,'retry','btn',`data-id="${a.id}" data-bank="${a.bank}"`):''}${btn('nav','Volver al historial','clock','plain','data-id="history"')}</div></section><div class="section-line"><h2>Respuestas</h2>${a.correct<total?btn('filterReview',reviewFilter?'Mostrar todas':'Solo pendientes'):''}</div>${a.questions.map((q,i)=>reviewFilter&&matches(a.answers[i],q)?'':`<article class="result"><div class="meta">Pregunta ${i+1} · ${a.answers[i]===null?'En blanco':incomplete(q,a.answers[i])?'Orden incompleto':matches(a.answers[i],q)?'Acierto':'Fallo'}</div><h3 class="wrap">${esc(q.prompt)}</h3>${image(q)}<p class="wrap">Tu respuesta · ${a.answers[i]===null?'En blanco':answerText(q,a.answers[i])}</p>${solution(q)}</article>`).join('')}`;}
+ if(a.finished){const missing=a.answers.filter(x=>x===null).length;return `<div class="title-line"><h1>Repaso del test</h1></div><section class="panel"><div class="meta">${esc(a.subject)} · ${esc(a.topic)}</div><h2>${esc(a.title)}</h2><div class="score">${grade(a.correct,total)} / 10</div><p>${a.correct} aciertos · ${total-a.correct-missing} fallos · ${missing} en blanco</p><div class="actions">${a.correct<total&&!pastSlides.has(a.bank)?btn('retry',`Practicar ${total-a.correct} pendientes`,'retry','btn',`data-id="${a.id}" data-bank="${a.bank}"`):''}${btn('nav','Volver al historial','clock','plain','data-id="history"')}</div></section><div class="section-line"><h2>Respuestas</h2>${a.correct<total?btn('filterReview',reviewFilter?'Mostrar todas':'Solo pendientes'):''}</div>${a.questions.map((q,i)=>reviewFilter&&matches(a.answers[i],q)?'':`<article class="result"><div class="meta">Pregunta ${i+1} · ${a.answers[i]===null?'En blanco':incomplete(q,a.answers[i])?'Orden incompleto':matches(a.answers[i],q)?'Acierto':'Fallo'}</div><h3 class="wrap">${esc(q.prompt)}</h3>${image(q)}<p class="wrap">Tu respuesta · ${a.answers[i]===null?'En blanco':answerText(q,a.answers[i])}</p>${solution(q)}</article>`).join('')}`;}
  return `<div class="title-line"><h1>${esc(a.title)}</h1></div><div class="optionsbar"><p class="meta">${esc(a.subject)} · ${esc(a.topic)}</p><div class="mode" aria-label="Modo de test">${['practice','exam'].map(m=>btn('mode',m==='exam'?'Examen':'Práctica','',m===a.mode?'on':'',`data-id="${m}" aria-pressed="${m===a.mode}"`)).join('')}</div></div><div class="panel"><div class="optionsbar"><b>Pregunta ${a.pos+1} de ${total}</b><small class="muted">${answered}/${total} respondidas</small></div><div class="progress"><i style="width:${100*answered/total}%"></i></div><h2 class="wrap">${esc(q.prompt)}</h2>${image(q)}${answerOptions(a,q,ans)}${q.correct!==undefined?solution(q,matches(ans,q)?'Acierto':'Respuesta incorrecta'):a.mode==='exam'?'<p class="muted">Modo examen · Las soluciones se muestran al finalizar.</p>':''}<div class="optionsbar spaced">${btn('move','Anterior','','plain',`data-i="${a.pos-1}" ${a.pos===0?'disabled':''}`)}${a.pos===total-1?btn('finish','Finalizar test','check','btn'):btn('move','Siguiente','','btn',`data-i="${a.pos+1}"`)}</div></div><div class="qnav" aria-label="Ir a pregunta">${a.questions.map((_,i)=>btn('move',i+1,'','chip '+(validChoice(a.answers[i],a.questions[i])?'done ':incomplete(a.questions[i],a.answers[i])?'partial ':'')+(a.pos===i?'current':''),`data-i="${i}" aria-label="Pregunta ${i+1}${incomplete(a.questions[i],a.answers[i])?', orden incompleto':''}"`)).join('')}</div>`;
 }
 function answerText(q,v){return (Array.isArray(v)?v:[v]).map(i=>letter(i)+'. '+esc(q.options[i])).join(q.kind==='order'?' → ':' · ')}
