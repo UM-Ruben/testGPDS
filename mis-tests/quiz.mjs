@@ -36,11 +36,12 @@ function shuffleOptions(options,previous,requireChange){
  }
  return order;
 }
-export function createItems(pool,previous,retry=false){
+export function createItems(pool,previous,retry=false,previousPool=pool){
  const all=pool.map((_,i)=>i);
  if(!previous)return all;
  const before=previous.items;
- const indices=retry?before.filter((item,i)=>!matches(previous.answers[i],attemptQuestion(pool,item))).map(indexOfItem):all;
+ // Select mistakes using the saved version, then serve the revised questions.
+ const indices=retry?before.filter((item,i)=>!matches(previous.answers[i],attemptQuestion(previousPool,item))).map(indexOfItem):all;
  const prior=new Map(before.map(item=>[indexOfItem(item),item.order]));
  // Binary questions must not all flip predictably on every repeat.
  const items=shuffle(indices,retry?indices:before.map(indexOfItem)).map(index=>{

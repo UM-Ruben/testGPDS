@@ -1,4 +1,4 @@
-import {matches,validChoice,incomplete,scoreAttempt,scoringRule,blankCount} from './quiz.mjs?v=11';
+import {matches,validChoice,incomplete,scoreAttempt,scoringRule,blankCount} from './quiz.mjs?v=12';
 import {pastSlides} from './past-slides.mjs';
 (function client(){
 'use strict';
@@ -94,6 +94,7 @@ function answerText(q,v){return (Array.isArray(v)?v:[v]).map(i=>letter(i)+'. '+e
 function media(id){return window.studyCloud?window.studyCloud.media(id):'/api/images/'+id}
 function image(q){return (q.code?'<pre><code>'+esc(q.code)+'</code></pre>':'')+(q.image?'<img class="qimg" src="'+esc(media(q.image))+'" alt="Figura del enunciado">':'')}
 function solution(q,title='Solución'){
+ if(q.previousKey)title='Plantilla anterior';
  const key=q.originalOrder?.map((n,i)=>letter(n)+' → '+letter(i)).sort().join(' · ');
  return `<div class="feedback"><b>${title} · ${answerText(q,q.correct)}</b><p>${esc(q.explanation||'El archivo no incluye explicación para esta pregunta.')}</p>${(q.sources||[]).length?'<details><summary>Ver captura original</summary>'+(key?'<p>Letras de la captura → letras del test<br>'+key+'</p>':'')+q.sources.map(x=>'<img class="qimg" loading="lazy" src="'+esc(media(x))+'" alt="Corrección original del Wooclap">').join('')+'</details>':''}</div>`}
 function answerOptions(a,q,ans){
@@ -230,6 +231,6 @@ case 'deliver':dlg.close();await patch({finish:true});window.scrollTo(0,0);break
 case 'filterReview':reviewFilter=!reviewFilter;render();break;
 case 'reload':location.reload();break;
 }})});
-async function init(){try{if(document.documentElement.dataset.host==='pages'){const {connect}=await import('./cloud.mjs?v=11');window.studyCloud=await connect()}await refresh();render();if(window.studyCloud?.loginError)notify(window.studyCloud.loginError)}catch(err){shell.innerHTML=`<main class="main"><h1>Mis tests</h1><p class="spaced">No se ha podido conectar con la biblioteca. ${esc(err.message)}</p>${btn('reload','Volver a intentar','retry')}</main>`}}
+async function init(){try{if(document.documentElement.dataset.host==='pages'){const {connect}=await import('./cloud.mjs?v=12');window.studyCloud=await connect()}await refresh();render();if(window.studyCloud?.loginError)notify(window.studyCloud.loginError)}catch(err){shell.innerHTML=`<main class="main"><h1>Mis tests</h1><p class="spaced">No se ha podido conectar con la biblioteca. ${esc(err.message)}</p>${btn('reload','Volver a intentar','retry')}</main>`}}
 init();
 })();

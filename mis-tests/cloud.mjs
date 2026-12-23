@@ -1,7 +1,7 @@
 import {decode64,encode64,unseal,docId} from './vault.mjs';
 import {resolveAccess} from './password.mjs';
 import {firestore} from './cloud-store.mjs?v=3';
-import {validChoice,canAnswer,visibleQuestion,gradeAttempt,createItems,attemptQuestion,blankCount} from './quiz.mjs?v=11';
+import {validChoice,canAnswer,visibleQuestion,gradeAttempt,createItems,attemptQuestion,blankCount} from './quiz.mjs?v=12';
 const utf8=new TextDecoder();
 function error(status,message){throw Object.assign(new Error(message),{status})}
 const info=b=>({id:b.id,title:b.title,subject:b.subject,topic:b.topic,total:b.questions.length});
@@ -9,6 +9,10 @@ const summarize=a=>({id:a.id,bank:a.bank,parent:a.parent,mode:a.mode,pos:a.pos,f
 const digest=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
 export function makeCloud({config,store=firestore(config),loadCatalog}){
  let owner=null,personal,shared,banks=new Map(),assets=new Map(),summaries=[],imports=[];
+ // Persisted attempts retain the exact question set they were graded against.
+ // Resolve its successor only for navigation, new attempts and retries.
+ const currentId=id=>banks.get(id)?.supersededBy??id;
+ const forDisplay=s=>({...s,bank:currentId(s.bank)});
  function clear(){owner=null;personal=null;shared=null;banks.clear();for(const url of assets.values())URL.revokeObjectURL(url);assets.clear();summaries=[];imports=[]}
  async function unlock(name,secret){
   if(!['ruben','aaron'].includes(name))error(401,'Perfil desconocido.');
@@ -17,7 +21,10 @@ export function makeCloud({config,store=firestore(config),loadCatalog}){
   if(!pair)error(401,'El acceso no corresponde al perfil.');
   try{catalogKey=await unseal(raw,decode64(pair),name)}catch{error(401,'El código no pertenece a este perfil. Abre tu enlace personal.')}
   const pack=await loadCatalog(catalogKey);clear();owner=name;personal=raw;shared=catalogKey;
-  for(const bank of pack.banks)banks.set(bank.id,bank);
+  for(const bank of pack.banks){
+   banks.set(bank.id,bank);
+   for(const prior of bank.previousVersions||[])banks.set(prior.id,{...prior,supersededBy:bank.id});
+  }
   for(const [id,img] of Object.entries(pack.images))assets.set(id,URL.createObjectURL(new Blob([decode64(img.data)],{type:img.mime})));
  }
  async function completeHistory(history){
@@ -60,12 +67,12 @@ export function makeCloud({config,store=firestore(config),loadCatalog}){
    history=await store.read(personal,'history');
   }
   summaries=await completeHistory(history);imports=catalog.data||[];
-  return {owner,banks:[...banks.values()].filter(b=>!b.imported).map(info).concat(imports),attempts:summaries,registered:['ruben','aaron']};
+  return {owner,banks:[...banks.values()].filter(b=>!b.imported&&!b.supersededBy).map(info).concat(imports),attempts:summaries.map(forDisplay),registered:['ruben','aaron']};
  }
  async function bank(id){if(!banks.has(id)){const result=await store.read(shared,'bank/'+id);if(!result.data)error(404,'Test desconocido.');banks.set(id,{...result.data,id,imported:true})}return banks.get(id)}
  async function loadAsset(id){if(!id||assets.has(id))return;const meta=(await store.read(shared,'image/'+id)).data;if(!meta)error(404,'Imagen no encontrada.');const segments=await Promise.all(Array.from({length:meta.parts},(_,i)=>store.read(shared,'image/'+id+'/'+i)));assets.set(id,URL.createObjectURL(new Blob(segments.map(s=>decode64(s.data)),{type:meta.mime})))}
  async function present(a){const b=await bank(a.bank);const questions=a.items.map(item=>attemptQuestion(b.questions,item)).map((q,i)=>visibleQuestion(q,a.finished||(a.mode==='practice'&&validChoice(a.answers[i],q))));await Promise.all([...new Set(questions.flatMap(q=>[q.image,...(q.sources||[])].filter(Boolean)))].map(loadAsset));
- return {...summarize(a),rev:a.rev,title:b.title,subject:b.subject,topic:b.topic,answers:a.answers,questions}}
+ return {...forDisplay(summarize(a)),rev:a.rev,title:b.title+(b.supersededBy?' · Versión anterior':''),subject:b.subject,topic:b.topic,answers:a.answers,questions}}
  async function appendRecord(key,index,label,id,data,summary){
   for(let n=0;n<4;n++){
    const [list,existing]=await Promise.all([store.read(key,index),store.read(key,label)]);
@@ -91,11 +98,12 @@ export function makeCloud({config,store=firestore(config),loadCatalog}){
   if(path==='/state')return state();if(path==='/logout'){clear();return {}}
   if(!owner)error(401,'Abre el enlace privado de tu perfil.');
   if(path==='/attempts'&&method==='POST'){
-   const b=await bank(body.bank);
-   const last=body.parent||(await store.read(personal,'history')).data?.find(s=>s.bank===b.id&&!s.parent)?.id;
+   const b=await bank(currentId(body.bank));
+   const last=body.parent||(await store.read(personal,'history')).data?.find(s=>currentId(s.bank)===b.id&&!s.parent)?.id;
    const previous=last?(await store.read(personal,'attempt/'+last)).data:null;
-   if(body.parent&&(!previous?.finished||previous.bank!==b.id))error(400,'Repaso no disponible.');
-   const items=createItems(b.questions,previous,!!body.parent);
+   if(body.parent&&(!previous?.finished||currentId(previous.bank)!==b.id))error(400,'Repaso no disponible.');
+   const oldPool=body.parent?(await bank(previous.bank)).questions:b.questions;
+   const items=createItems(b.questions,previous,!!body.parent,oldPool);
    if(!items.length)error(400,'Ya acertaste todas.');
    const a={id:body.id,bank:b.id,parent:body.parent||null,items,answers:items.map(()=>null),rev:0,pos:0,correct:null,finished:null,created:new Date().toISOString(),mode:body.mode==='exam'?'exam':'practice'};
    await appendRecord(personal,'history','attempt/'+a.id,a.id,a,summarize(a));return {id:a.id};
