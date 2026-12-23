@@ -5,7 +5,7 @@ export function validChoice(value,q,partial=false) {
 }
 export function canAnswer(q,old,value,mode){
  if(mode==='practice')return !validChoice(old,q)&&validChoice(value,q);
- if(value===null)return q.kind==='order'||q.kind==='multiple';
+ if(value===null)return mode==='exam';
  return validChoice(value,q,true);
 }
 export function incomplete(q,value){
@@ -91,4 +91,28 @@ export function visibleQuestion(q,reveal){
 }
 export function gradeAttempt(questions,answers){
  return questions.filter((q,i)=>matches(answers[i],q)).length;
+}
+
+export function blankCount(answers){
+ return answers.filter(v=>v===null).length;
+}
+
+// Work in integer units (thirds for INTU) until the final division.
+export function scoringRule(subject){
+ switch(subject?.trim().toUpperCase()){
+  case 'ASO':return {units:1,deduction:1,label:'Cada fallo resta un acierto.'};
+  case 'INTU':return {units:3,deduction:1,label:'Cada fallo resta ⅓ de un acierto.'};
+  default:return {units:1,deduction:0,label:'Los fallos no restan.'};
+ }
+}
+
+export function scoreAttempt(subject,{correct,total,answers,blank}){
+ const {units,deduction}=scoringRule(subject);
+ const missing=answers?blankCount(answers):blank;
+ if(!total||correct==null)return null;
+ // A missing legacy record must never turn skipped questions into errors.
+ if(missing==null&&deduction&&correct!==total)return null;
+ const wrong=total-correct-(missing??0);
+ const points=correct*units-wrong*deduction;
+ return {wrong,net:points/units,grade:Math.max(0,points)*10/(total*units)};
 }

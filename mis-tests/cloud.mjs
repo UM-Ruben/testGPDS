@@ -1,11 +1,11 @@
 import {decode64,encode64,unseal,docId} from './vault.mjs';
 import {resolveAccess} from './password.mjs';
 import {firestore} from './cloud-store.mjs?v=3';
-import {validChoice,canAnswer,visibleQuestion,gradeAttempt,createItems,attemptQuestion} from './quiz.mjs?v=9';
+import {validChoice,canAnswer,visibleQuestion,gradeAttempt,createItems,attemptQuestion,blankCount} from './quiz.mjs?v=11';
 const utf8=new TextDecoder();
 function error(status,message){throw Object.assign(new Error(message),{status})}
 const info=b=>({id:b.id,title:b.title,subject:b.subject,topic:b.topic,total:b.questions.length});
-const summarize=a=>({id:a.id,bank:a.bank,parent:a.parent,mode:a.mode,pos:a.pos,finished:a.finished,correct:a.correct,created:a.created,total:a.items.length});
+const summarize=a=>({id:a.id,bank:a.bank,parent:a.parent,mode:a.mode,pos:a.pos,finished:a.finished,correct:a.correct,created:a.created,total:a.items.length,blank:blankCount(a.answers)});
 const digest=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
 export function makeCloud({config,store=firestore(config),loadCatalog}){
  let owner=null,personal,shared,banks=new Map(),assets=new Map(),summaries=[],imports=[];
@@ -20,6 +20,38 @@ export function makeCloud({config,store=firestore(config),loadCatalog}){
   for(const bank of pack.banks)banks.set(bank.id,bank);
   for(const [id,img] of Object.entries(pack.images))assets.set(id,URL.createObjectURL(new Blob([decode64(img.data)],{type:img.mime})));
  }
+ async function completeHistory(history){
+  const rows=history.data||[];
+  const pending=rows.filter(s=>s.finished&&s.blank==null);
+  if(!pending.length)return rows;
+  const profile=personal;
+  let changed=false;
+  async function fill(){
+   while(pending.length){
+    const s=pending.pop();
+    if(s.correct===s.total)s.blank=0;
+    else{
+     let data;
+     try{data=(await store.read(profile,'attempt/'+s.id)).data}
+     catch{continue} // Keep the rest of the catalog usable if one record is unavailable.
+     if(!data?.finished||data.bank!==s.bank||data.answers?.length!==s.total)continue;
+     s.blank=blankCount(data.answers);
+    }
+    changed=true;
+   }
+  }
+  await Promise.all(Array.from({length:Math.min(6,pending.length)},fill));
+  if(changed){
+   try{await store.commit([{key:profile,label:'history',data:rows,version:history.version}])}
+   catch(e){
+    if(e.status!==409)return rows; // The counts are still usable until the next sync.
+    // Keep concurrent updates made on another device.
+    const counts=new Map(rows.map(s=>[s.id,s.blank]));
+    return (await store.read(profile,'history')).data.map(s=>({...s,blank:s.blank??counts.get(s.id)}));
+   }
+  }
+  return rows;
+ }
  async function state(){
   if(!owner)return {owner:null,banks:[],attempts:[],registered:[]};
   let [history,catalog]=await Promise.all([store.read(personal,'history'),store.read(shared,'imports')]);
@@ -27,7 +59,7 @@ export function makeCloud({config,store=firestore(config),loadCatalog}){
    try{await store.commit([{key:personal,label:'history',data:[],version:null}])}catch(e){if(e.status!==409)throw e}
    history=await store.read(personal,'history');
   }
-  summaries=history.data||[];imports=catalog.data||[];
+  summaries=await completeHistory(history);imports=catalog.data||[];
   return {owner,banks:[...banks.values()].filter(b=>!b.imported).map(info).concat(imports),attempts:summaries,registered:['ruben','aaron']};
  }
  async function bank(id){if(!banks.has(id)){const result=await store.read(shared,'bank/'+id);if(!result.data)error(404,'Test desconocido.');banks.set(id,{...result.data,id,imported:true})}return banks.get(id)}
