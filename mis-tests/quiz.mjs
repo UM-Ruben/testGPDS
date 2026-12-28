@@ -36,15 +36,42 @@ function shuffleOptions(options,previous,requireChange){
  }
  return order;
 }
+export function composeExam(banks,parts){
+ const byId=new Map(banks.map(b=>[b.id,b]));
+ return parts.flatMap(({id,section,block,exclude=[]})=>{
+  const bank=byId.get(id);
+  if(!bank?.questions)throw Error('Falta el test de '+section);
+  return bank.questions.flatMap((q,i)=>exclude.includes(i+1)?[]:[
+   {...q,section,...(block?{examBlock:block}:{})}
+  ]);
+ });
+}
+function drawIntuExam(pool,before){
+ const seen=new Set(before.map(indexOfItem)),topics=new Map(),slides=[];
+ pool.forEach((q,i)=>{
+  if(q.examBlock==='Práctica 3'){slides.push(i);return}
+  if(!topics.has(q.section))topics.set(q.section,[]);
+  topics.get(q.section).push(i);
+ });
+ function sample(group,n){
+  if(group.length<n)throw Error('No hay suficientes preguntas para el simulacro.');
+  const fresh=group.filter(i=>!seen.has(i)),recent=group.filter(i=>seen.has(i));
+  return [...shuffle(fresh),...shuffle(recent)].slice(0,n);
+ }
+ if(topics.size!==8)throw Error('Faltan temas del simulacro.');
+ return [...shuffle([...topics.values()].flatMap(group=>sample(group,5))),...sample(slides,10)];
+}
 export function createItems(pool,previous,retry=false,previousPool=pool){
  const all=pool.map((_,i)=>i);
- if(!previous)return all;
- const before=previous.items;
+ const mock=!retry&&pool[0]?.examBlock==='Teoría';
+ if(!previous&&!mock)return all;
+ const before=previous?.items||[];
  // Select mistakes using the saved version, then serve the revised questions.
  const indices=retry?before.filter((item,i)=>!matches(previous.answers[i],attemptQuestion(previousPool,item))).map(indexOfItem):all;
  const prior=new Map(before.map(item=>[indexOfItem(item),item.order]));
  // Binary questions must not all flip predictably on every repeat.
- const items=shuffle(indices,retry?indices:before.map(indexOfItem)).map(index=>{
+ const sequence=mock?drawIntuExam(pool,before):shuffle(indices,retry?indices:before.map(indexOfItem));
+ const items=sequence.map(index=>{
   const options=pool[index].options;
   return {index,order:shuffleOptions(options,prior.get(index),options.length>2||indices.length===1)};
  });

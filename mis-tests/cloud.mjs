@@ -1,10 +1,10 @@
 import {decode64,encode64,unseal,docId} from './vault.mjs';
 import {resolveAccess} from './password.mjs';
 import {firestore} from './cloud-store.mjs?v=3';
-import {validChoice,canAnswer,visibleQuestion,gradeAttempt,createItems,attemptQuestion,blankCount} from './quiz.mjs?v=12';
+import {validChoice,canAnswer,visibleQuestion,gradeAttempt,createItems,attemptQuestion,blankCount,composeExam} from './quiz.mjs?v=13';
 const utf8=new TextDecoder();
 function error(status,message){throw Object.assign(new Error(message),{status})}
-const info=b=>({id:b.id,title:b.title,subject:b.subject,topic:b.topic,total:b.questions.length});
+const info=b=>({id:b.id,title:b.title,subject:b.subject,topic:b.topic,total:b.parts?b.total:b.questions.length});
 const summarize=a=>({id:a.id,bank:a.bank,parent:a.parent,mode:a.mode,pos:a.pos,finished:a.finished,correct:a.correct,created:a.created,total:a.items.length,blank:blankCount(a.answers)});
 const digest=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
 export function makeCloud({config,store=firestore(config),loadCatalog}){
@@ -25,6 +25,8 @@ export function makeCloud({config,store=firestore(config),loadCatalog}){
    banks.set(bank.id,bank);
    for(const prior of bank.previousVersions||[])banks.set(prior.id,{...prior,supersededBy:bank.id});
   }
+  const all=[...banks.values()];
+  for(const bank of all)if(bank.parts)bank.questions=composeExam(all,bank.parts);
   for(const [id,img] of Object.entries(pack.images))assets.set(id,URL.createObjectURL(new Blob([decode64(img.data)],{type:img.mime})));
  }
  async function completeHistory(history){
@@ -137,8 +139,8 @@ export async function connect(){
   return new Response(new Blob([gzip]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
  }
  const cloud=makeCloud({config,store,loadCatalog:async key=>{
-  const {catalog,supplement}=document.documentElement.dataset;
-  const packs=await Promise.all([catalog||config.bundle,supplement].filter(Boolean).map(file=>loadPack(file,key)));
+  const {catalog,supplement,exams}=document.documentElement.dataset;
+  const packs=await Promise.all([catalog||config.bundle,supplement,exams].filter(Boolean).map(file=>loadPack(file,key)));
   return {banks:packs.flatMap(pack=>pack.banks),images:Object.assign({},...packs.map(pack=>pack.images))};
  }});
  const prefix='mis-tests:invite:'+config.projectId+':'+location.pathname;

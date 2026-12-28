@@ -19,3 +19,16 @@ dialog .password-control input{width:100%;padding-right:3.25rem;min-height:44px}
 .slide-section>h3{margin:8px 0 12px}
 .qnav .partial{background:#fff0c9;color:#754716;border-style:dashed}
 #autosave{font-size:.875rem;margin:10px 0}
+.exam-shelf{margin-bottom:16px}
+.exam-shelf .bank{border-top:3px solid #357458}
+.exam-shelf .bank:nth-child(2){border-top-color:#bd8535}
+.exam-shelf .bank p{margin-bottom:10px}
+.exam-info{font-size:.95rem;line-height:1.55;color:#385846;margin:8px 0 16px}
+.exam-breakdown{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:10px;margin:12px 0}
+.exam-breakdown>div{background:#f1f5ee;padding:14px;border-radius:12px}
+.exam-breakdown strong,.exam-breakdown span{display:block}
+.exam-breakdown span{font-size:.9rem;margin-top:6px;color:#42574a}
+.question-jump{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0}
+.question-jump select{max-width:100%;width:auto}
+.question-jump .plain{min-height:44px}
+.question-source{font-weight:620;font-size:.95rem;color:#355741;overflow-wrap:anywhere;margin:14px 0 4px}
