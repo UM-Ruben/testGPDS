@@ -1,7 +1,7 @@
 import {decode64,encode64,unseal,docId} from './vault.mjs';
 import {resolveAccess} from './password.mjs';
 import {firestore} from './cloud-store.mjs?v=3';
-import {validChoice,canAnswer,visibleQuestion,gradeAttempt,createItems,attemptQuestion,blankCount,composeExam} from './quiz.mjs?v=13';
+import {validChoice,canAnswer,visibleQuestion,gradeAttempt,createItems,attemptQuestion,blankCount,composeExam} from './quiz.mjs?v=14';
 const utf8=new TextDecoder();
 function error(status,message){throw Object.assign(new Error(message),{status})}
 const info=b=>({id:b.id,title:b.title,subject:b.subject,topic:b.topic,total:b.parts?b.total:b.questions.length});
@@ -139,8 +139,8 @@ export async function connect(){
   return new Response(new Blob([gzip]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
  }
  const cloud=makeCloud({config,store,loadCatalog:async key=>{
-  const {catalog,supplement,exams}=document.documentElement.dataset;
-  const packs=await Promise.all([catalog||config.bundle,supplement,exams].filter(Boolean).map(file=>loadPack(file,key)));
+  const {catalog,supplement,exams,aso}=document.documentElement.dataset;
+  const packs=await Promise.all([catalog||config.bundle,supplement,exams,aso].filter(Boolean).map(file=>loadPack(file,key)));
   return {banks:packs.flatMap(pack=>pack.banks),images:Object.assign({},...packs.map(pack=>pack.images))};
  }});
  const prefix='mis-tests:invite:'+config.projectId+':'+location.pathname;

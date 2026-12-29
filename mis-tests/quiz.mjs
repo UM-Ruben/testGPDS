@@ -125,6 +125,31 @@ export function blankCount(answers){
  return answers.filter(v=>v===null).length;
 }
 
+// Keep the ASO grade used by both profiles. Also show the two original,
+// independently assessed authorship tests when a full session has finished.
+export function authorshipRule(b){
+ if(b?.subject!=='ASO'||b.topic!=='Prácticas · Pruebas de autoría')return null;
+ if(b.title.endsWith('2024'))return {pass:7,cost:0,blankCost:0,required:false,label:'En 2024 se pedían 7 aciertos por bloque. Los fallos no restaban.'};
+ if(b.title.includes('Febrero'))return {pass:5,cost:0.5,blankCost:0,required:true,label:'En esta convocatoria se exigía contestar todo. Cada fallo restaba medio acierto y el mínimo era 5 por bloque.'};
+ return {pass:5,cost:0.5,blankCost:0.5,required:true,label:'En esta convocatoria había que responder a todo. Los fallos y los blancos restaban medio acierto. El mínimo era 5 por bloque.'};
+}
+export function authorshipBlocks(a){
+ const rule=authorshipRule(a);
+ if(!rule||a.parent||a.questions.length!==20)return [];
+ return ['Syscalls','xv6'].map(name=>{
+  let correct=0,wrong=0,blank=0;
+  a.questions.forEach((q,i)=>{
+   if(!q.section?.startsWith(name))return;
+   if(a.answers[i]===null)blank++;
+   else if(matches(a.answers[i],q))correct++;
+   else wrong++;
+  });
+  const points=correct-rule.cost*wrong-rule.blankCost*blank;
+  const status=rule.required&&blank?'Incompleto':points>=rule.pass?'Superado':'No superado';
+  return {name,correct,wrong,blank,points,status};
+ });
+}
+
 // Work in integer units (thirds for INTU) until the final division.
 export function scoringRule(subject){
  switch(subject?.trim().toUpperCase()){

@@ -32,3 +32,7 @@ dialog .password-control input{width:100%;padding-right:3.25rem;min-height:44px}
 .question-jump select{max-width:100%;width:auto}
 .question-jump .plain{min-height:44px}
 .question-source{font-weight:620;font-size:.95rem;color:#355741;overflow-wrap:anywhere;margin:14px 0 4px}
+.answer-code{display:block;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere;font: .9rem/1.5 ui-monospace,Consolas,monospace;text-align:left}
+.authorship-note{border-left:3px solid #b98437;padding-left:12px;margin:14px 0 8px;line-height:1.55}
+.authorship-note p{margin:4px 0}
+.exam-breakdown .block-grade{font-weight:650;font-size:1rem;color:#193f35}
