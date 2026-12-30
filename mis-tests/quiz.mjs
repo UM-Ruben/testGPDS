@@ -46,6 +46,27 @@ export function composeExam(banks,parts){
   ]);
  });
 }
+function sample(group,n,seen){
+ if(group.length<n)throw Error('No hay suficientes preguntas para el simulacro.');
+ const fresh=group.filter(i=>!seen.has(i)),recent=group.filter(i=>seen.has(i));
+ return [...shuffle(fresh),...shuffle(recent)].slice(0,n);
+}
+function drawAsoPractice(pool,before){
+ const seen=new Set(before.map(indexOfItem));
+ // Include every week's material and rotate the extra slots within each block.
+ return ['Syscalls','xv6'].flatMap(block=>{
+  const sections=new Map();
+  pool.forEach((q,i)=>{
+   if(q.examBlock!==block)return;
+   if(!sections.has(q.section))sections.set(q.section,[]);
+   sections.get(q.section).push(i);
+  });
+  const groups=shuffle([...sections.values()]);
+  if(!groups.length)throw Error('Falta el bloque de '+block+'.');
+  const n=Math.floor(10/groups.length),extra=10%groups.length;
+  return shuffle(groups.flatMap((group,i)=>sample(group,n+(i<extra?1:0),seen)));
+ });
+}
 function drawIntuExam(pool,before){
  const seen=new Set(before.map(indexOfItem)),topics=new Map(),slides=[];
  pool.forEach((q,i)=>{
@@ -53,24 +74,20 @@ function drawIntuExam(pool,before){
   if(!topics.has(q.section))topics.set(q.section,[]);
   topics.get(q.section).push(i);
  });
- function sample(group,n){
-  if(group.length<n)throw Error('No hay suficientes preguntas para el simulacro.');
-  const fresh=group.filter(i=>!seen.has(i)),recent=group.filter(i=>seen.has(i));
-  return [...shuffle(fresh),...shuffle(recent)].slice(0,n);
- }
  if(topics.size!==8)throw Error('Faltan temas del simulacro.');
- return [...shuffle([...topics.values()].flatMap(group=>sample(group,5))),...sample(slides,10)];
+ return [...shuffle([...topics.values()].flatMap(group=>sample(group,5,seen))),...sample(slides,10,seen)];
 }
 export function createItems(pool,previous,retry=false,previousPool=pool){
  const all=pool.map((_,i)=>i);
- const mock=!retry&&pool[0]?.examBlock==='Teoría';
- if(!previous&&!mock)return all;
+ const block=retry?null:pool[0]?.examBlock;
+ const draw=block==='Teoría'?drawIntuExam:['Syscalls','xv6'].includes(block)?drawAsoPractice:null;
+ if(!previous&&!draw)return all;
  const before=previous?.items||[];
  // Select mistakes using the saved version, then serve the revised questions.
  const indices=retry?before.filter((item,i)=>!matches(previous.answers[i],attemptQuestion(previousPool,item))).map(indexOfItem):all;
  const prior=new Map(before.map(item=>[indexOfItem(item),item.order]));
  // Binary questions must not all flip predictably on every repeat.
- const sequence=mock?drawIntuExam(pool,before):shuffle(indices,retry?indices:before.map(indexOfItem));
+ const sequence=draw?draw(pool,before):shuffle(indices,retry?indices:before.map(indexOfItem));
  const items=sequence.map(index=>{
   const options=pool[index].options;
   return {index,order:shuffleOptions(options,prior.get(index),options.length>2||indices.length===1)};

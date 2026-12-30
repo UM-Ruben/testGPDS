@@ -1,7 +1,7 @@
 import {decode64,encode64,unseal,docId} from './vault.mjs';
 import {resolveAccess} from './password.mjs';
 import {firestore} from './cloud-store.mjs?v=3';
-import {validChoice,canAnswer,visibleQuestion,gradeAttempt,createItems,attemptQuestion,blankCount,composeExam} from './quiz.mjs?v=14';
+import {validChoice,canAnswer,visibleQuestion,gradeAttempt,createItems,attemptQuestion,blankCount,composeExam} from './quiz.mjs?v=15';
 const utf8=new TextDecoder();
 function error(status,message){throw Object.assign(new Error(message),{status})}
 const info=b=>({id:b.id,title:b.title,subject:b.subject,topic:b.topic,total:b.parts?b.total:b.questions.length});

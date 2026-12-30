@@ -1,4 +1,4 @@
-import {matches,validChoice,incomplete,scoreAttempt,scoringRule,blankCount,authorshipRule,authorshipBlocks} from './quiz.mjs?v=14';
+import {matches,validChoice,incomplete,scoreAttempt,scoringRule,blankCount,authorshipRule,authorshipBlocks} from './quiz.mjs?v=15';
 import {pastSlides} from './past-slides.mjs';
 (function client(){
 'use strict';
@@ -35,8 +35,9 @@ function authorshipBreakdown(a){
 }
 function examBreakdown(a,score){
  if(authorshipRule(a))return authorshipBreakdown(a);
- if(a.parent||a.total!==50||!a.questions[0]?.examBlock)return '';
- const blocks=['Teoría','Práctica 3'].map(name=>{
+ const practice=isClass(a)&&a.total===20;
+ if(a.parent||(!practice&&a.total!==50)||!a.questions[0]?.examBlock)return '';
+ const blocks=(practice?['Syscalls','xv6']:['Teoría','Práctica 3']).map(name=>{
   let hits=0,wrong=0,blank=0;
   a.questions.forEach((q,i)=>{
    if(q.examBlock!==name)return;
@@ -44,10 +45,13 @@ function examBreakdown(a,score){
    else if(matches(a.answers[i],q))hits++;
    else wrong++;
   });
-  const points=(3*hits-wrong)*10/(3*a.total);
-  return '<div><strong>'+name+' · '+formatPoints(points)+' / '+(hits+wrong+blank)*10/a.total+'</strong><span>'+hits+' aciertos · '+wrong+' fallos · '+blank+' en blanco</span></div>';
+  const points=practice?hits-wrong:(3*hits-wrong)*10/(3*a.total);
+  const label=practice?points+' netos de 10':formatPoints(points)+' / '+(hits+wrong+blank)*10/a.total;
+  return '<div><strong>'+name+' · '+label+'</strong><span>'+hits+' aciertos · '+wrong+' fallos · '+blank+' en blanco</span></div>';
  });
- return '<div class="exam-breakdown">'+blocks.join('')+'</div><p class="exam-info">'+(score.grade>=4?'Has alcanzado el objetivo de 4 sobre 10.':'Para llegar al 4 necesitas 20 aciertos netos. Te faltan '+formatPoints(20-score.net)+'.')+'</p>';
+ const breakdown='<div class="exam-breakdown">'+blocks.join('')+'</div>';
+ if(practice)return breakdown;
+ return breakdown+'<p class="exam-info">'+(score.grade>=4?'Has alcanzado el objetivo de 4 sobre 10.':'Para llegar al 4 necesitas 20 aciertos netos. Te faltan '+formatPoints(20-score.net)+'.')+'</p>';
 }
 function resultDetails(a,score){
  if(!scoringRule(a.subject).deduction)return '';
@@ -67,8 +71,17 @@ async function refresh(){
 }
 function notify(t){$('#toast').textContent=t;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').textContent='',4500)}
 function nav(id,k){return btn('nav',labels[id],k,'nav '+(view===id?'active':''),`data-id="${id}" ${view===id?'aria-current="page"':''}`)}
+let showClassOnce=new URLSearchParams(window.location?.search).get('grupo')==='aso-clase';
 function render(){document.title=labels[view]+' · Mis tests';document.body.classList.remove('side-open');
 shell.innerHTML=`<div class="shell"><aside><div class="brand"><img src="./icon.svg" alt=""><span>Mis<span> tests</span></span></div><div class="navcap">Espacio de estudio</div><nav aria-label="Principal">${nav('home','grid')}${nav('history','clock')}${nav('retry','retry')}</nav><div class="sidebar-foot"><button class="profile" data-action="profile"><span class="avatar">${state.owner?person(state.owner)[0]:ic('user')}</span><span><b>${person(state.owner)}</b><small>${state.owner?'Mi cuenta':'Rubén y Aarón'}</small></span>${ic('switch')}</button></div></aside><button class="overlay" aria-label="Cerrar menú" data-action="menu"></button><div class="body"><header class="topbar">${btn('menu','','menu','iconbtn menu','aria-label="Abrir menú"')}<span>Mi espacio</span><span class="sep">/</span><b>${labels[view]}</b></header><main id="main" class="main" tabindex="-1">${content()}</main></div></div>`;
+ if(showClassOnce&&view==='home'){
+  const folder=$('.class-folder');
+  if(folder){
+   folder.open=true;
+   folder.scrollIntoView({block:'start'});
+   showClassOnce=false;
+  }
+ }
 }
 function art(){return `<div class="art" aria-hidden="true"><div class="orbit"></div><div class="paperpile"><div class="sheet back"></div><div class="sheet mid"></div><div class="sheet front"><div class="sheethead"></div><div class="sheetline"></div>${['','checked',''].map(x=>`<div class="rowart"><i class="${x}">${x?'✓':''}</i><b></b></div>`).join('')}</div><div class="pencil"></div></div></div>`}
 function metric(n,t,icon,color){return `<div class="metric"><span class="tile ${color}">${ic(icon)}</span><div><strong>${n}</strong><small>${t}</small></div></div>`}
@@ -89,8 +102,20 @@ const thisYearFolder='Diapositivas 2026/27';
 const thisYear=b=>b.subject==='INTU'&&b.topic===thisYearFolder;
 const isTheory=b=>b?.subject==='INTU'&&b.topic==='Teoría 2026/27';
 const isExam=b=>b?.subject==='INTU'&&b.topic==='Exámenes INTU 2026/27';
-const asoFolders=['Prácticas · Pruebas de autoría','Teoría · Exámenes de Isa','Teoría · Isa por temas'];
+const asoFolders=['Prácticas · Pruebas de autoría','Teoría · Exámenes de Isa','Teoría · Isa por temas','Prácticas de clase 2026/27'];
 const asoGroup=b=>b?.subject==='ASO'?asoFolders.indexOf(b.topic):-1;
+const classNotes={
+ 'xv6 1':'V2P, arranque, kvmalloc, IDT y primer proceso.',
+ 'xv6 2':'T_SYSCALL, interrupción 64, date, dup2 y exit/wait.',
+ 'xv6 3':'mappages, PTE_ADDR, switchuvm, CR3, sbrk y fallos de página.',
+ 'xv6 4':'Colas de prioridad, setprio, tprio y elección del siguiente PID.',
+ 'Syscalls 2':'fork, exec, redirecciones, waitpid y openpdf+.',
+ 'Syscalls 3':'read, write, escrituras parciales, mmap y munmap.',
+ 'Syscalls 4':'pipe, dup2, SIGPIPE, SIGINT y SIGCHLD.'
+};
+const isClass=b=>asoGroup(b)===3;
+const classNote=b=>b.title.startsWith('Simulacro')?'10 de syscalls y 10 de xv6 al azar, con preguntas de los siete tests.':classNotes[b.title.split(' · ')[0]]||'Repaso de prácticas de ASO.';
+const classBadge=b=>isClass(b)?'<span class="tag class-mark">Clase · 26/27</span>':'';
 function examHint(b,full=false){
  const group=asoGroup(b);
  if(group===0){
@@ -100,13 +125,17 @@ function examHint(b,full=false){
  }
  if(group===1)return '<p class="exam-info">Temas 1, 3, 4 y 5 · Dos opciones por pregunta.</p>';
  if(group===2)return '<p class="exam-info">Repaso con las preguntas de los cinco exámenes de Isa.</p>';
+ if(isClass(b)){
+  const detail=full?' Entrenamiento basado en los materiales de clase. Cada solución indica dónde consultarla.':'';
+  return '<p class="exam-info">'+classNote(b)+detail+'</p>';
+ }
  if(!isExam(b))return '';
  let note=b.total===50?'5 preguntas de cada tema y 10 de presentaciones al azar.':'36 presentaciones en un solo test. Puedes continuar desde el historial.';
  if(full)note+=b.total===50?' Para llegar al 4 necesitas 20 aciertos netos. El reparto por tema es orientativo. Se excluyen i18n y las preguntas 17.08, 20.04 y 23.09.':' Incluye todas las preguntas, también las de idiomas y las pendientes de aclaración. En el primer intento se respeta el orden de las presentaciones.';
  return '<p class="exam-info">'+note+'</p>';
 }
 function bankGrid(banks) {
- return '<div class="banks">'+banks.map(b=>`<article class="bank"><span class="tag">${esc(b.subject)}</span><h3>${esc(b.title)}</h3><p class="meta">${esc(b.topic)} · ${b.total} preguntas</p>${examHint(b)}<div class="actions">${btn('start','Hacer test','play','btn',`data-id="${b.id}"`)}</div></article>`).join('')+'</div>';
+ return '<div class="banks">'+banks.map(b=>`<article class="bank"><div class="bank-tags"><span class="tag">${esc(b.subject)}</span>${classBadge(b)}</div><h3>${esc(b.title)}</h3><p class="meta">${esc(b.topic)} · ${b.total} preguntas</p>${examHint(b)}<div class="actions">${btn('start','Hacer test','play','btn',`data-id="${b.id}"`)}</div></article>`).join('')+'</div>';
 }
 function catalogList() {
  const normalize=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('es');
@@ -116,6 +145,7 @@ function catalogList() {
   const fields=[b.title,b.subject,b.topic,b.total+' preguntas'];
   if(asoGroup(b)===0)fields.push('practicas autoria syscalls llamadas al sistema xv6',b.title.replace(' de ',' '));
   if(asoGroup(b)===1)fields.push('isa teoria temas 1 3 4 5');
+  if(isClass(b))fields.push(classNote(b),'entrenamiento clase 26/27',b.title.replace(' · ',' '));
   if(isExam(b))fields.push(b.total===50?'40+10 simulacro 40 10 presentaciones':'practica 3 todas las diapositivas');
   if(isTheory(b))fields.push('teoria');
   if(thisYear(b))fields.push(b.title.replace('INTU ','INTU'),'presentaciones de este año 2026 2027');
@@ -130,10 +160,12 @@ function catalogList() {
  const month=title=>title.includes('Febrero')?2:title.includes('Mayo')?5:6;
  grouped[0].sort((a,b)=>a.title.slice(-4).localeCompare(b.title.slice(-4))||month(a.title)-month(b.title));
  grouped[1].sort(order);grouped[2].sort(order);
+ const classOrder=b=>b.title.startsWith('Simulacro')?0:b.title.startsWith('xv6')?1:2;
+ grouped[3].sort((a,b)=>classOrder(a)-classOrder(b)||order(a,b));
  const current=banks.filter(b=>!thisYear(b)&&!isTheory(b)&&!isExam(b)&&asoGroup(b)<0);
- const folder=(title,group)=>group.length?`<details class="slide-folder" ${query||filter.topic?'open':''}><summary>${ic('folder')}<strong>${title}</strong><span class="slide-count">${group.length} tests</span></summary><section class="slide-section" aria-label="${esc(group[0].subject)} · ${title}">${bankGrid(group)}</section></details>`:'';
+ const folder=(title,group)=>group.length?`<details class="slide-folder${isClass(group[0])?' class-folder':''}" ${query||filter.topic?'open':''}><summary>${ic('folder')}<strong>${title}</strong><span class="slide-count">${group.length} tests</span></summary><section class="slide-section" aria-label="${esc(group[0].subject)} · ${title}">${bankGrid(group)}</section></details>`:'';
  const extra=exams.length?'<section class="exam-shelf" aria-label="Exámenes de INTU">'+bankGrid(exams)+'</section>':'';
- const aso=asoFolders.map((name,i)=>folder('ASO · '+name,grouped[i])).join('');
+ const aso=[3,0,1,2].map(i=>folder('ASO · '+asoFolders[i],grouped[i])).join('');
  return extra+aso+folder('Teoría 2026/27',theory)+folder(thisYearFolder,recent)+(current.length?bankGrid(current):'');
 }
 function reviewQueue(){return state.attempts.filter(a=>a.finished&&!pastSlides.has(a.bank)&&a.correct<a.total&&!state.attempts.some(r=>r.parent===a.id))}
@@ -141,7 +173,7 @@ function historyRow(a){const b=state.titlesById.get(a.bank),grade=historyGrade(a
 const letter=n=>String.fromCharCode(65+n);
 function questionSource(q){
  if(!q.section)return '';
- return '<div class="question-source">'+(q.examBlock?esc(q.examBlock)+' · ':'')+esc(q.section)+'</div>';
+ return '<div class="question-source">'+(q.examBlock&&!q.section.startsWith(q.examBlock+' ')?esc(q.examBlock)+' · ':'')+esc(q.section)+'</div>';
 }
 function questionNavigation(a){
  const total=a.questions.length,large=total>60,size=large?30:total;
@@ -307,6 +339,6 @@ case 'deliver':dlg.close();await patch({finish:true});window.scrollTo(0,0);break
 case 'filterReview':reviewFilter=!reviewFilter;render();break;
 case 'reload':location.reload();break;
 }})});
-async function init(){try{if(document.documentElement.dataset.host==='pages'){const {connect}=await import('./cloud.mjs?v=14');window.studyCloud=await connect()}await refresh();render();if(window.studyCloud?.loginError)notify(window.studyCloud.loginError)}catch(err){shell.innerHTML=`<main class="main"><h1>Mis tests</h1><p class="spaced">No se ha podido conectar con la biblioteca. ${esc(err.message)}</p>${btn('reload','Volver a intentar','retry')}</main>`}}
+async function init(){try{if(document.documentElement.dataset.host==='pages'){const {connect}=await import('./cloud.mjs?v=15');window.studyCloud=await connect()}await refresh();render();if(window.studyCloud?.loginError)notify(window.studyCloud.loginError)}catch(err){shell.innerHTML=`<main class="main"><h1>Mis tests</h1><p class="spaced">No se ha podido conectar con la biblioteca. ${esc(err.message)}</p>${btn('reload','Volver a intentar','retry')}</main>`}}
 init();
 })();

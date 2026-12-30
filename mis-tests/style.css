@@ -36,3 +36,15 @@ dialog .password-control input{width:100%;padding-right:3.25rem;min-height:44px}
 .authorship-note{border-left:3px solid #b98437;padding-left:12px;margin:14px 0 8px;line-height:1.55}
 .authorship-note p{margin:4px 0}
 .exam-breakdown .block-grade{font-weight:650;font-size:1rem;color:#193f35}
+.class-folder{scroll-margin-top:76px;border-color:#b9cfde;background:#f3f8fc}
+.class-folder>summary{color:#184861}
+.class-folder .slide-count{color:#275774}
+.class-folder .bank{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.class-folder .bank .actions{margin-top:auto}
+.class-folder .bank-tags{display:flex;flex-wrap:wrap;gap:6px}
+.class-mark{background:#dcedfb;color:#174e77;font-weight:650}
+.class-folder .bank .exam-info{color:#365468;overflow-wrap:anywhere}
+@media(max-width:480px){
+ .class-folder>summary{gap:8px;padding:12px}
+ .class-folder .bank{padding:16px}
+}
